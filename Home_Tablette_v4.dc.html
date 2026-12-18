@@ -944,6 +944,22 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 .tb9 .bt8 .pg8{left:16px;right:16px;bottom:10px;top:auto}
 .m.tb .tb9 .bt8 .tt8{font-size:27px}
 
+/* curseur « glisser » sur les chiffres */
+.dkcur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;
+background:rgba(255,255,255,.5);border:1.5px solid rgba(10,35,66,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#0A2342;font-family:'DM Sans',system-ui,sans-serif;
+opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36,1)}
+.dkcur.on{opacity:1;scale:1}
+.dkcur.park{animation:bxpk 2.8s ease-in-out infinite}
+.dkcur.dn{scale:.88}
+.dkcur span{font-size:13.5px;font-weight:600;line-height:1}
+.dkcur i{font-style:normal;display:flex;gap:10px;font-size:17px;line-height:1}
+.dkcur i b{font-weight:500;display:block}
+.dkcur i b:first-child{animation:dkl 1.4s ease-in-out infinite}.dkcur i b:last-child{animation:dkr 1.4s ease-in-out infinite}
+@keyframes dkl{0%,100%{translate:0 0}50%{translate:-4px 0}}@keyframes dkr{0%,100%{translate:0 0}50%{translate:4px 0}}
+@media (hover:hover) and (pointer:fine){.stk8,.stk8 *{cursor:none!important}}
+@media (prefers-reduced-motion:reduce){.dkcur.park,.dkcur i b{animation:none}}
+
 .stk8{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .stk8:active{cursor:grabbing}
 .stk8:focus-visible{outline:2px solid #F2BB1A;outline-offset:6px;border-radius:24px}
@@ -1161,7 +1177,7 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
-    this.dkInit();
+    this.dkInit(); this.dkCur();
     setTimeout(() => this.hpInit(), 60); this._ams = () => this.amAuto(); window.addEventListener('scroll', this._ams, { passive:true });
     this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || ''; if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
     document.addEventListener('click', this._nav, true);
@@ -1249,6 +1265,18 @@ class Component extends DCLogic {
     el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Chiffres clés : glisser ou utiliser les flèches pour passer d’un chiffre à l’autre'); }
   dkLoop(){ clearInterval(this._dkT); this._dkT = setInterval(() => { if (this._dkOn && !this.state.stH) this.dkStep(1); }, 4100); }
   dkStep(d, user){ const b = this.state.bar || 0; this.setState({ bar: (b + (d > 0 ? 1 : 7)) % 8, mv: d > 0 ? 1 : 0 }); if (user) this.dkLoop(); }
+  dkCur(){ const fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches; if (!fine) return;
+    const c = document.createElement('div'); c.className = 'dkcur'; c.setAttribute('aria-hidden','true'); c.innerHTML = '<span>glisser</span><i><b>←</b><b>→</b></i>'; document.body.appendChild(c);
+    let px = -999, py = -999, inA = false, cx = null, cy = null;
+    document.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; inA = !!(e.target.closest && e.target.closest('.stk8')); }, { passive:true });
+    document.addEventListener('mouseleave', () => { inA = false; });
+    document.addEventListener('mousedown', () => { if (inA) c.classList.add('dn'); }); document.addEventListener('mouseup', () => c.classList.remove('dn'));
+    const tick = () => { const d = document.querySelector('.stk8'); let show = false, tx = 0, ty = 0, k = .14;
+      if (d) { const f = d.querySelector('.sb.p0') || d; const r = f.getBoundingClientRect(); const vis = r.bottom > 90 && r.top < window.innerHeight - 60;
+        if (inA) { show = true; tx = px; ty = py; k = .38; } else if (vis) { show = true; tx = r.right - 96; ty = r.top + r.height * .5; } }
+      if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; }
+      c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
     const p = s.p, L = (a, b) => a + (b - a) * p;
