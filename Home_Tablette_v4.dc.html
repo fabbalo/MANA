@@ -943,6 +943,10 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 .tb9 .bt8 .tx8{display:block}
 .tb9 .bt8 .pg8{left:16px;right:16px;bottom:10px;top:auto}
 .m.tb .tb9 .bt8 .tt8{font-size:27px}
+
+.stk8{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.stk8:active{cursor:grabbing}
+.stk8:focus-visible{outline:2px solid #F2BB1A;outline-offset:6px;border-radius:24px}
 </style>
 </helmet>
 
@@ -1157,6 +1161,7 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
+    this.dkInit();
     setTimeout(() => this.hpInit(), 60); this._ams = () => this.amAuto(); window.addEventListener('scroll', this._ams, { passive:true });
     this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || ''; if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
     document.addEventListener('click', this._nav, true);
@@ -1229,6 +1234,21 @@ class Component extends DCLogic {
   amHold(){ const el = document.querySelector('.amav'); if (!el) return; let prev = el.getBoundingClientRect().top + window.scrollY; const end = performance.now() + 1100; cancelAnimationFrame(this._amh);
     const f = () => { const doc = el.getBoundingClientRect().top + window.scrollY; const d = doc - prev; if (Math.abs(d) > .3) { window.scrollBy(0, d); } prev = el.getBoundingClientRect().top + window.scrollY; this._amY = window.scrollY; if (performance.now() < end) this._amh = requestAnimationFrame(f); };
     this._amh = requestAnimationFrame(f); }
+  dkInit(){ setTimeout(() => clearInterval(this.t2), 0); const el = document.querySelector('.stk8'); if (!el) return;
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { const e = es[0];
+        if (e.isIntersecting && e.intersectionRatio >= .35) { if (!this._dkOn) { this._dkOn = true; clearTimeout(this._dkS); this._dkS = setTimeout(() => { this.dkStep(1); this.dkLoop(); }, 350); } }
+        else if (!e.isIntersecting || e.intersectionRatio < .08) { this._dkOn = false; clearTimeout(this._dkS); clearInterval(this._dkT); } }, { threshold:[0, .08, .35, .6] }); io.observe(el); }
+    else { this._dkOn = true; this.dkLoop(); }
+    let sx = null, sy = 0, st = 0;
+    el.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; st = Date.now(); }, { passive:true });
+    el.addEventListener('pointercancel', () => { sx = null; });
+    el.addEventListener('pointerup', (e) => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.dkStep(dx < 0 ? 1 : -1, true);
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - st < 500) this.dkStep(1, true); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); this.dkStep(1, true); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); this.dkStep(-1, true); } });
+    el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Chiffres clés : glisser ou utiliser les flèches pour passer d’un chiffre à l’autre'); }
+  dkLoop(){ clearInterval(this._dkT); this._dkT = setInterval(() => { if (this._dkOn && !this.state.stH) this.dkStep(1); }, 4100); }
+  dkStep(d, user){ const b = this.state.bar || 0; this.setState({ bar: (b + (d > 0 ? 1 : 7)) % 8, mv: d > 0 ? 1 : 0 }); if (user) this.dkLoop(); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
     const p = s.p, L = (a, b) => a + (b - a) * p;
@@ -1273,7 +1293,7 @@ class Component extends DCLogic {
     const bb = (s.bar||0) % 8; for (let i = 0; i < 8; i++) { const d = (i - bb + 8) % 8; v['k'+i] = 'p' + d + (s.mv ? ' an' : ''); }
     v.g0 = bb < 4 ? 'on' : ''; v.g1 = bb >= 4 ? 'on' : '';
     v.gS0 = () => this.setState({ bar: 0, mv:1 }); v.gS1 = () => this.setState({ bar: 4, mv:1 });
-    v.stIn = () => this.setState({ stH: true }); v.stOut = () => this.setState({ stH: false });
+    v.stIn = () => { if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) this.setState({ stH: true }); }; v.stOut = () => this.setState({ stH: false });
     v.bxS = (s.bxv ? 'v1' : 'v0') + (s.bxm ? ' an' : '');
     v.bxGo = () => this.setState({ bxv: 1, bxm: 1 }); v.bxBack = () => this.setState({ bxv: 0, bxm: 1 });
     v.amS = s.amf ? 'op' : ''; v.amGo = () => this.setState({ amf: 1 }); v.amBack = () => this.setState({ amf: 0 }); v.amTg = () => this.setState({ amf: this.state.amf ? 0 : 1 });
