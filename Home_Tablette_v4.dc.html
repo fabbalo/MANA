@@ -951,7 +951,6 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36,1)}
 .dkcur.on{opacity:1;scale:1}
 .dkcur.park{animation:bxpk 2.8s ease-in-out infinite}
-.dkcur.dn{scale:.88}
 .dkcur span{font-size:13.5px;font-weight:600;line-height:1}
 .dkcur i{font-style:normal;display:flex;gap:10px;font-size:17px;line-height:1}
 .dkcur i b{font-weight:500;display:block}
@@ -1268,11 +1267,11 @@ class Component extends DCLogic {
   dkCur(){ const fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches; if (!fine) return;
     const c = document.createElement('div'); c.className = 'dkcur'; c.setAttribute('aria-hidden','true'); c.innerHTML = '<span>glisser</span><i><b>←</b><b>→</b></i>'; document.body.appendChild(c);
     let px = -999, py = -999, inA = false, cx = null, cy = null;
-    document.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; inA = !!(e.target.closest && e.target.closest('.stk8')); }, { passive:true });
-    document.addEventListener('mouseleave', () => { inA = false; });
-    document.addEventListener('mousedown', () => { if (inA) c.classList.add('dn'); }); document.addEventListener('mouseup', () => c.classList.remove('dn'));
+    document.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; }, { passive:true }); let out = false;
+    document.addEventListener('mouseleave', () => { out = true; }); document.addEventListener('mouseenter', () => { out = false; });
     const tick = () => { const d = document.querySelector('.stk8'); let show = false, tx = 0, ty = 0, k = .14;
       if (d) { const f = d.querySelector('.sb.p0') || d; const r = f.getBoundingClientRect(); const vis = r.bottom > 90 && r.top < window.innerHeight - 60;
+        const z = d.getBoundingClientRect(); inA = !out && px >= z.left - 24 && px <= z.right + 24 && py >= z.top - 24 && py <= z.bottom + 24;
         if (inA) { show = true; tx = px; ty = py; k = .38; } else if (vis) { show = true; tx = r.right - 96; ty = r.top + r.height * .5; } }
       if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; }
       c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); };
