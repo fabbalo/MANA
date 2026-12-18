@@ -979,9 +979,9 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .ub6{gap:20px}
 .ub6 .ubl{display:flex;align-items:center;gap:18px;flex:none;white-space:nowrap}
 .ub6 .ubs{display:inline-flex;align-items:center;gap:7px;font-weight:600}
-.ub6 .ubs i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);flex:none}
-.ub6 .ubs.o i{background:#F2BB1A;box-shadow:0 0 0 0 rgba(242,187,26,.6);animation:ubp 2.4s ease-out infinite}
-@keyframes ubp{0%{box-shadow:0 0 0 0 rgba(242,187,26,.55)}70%,100%{box-shadow:0 0 0 7px rgba(242,187,26,0)}}
+.ub6 .ubs svg{flex:none;display:block}
+.ub6 .ubs .dro{display:none}.ub6 .ubs.o .dro{display:block}.ub6 .ubs.o .drc{display:none}
+.ub6 .ubs .drc{opacity:.8}
 .ub6 .ubp,.ub6 .ubm{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none}
 .ub6 .ubp:hover span,.ub6 .ubm:hover span{text-decoration:underline;text-underline-offset:3px}
 .ub6 .ubc{position:relative;flex:1;min-width:0;align-self:stretch;overflow:hidden;display:grid}
@@ -993,7 +993,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .ub6 .ubk>span:not(.av):not(.ubs){overflow:hidden;text-overflow:ellipsis}
 .ub6 .ubf{width:11px;height:14px;flex:none}
 .ub6 .shx,.ub6 .xsx{display:none}
-@media (prefers-reduced-motion:reduce){.ub6 .ubk,.ub6 .ubk.in,.ub6 .ubk.out{transform:none!important;transition:opacity .4s ease}.ub6 .ubs.o i{animation:none}}
+@media (prefers-reduced-motion:reduce){.ub6 .ubk,.ub6 .ubk.in,.ub6 .ubk.out{transform:none!important;transition:opacity .4s ease}}
 @media (max-width:1240px){.h .ub6 .ubm span{display:none}}
 @media (max-width:1160px){.h .ub6 .lgx{display:none}.h .ub6 .shx{display:inline}.h .ub6 .ubp span{display:none}.h .ub6 .r{gap:18px}}
 .m .ub6{height:34px;min-height:34px;padding-top:0;padding-bottom:0}
@@ -1018,7 +1018,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
  </nav>
 </div></sc-if>
 <div class="hx {{hc}}" data-location="entete">
- <div class="ub6"><div class="ubl"><span class="ubs {{ubO}}"><i aria-hidden="true"></i><span>{{ubT}}</span></span><a class="ubp" href="tel:+14388379223" aria-label="Appeler MANA au 438 837-9223"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>438 837-9223</span></a></div><div class="ubc" onMouseEnter="{{ubIn}}" onMouseLeave="{{ubOut}}"><a class="ubk ubk0 {{u0}}" href="#banque"><span class="av">Avis</span><span class="lgx">Banque alimentaire fermée pendant les Fêtes · retour le lundi 4 janvier</span><span class="shx">Banque fermée pour les Fêtes · retour le 4 janvier</span><span class="xsx">Banque fermée · retour le 4 janvier</span></a><span class="ubk ubk1 {{u1}}"><img class="ubf" src="assets/ami_leaf.png" alt="" aria-hidden="true"><span class="lgx">Toute l’équipe de MANA vous souhaite de joyeuses Fêtes et une belle année 2027</span><span class="shx">Joyeuses Fêtes de toute l’équipe de MANA</span></span></div><span class="lg3"><span class="on">FR</span><span>EN</span><span>ES</span></span></div>
+ <div class="ub6"><div class="ubl"><span class="ubs {{ubO}}"><svg class="dro" width="14" height="16" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 21V2.5h10.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.2 2.6l7.6 2.2v17l-7.6-.8z" fill="#F2BB1A"/><circle cx="8.6" cy="12.6" r="1" fill="#0A2342"/></svg><svg class="drc" width="14" height="16" viewBox="0 0 20 22" aria-hidden="true"><path d="M3.5 21V2.5h11V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M1.5 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11.6" cy="12" r="1.1" fill="currentColor"/></svg><span>{{ubT}}</span></span><a class="ubp" href="tel:+14388379223" aria-label="Appeler MANA au 438 837-9223"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>438 837-9223</span></a></div><div class="ubc" onMouseEnter="{{ubIn}}" onMouseLeave="{{ubOut}}"><a class="ubk ubk0 {{u0}}" href="#banque"><span class="av">Avis</span><span class="lgx">Banque alimentaire fermée pendant les Fêtes · retour le lundi 4 janvier</span><span class="shx">Banque fermée pour les Fêtes · retour le 4 janvier</span><span class="xsx">Banque fermée · retour le 4 janvier</span></a><span class="ubk ubk1 {{u1}}"><img class="ubf" src="assets/ami_leaf.png" alt="" aria-hidden="true"><span class="lgx">Toute l’équipe de MANA vous souhaite de joyeuses Fêtes et une belle année 2027</span><span class="shx">Joyeuses Fêtes de toute l’équipe de MANA</span></span></div><span class="lg3"><span class="on">FR</span><span>EN</span><span>ES</span></span></div>
  <div class="mw"><header class="mb"><img src="assets/logo_azul.png" alt="MANA"><div style="display:flex;align-items:center;gap:8px"><a href="#don" data-path="/soutenir-mana/faire-un-don/" class="trk-don dn5"><span>FAIRE UN DON</span><i class="yc"><svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><button type="button" class="bg5" onClick="{{toggleDrawer}}" aria-label="ouvrir le menu"><i></i><i></i></button></div></header></div>
 </div>
 
@@ -1330,7 +1330,8 @@ class Component extends DCLogic {
     else { const J = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']; for (let i = 1; i <= 14; i++) { const q = parts(new Date(Date.now() + i * 864e5)); const k = q.year + '-' + q.month + '-' + q.day; const w = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday);
         if (openDay(k, w)) { t = 'Fermé · ouvre ' + (i === 1 ? 'demain' : i < 7 ? J[w] : 'le ' + (+q.day) + ' ' + ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][+q.month - 1]) + ' à 9 h'; break; } } }
     if (o !== this.state.ubO || t !== this.state.ubT) this.setState({ ubO:o, ubT:t }); }
-  ubInit(){ this.ubTick(); this._ubS = setInterval(() => this.ubTick(), 60000);
+  ubInit(){ this.ubTick(); const sync = () => { this.ubTick(); clearTimeout(this._ubS); this._ubS = setTimeout(sync, 60000 - (Date.now() % 60000) + 300); }; sync();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.ubTick(); }); window.addEventListener('focus', () => this.ubTick());
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || true) this._ubR = setInterval(() => { if (!this._ubH && !document.hidden) this.setState({ ui: (this.state.ui || 0) + 1 }); }, 6500); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
