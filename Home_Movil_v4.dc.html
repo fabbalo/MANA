@@ -890,6 +890,37 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .stk8{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .stk8:active{cursor:grabbing}
 .stk8:focus-visible{outline:2px solid #F2BB1A;outline-offset:6px;border-radius:24px}
+
+/* barre de soutien */
+.ub6{gap:20px}
+.ub6 .ubl{display:flex;align-items:center;gap:18px;flex:none;white-space:nowrap}
+.ub6 .ubs{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.ub6 .ubs i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);flex:none}
+.ub6 .ubs.o i{background:#F2BB1A;box-shadow:0 0 0 0 rgba(242,187,26,.6);animation:ubp 2.4s ease-out infinite}
+@keyframes ubp{0%{box-shadow:0 0 0 0 rgba(242,187,26,.55)}70%,100%{box-shadow:0 0 0 7px rgba(242,187,26,0)}}
+.ub6 .ubp,.ub6 .ubm{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none}
+.ub6 .ubp:hover span,.ub6 .ubm:hover span{text-decoration:underline;text-underline-offset:3px}
+.ub6 .ubc{position:relative;flex:1;min-width:0;align-self:stretch;overflow:hidden;display:grid}
+.ub6 .ubk{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;white-space:nowrap;color:#fff;text-decoration:none;opacity:0;transform:translateY(-110%);pointer-events:none}
+.ub6 .ubk.in{opacity:1;transform:none;pointer-events:auto;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease .1s}
+.ub6 .ubk.out{opacity:0;transform:translateY(110%);transition:transform .8s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+.ub6 .ubk.off{display:none}
+.ub6 a.ubk:hover .lgx,.ub6 a.ubk:hover .shx{text-decoration:underline;text-underline-offset:3px}
+.ub6 .ubk>span:not(.av):not(.ubs){overflow:hidden;text-overflow:ellipsis}
+.ub6 .ubf{width:11px;height:14px;flex:none}
+.ub6 .shx,.ub6 .xsx{display:none}
+@media (prefers-reduced-motion:reduce){.ub6 .ubk,.ub6 .ubk.in,.ub6 .ubk.out{transform:none!important;transition:opacity .4s ease}.ub6 .ubs.o i{animation:none}}
+@media (max-width:1240px){.h .ub6 .ubm span{display:none}}
+@media (max-width:1160px){.h .ub6 .lgx{display:none}.h .ub6 .shx{display:inline}.h .ub6 .ubp span{display:none}.h .ub6 .r{gap:18px}}
+.m .ub6{height:34px;min-height:34px;padding-top:0;padding-bottom:0}
+.m .ub6 .ubk{justify-content:flex-start;gap:7px}
+.m .ub6 .lgx{display:none}.m .ub6 .shx{display:inline}
+.m:not(.tb) .ub6 .ubk0 .shx{display:none}.m:not(.tb) .ub6 .ubk0 .xsx{display:inline}
+.m .ub6 .ubk .ubs{font-weight:600}
+.m .ub6 .ubk2 .ubp{margin-left:4px}
+.m.tb .ub6{height:36px;padding:0 18px}
+.m.tb .ub6 .ubk{justify-content:center}
+.m.tb .ub6 .ubl{gap:14px}
 </style>
 </helmet>
 
@@ -903,7 +934,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
  </nav>
 </div></sc-if>
 <div class="hx {{hc}}" data-location="entete">
- <div class="ub6"><span class="nt"><span class="av">Avis</span>Banque alimentaire : lundi, 15&nbsp;h&nbsp;30 à 19&nbsp;h</span><span class="lg3"><span class="on">FR</span><span>EN</span><span>ES</span></span></div>
+ <div class="ub6"><div class="ubc" onMouseEnter="{{ubIn}}" onMouseLeave="{{ubOut}}"><a class="ubk ubk0 {{u0}}" href="#banque"><span class="av">Avis</span><span class="lgx">Banque alimentaire fermée pendant les Fêtes · retour le lundi 4 janvier</span><span class="shx">Banque fermée pour les Fêtes · retour le 4 janvier</span><span class="xsx">Banque fermée · retour le 4 janvier</span></a><span class="ubk ubk1 {{u1}}"><img class="ubf" src="assets/ami_leaf.png" alt="" aria-hidden="true"><span class="lgx">Toute l’équipe de MANA vous souhaite de joyeuses Fêtes et une belle année 2027</span><span class="shx">Joyeuses Fêtes de toute l’équipe de MANA</span></span><span class="ubk ubk2 {{u2}}"><span class="ubs {{ubO}}"><i aria-hidden="true"></i><span>{{ubT}}</span></span><a class="ubp" href="tel:+14388379223" aria-label="Appeler MANA au 438 837-9223"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>438 837-9223</span></a></span></div><span class="lg3"><span class="on">FR</span><span>EN</span><span>ES</span></span></div>
  <div class="mw"><header class="mb"><img src="assets/logo_azul.png" alt="MANA"><div style="display:flex;align-items:center;gap:8px"><a href="#don" data-path="/soutenir-mana/faire-un-don/" class="trk-don dn5"><span>FAIRE UN DON</span><i class="yc"><svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><button type="button" class="bg5" onClick="{{toggleDrawer}}" aria-label="ouvrir le menu"><i></i><i></i></button></div></header></div>
 </div>
 
@@ -1104,6 +1135,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
+    this.ubInit();
     this.dkInit(); this.dkCur();
     setTimeout(() => this.hpInit(), 60); this._ams = () => this.amAuto(); window.addEventListener('scroll', this._ams, { passive:true });
     this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || ''; if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
@@ -1204,6 +1236,18 @@ class Component extends DCLogic {
       if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; }
       c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); };
     requestAnimationFrame(tick); }
+  ubTick(){ const H = ['2026-12-25','2027-01-01']; const f = new Intl.DateTimeFormat('en-CA', { timeZone:'America/Toronto', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false, weekday:'short' });
+    const parts = (d) => { const o = {}; for (const p of f.formatToParts(d)) o[p.type] = p.value; return o; };
+    const p = parts(new Date()); const day = p.year + '-' + p.month + '-' + p.day; const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday); const hm = (+p.hour % 24) * 60 + (+p.minute);
+    const openDay = (k, w) => w >= 1 && w <= 5 && H.indexOf(k) < 0;
+    let o = 'c', t = '';
+    if (openDay(day, wd) && hm >= 540 && hm < 960) { o = 'o'; t = 'Ouvert · jusqu’à 16 h'; }
+    else if (openDay(day, wd) && hm < 540) { t = 'Fermé · ouvre à 9 h'; }
+    else { const J = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']; for (let i = 1; i <= 14; i++) { const q = parts(new Date(Date.now() + i * 864e5)); const k = q.year + '-' + q.month + '-' + q.day; const w = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday);
+        if (openDay(k, w)) { t = 'Fermé · ouvre ' + (i === 1 ? 'demain' : i < 7 ? J[w] : 'le ' + (+q.day) + ' ' + ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][+q.month - 1]) + ' à 9 h'; break; } } }
+    if (o !== this.state.ubO || t !== this.state.ubT) this.setState({ ubO:o, ubT:t }); }
+  ubInit(){ this.ubTick(); this._ubS = setInterval(() => this.ubTick(), 60000);
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || true) this._ubR = setInterval(() => { if (!this._ubH && !document.hidden) this.setState({ ui: (this.state.ui || 0) + 1 }); }, 6500); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
     const p = s.p, L = (a, b) => a + (b - a) * p;
@@ -1245,6 +1289,10 @@ class Component extends DCLogic {
     v.setP = (e) => { const i = e.target.selectedIndex; const f = e.target.form; if (f) f.querySelectorAll('.fsn').forEach(x => { x.selectedIndex = 0; }); this.setState({ selP:i, selN:0 }); };
     v.setN = (e) => this.setState({ selN: e.target.selectedIndex });
     v.goSv = (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); this.goSv(); };
+    { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z'), true];
+      const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
+      for (let i = 0; i < 3; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     const pos = ['front','down','up'];
     const bb = (s.bar||0) % 8; for (let i = 0; i < 8; i++) { const d = (i - bb + 8) % 8; v['k'+i] = 'p' + d + (s.mv ? ' an' : ''); }
     v.g0 = bb < 4 ? 'on' : ''; v.g1 = bb >= 4 ? 'on' : '';
