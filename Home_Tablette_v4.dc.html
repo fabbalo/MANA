@@ -924,10 +924,9 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 .tb8 .bt8.on,.tb9 .bt8.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.tb8 .bt8,.tb9 .bt8{transform:none!important}}
 .bt8 .pg8{height:2px;overflow:visible;background:rgba(255,255,255,.16);border-radius:2px}
-.bt8 .pg8 i{position:relative;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(242,187,26,.35),#F2BB1A 70%);overflow:visible}
-.bt8 .pg8 i::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.9) 50%,transparent 100%) no-repeat;background-size:60px 100%;background-position:-60px 0;opacity:0}
+.bt8 .pg8 i{position:relative;height:100%;border-radius:2px;background:#fff;overflow:visible}
+.bt8 .pg8 i::before{display:none;content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.9) 50%,transparent 100%) no-repeat;background-size:60px 100%;background-position:-60px 0;opacity:0}
 .bt8 .pg8 i::after{display:none;content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 3px rgba(242,187,26,.28),0 0 14px 4px rgba(242,187,26,.65);opacity:0;transition:opacity .4s ease}
-.bt8.on.run .pg8 i::before{opacity:1;animation:pg8s 1.8s linear infinite}
 .bt8.bqdone .pg8 i{width:100%;opacity:.45}
 .bt8.on:not(.run) .pg8 i{width:100%}
 @keyframes pg8h{0%,100%{box-shadow:0 0 0 3px rgba(242,187,26,.28),0 0 12px 3px rgba(242,187,26,.55)}50%{box-shadow:0 0 0 5px rgba(242,187,26,.16),0 0 20px 6px rgba(242,187,26,.8)}}
