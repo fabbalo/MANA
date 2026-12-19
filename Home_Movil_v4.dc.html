@@ -939,6 +939,62 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .m [data-location="impact"]{padding-bottom:64px!important}
 .ig8{background:rgba(255,255,255,.75)!important;box-shadow:0 6px 18px -12px rgba(10,35,66,.35)}
 .stk8 .p1,.stk8 .p2,.stk8 .p3{box-shadow:0 14px 30px -22px rgba(10,35,66,.35)!important}
+
+/* banque alimentaire : acordeón */
+#banque .bqw{position:relative;z-index:1;overflow:visible;border-radius:0;clip-path:none}
+#banque .bqhd{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px)}
+#banque .bqlg{width:clamp(92px,9vw,140px);height:auto;flex:none}
+#banque .bqti{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1;color:#fff;font-size:clamp(46px,6.2vw,92px)}
+#banque .bqsu{margin:12px 0 0;color:#C8DCF2;font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:880px}
+#banque .bqg{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(32px,4vw,64px);margin-top:clamp(36px,4vw,56px);align-items:start}
+#banque .bqi{border-bottom:1px solid rgba(255,255,255,.16);padding:22px 0 20px;position:relative}
+#banque .bqi::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#F2BB1A;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+#banque .bqi.on::after{transform:none}
+#banque .bqi:first-child{padding-top:4px}
+#banque .bqh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer}
+#banque .bqh:focus-visible{outline:2px solid #F2BB1A;outline-offset:6px;border-radius:6px}
+#banque .bqt{font-size:clamp(24px,2.1vw,34px);font-weight:400;letter-spacing:-.02em;line-height:1.15;color:rgba(255,255,255,.62);transition:color .5s ease}
+#banque .bqi.on .bqt,#banque .bqh:hover .bqt{color:#fff}
+#banque .bqpm{position:relative;width:18px;height:18px;flex:none}
+#banque .bqpm i{position:absolute;left:0;top:50%;width:18px;height:2px;margin-top:-1px;background:#fff;border-radius:2px;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s}
+#banque .bqpm i+i{transform:rotate(90deg)}
+#banque .bqi.on .bqpm i+i{transform:rotate(0);opacity:0}
+#banque .bq1{margin:8px 0 0;color:#C8DCF2;font-size:16px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .5s}
+#banque .bqi.on .bq1{white-space:normal;color:#E4EEF9}
+#banque .bqm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
+#banque .bqm>div{overflow:hidden;min-height:0}
+#banque .bqm p{margin:6px 0 0;color:#C8DCF2;font-size:16px;line-height:1.55;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+#banque .bqi.on .bqm{grid-template-rows:1fr}
+#banque .bqi.on .bqm p{opacity:1;transform:none;transition-delay:.12s}
+#banque .bqcta{margin-top:34px}
+#banque .bqct{margin:22px 0 0;color:#fff;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+#banque .bqc1{display:block;margin-bottom:2px;color:#C8DCF2}
+#banque .bqct a{white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#banque .bqct a:hover{color:#F2BB1A}
+#banque .bqf{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:#0d2a4f}
+#banque .bqgl{}
+.h #banque .bqf{position:sticky;top:132px}
+#banque .bqp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 1.6s cubic-bezier(.22,1,.36,1)}
+#banque .bqp.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#banque .bqp,#banque .bqm,#banque .bqm p,#banque .bqi::after{transition:opacity .3s!important;transform:none!important}}
+.h #banque.bq8{padding:clamp(48px,5vw,80px) clamp(32px,4.5vw,72px) clamp(48px,5vw,72px)}
+.m #banque.bq9{padding:40px 22px 44px}
+.m #banque .bqhd{gap:16px}
+.m #banque .bqlg{width:78px}
+.m #banque .bqti{font-size:40px}
+.m #banque .bqsu{font-size:15.5px}
+.m #banque .bqg{display:flex;flex-direction:column-reverse;align-items:stretch;gap:26px;margin-top:26px}
+.m #banque .bqf{aspect-ratio:4/3;border-radius:22px}
+.m #banque .bqt{font-size:24px}
+.m #banque .bq1{white-space:normal}
+.m #banque .bqcta .bt{width:100%;justify-content:center}
+.m #banque .bqct{font-size:16.5px}
+.m.tb #banque.bq9{padding:52px 40px 56px}
+.m.tb #banque .bqti{font-size:58px}
+.m.tb #banque .bqlg{width:104px}
+.m.tb #banque .bqg{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:32px;flex-direction:initial}
+.m.tb #banque .bqcta .bt{width:auto}
+.m.tb #banque .bqf{aspect-ratio:3/4;position:sticky;top:120px}
 </style>
 </helmet>
 
@@ -1063,14 +1119,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 <div class="hpsp" aria-hidden="true"></div></section>
 
 <section id="banque" class="bq9 mesh dk" data-location="banque">
- <div class="fr9"><img class="ph8 {{b0}}" src="assets/svc_banque.jpg" alt="Banque alimentaire de MANA" style="object-position:40% 45%"><img class="ph8 {{b1}}" src="assets/banco_mesas.jpg" alt="Banque alimentaire de MANA" style="object-position:50% 55%"><img class="ph8 {{b2}}" src="assets/inst_voluntarias.jpg" alt="Banque alimentaire de MANA" style="object-position:35% 50%"><img class="ph8 {{b3}}" src="assets/bamm.jpg" alt="Banque alimentaire de MANA" style="object-position:50% 30%"><div class="vg9"></div><img class="lg9" src="assets/banque_logo.png" alt="Banque alimentaire MANA"><p class="fx8 {{b0}}" aria-hidden="true"><b>Lundi</b><span>De 15&nbsp;h&nbsp;30 à 19&nbsp;h</span></p><p class="fx8 {{b1}}" aria-hidden="true"><b>7&nbsp;$</b><span>Le panier hebdomadaire</span></p><p class="fx8 {{b2}}" aria-hidden="true"><b>118</b><span>Familles servies chaque semaine, en moyenne</span></p><p class="fx8 {{b3}}" aria-hidden="true"><b>50</b><span>Places par semaine dans les cégeps</span></p></div>
- <div class="bx9">
-  <h2 class="h9">La banque <br><span class="gtd">alimentaire</span></h2>
-  <p class="lead" style="color:#C8DCF2;margin-top:16px">Un panier hebdomadaire, pour un coût symbolique de 7&nbsp;$, pour une alimentation équilibrée des personnes en cours d’intégration à l’Île-des-Sœurs et dans les quartiers environnants.</p>
-  <div class="tb9"><button type="button" class="bt8 {{b0}}" onClick="{{bh0}}"><span class="n8">01</span><span class="tt8">Horaires et lieu</span><span class="tx8">Le lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h, au sous-sol de l’église <span class="nbr">Ste-Marguerite-Bourgeoys</span>, 286, rue Elgar, Verdun (Île-des-Sœurs).</span><span class="pg8"><i></i></span></button><button type="button" class="bt8 {{b1}}" onClick="{{bh1}}"><span class="n8">02</span><span class="tt8">S’inscrire</span><span class="tx8">L’inscription se fait par téléphone au +1 (438) 837-9223 ou par courriel à info@manamtl.org.</span><span class="pg8"><i></i></span></button><button type="button" class="bt8 {{b2}}" onClick="{{bh2}}"><span class="n8">03</span><span class="tt8">Prendre rendez-vous</span><span class="tx8">Déjà inscrit ? Vous pouvez demander dès maintenant votre rendez-vous.</span><span class="pg8"><i></i></span></button><button type="button" class="bt8 {{b3}}" onClick="{{bh3}}"><span class="n8">04</span><span class="tt8">Banque alimentaire mobile</span><span class="tx8">Dans trois cégeps, sur réservation : André-Laurendeau et CEA Champlain, le mardi de 12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20 (une semaine sur deux) ; Saint-Laurent, le dernier mercredi du mois.</span><span class="pg8"><i></i></span></button></div>
-  <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px"><a href="/services/banque-alimentaire/#rendez-vous" data-path="/services/banque-alimentaire/#rendez-vous" class="trk-rdv bt c-y">prendre rendez-vous <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/portail/" data-path="/portail/" class="trk-portail bt c-o">accéder au portail <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  <p class="ct8">Pas encore inscrit ? <a class="trk-tel" href="tel:+14388379223">+1 (438) 837-9223</a> · <a class="trk-courriel" href="mailto:info@manamtl.org">info@manamtl.org</a></p>
- </div>
+ <div class="bqw"><div class="bqhd"><img class="bqlg" src="assets/banque_logo.png" alt="Banque alimentaire MANA"><div><h2 class="bqti">La banque <span class="gtd">alimentaire</span></h2><p class="bqsu">Un panier chaque semaine pour les familles en cours d’intégration à l’Île-des-Sœurs et dans les quartiers environnants.</p></div></div><div class="bqg"><div class="bql"><div class="bqac"><div class="bqi {{qa0}}"><button type="button" class="bqh" onClick="{{qc0}}" aria-expanded="{{qe0}}" aria-controls="bqm0"><span class="bqt">Qui peut y accéder</span><span class="bqpm" aria-hidden="true"><i></i><i></i></span></button><p class="bq1">Les critères d’admissibilité seront précisés par l’équipe de MANA.</p><div class="bqm" id="bqm0"><div><p>L’inscription se fait par téléphone au +1&nbsp;(438)&nbsp;837-9223 ou par courriel à info@manamtl.org.</p></div></div></div><div class="bqi {{qa1}}"><button type="button" class="bqh" onClick="{{qc1}}" aria-expanded="{{qe1}}" aria-controls="bqm1"><span class="bqt">Horaires de distribution</span><span class="bqpm" aria-hidden="true"><i></i><i></i></span></button><p class="bq1">Le lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h.</p><div class="bqm" id="bqm1"><div><p>Au sous-sol de l’église <span class="nbr">Ste-Marguerite-Bourgeoys</span>, 286, rue Elgar, Verdun (Île-des-Sœurs). Le panier hebdomadaire coûte 7&nbsp;$, un coût symbolique.</p></div></div></div><div class="bqi {{qa2}}"><button type="button" class="bqh" onClick="{{qc2}}" aria-expanded="{{qe2}}" aria-controls="bqm2"><span class="bqt">BAM – Banque alimentaire mobile</span><span class="bqpm" aria-hidden="true"><i></i><i></i></span></button><p class="bq1">Dans trois cégeps, sur réservation.</p><div class="bqm" id="bqm2"><div><p>André-Laurendeau et CEA Champlain : le mardi, de 12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20, une semaine sur deux. Saint-Laurent : le dernier mercredi du mois.</p></div></div></div></div><div class="bqcta"><a href="/services/banque-alimentaire/#rendez-vous" data-path="/services/banque-alimentaire/#rendez-vous" class="trk-rdv bt c-y">prendre rendez-vous <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="bqct"><span class="bqc1">Pas encore inscrit ?</span> <a class="trk-tel" href="tel:+14388379223">+1 (438) 837-9223</a> · <a class="trk-courriel" href="mailto:info@manamtl.org">info@manamtl.org</a></p></div><div class="bqf"><img class="bqp {{qp0}}" src="assets/bq_legumes.jpg" alt="Paniers de légumes et de fruits prêts à être distribués" style="object-position:50% 62%" loading="lazy"><img class="bqp {{qp1}}" src="assets/bq_tables.jpg" alt="Bénévoles préparant les paniers de la banque alimentaire" style="object-position:45% 60%" loading="lazy"><img class="bqp {{qp2}}" src="assets/bq_bam.jpg" alt="Une bénévole range des denrées sur une étagère de la banque alimentaire mobile" style="object-position:50% 40%" loading="lazy"></div></div></div>
 </section>
 
 <section class="sec" style="padding-bottom:20px" data-location="soutenir">
@@ -1153,6 +1202,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
+    this._bqs = () => { if (!this._bqR) { this._bqR = requestAnimationFrame(() => { this._bqR = 0; this.bqScroll(); }); } }; window.addEventListener('scroll', this._bqs, { passive:true });
     { const sec = document.querySelector('[data-location="impact"]'); if (sec && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting && e.intersectionRatio > .18) sec.classList.add('rv'); else if (!e.isIntersecting) sec.classList.remove('rv'); } }, { threshold:[0, .2] }); io.observe(sec); } else if (sec) sec.classList.add('rv'); }
     this.ubInit();
     this.dkInit(); this.dkCur();
@@ -1268,6 +1318,11 @@ class Component extends DCLogic {
   ubInit(){ this.ubTick(); const sync = () => { this.ubTick(); clearTimeout(this._ubS); this._ubS = setTimeout(sync, 60000 - (Date.now() % 60000) + 300); }; sync();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.ubTick(); }); window.addEventListener('focus', () => this.ubTick());
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || true) this._ubR = setInterval(() => { if (!this._ubH && !document.hidden) this.setState({ ui: (this.state.ui || 0) + 1 }); }, 6500); }
+  bqScroll(){ const sec = document.getElementById('banque'); if (!sec) return; const r = sec.getBoundingClientRect(); const vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) { this._bqU = 0; return; } if (this._bqU && Date.now() - this._bqU < 5000) return;
+    const lst = sec.querySelector('.bqac'); if (!lst) return; const q = lst.getBoundingClientRect();
+    let p = (vh * .5 - q.top) / Math.max(1, q.height); p = p < 0 ? 0 : p > .999 ? .999 : p; const i = Math.floor(p * 3);
+    if (i !== this.state.bqa) this.setState({ bqa:i, bqp:i }); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
     const p = s.p, L = (a, b) => a + (b - a) * p;
@@ -1313,6 +1368,7 @@ class Component extends DCLogic {
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 3; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
       v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+    { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     const pos = ['front','down','up'];
     const bb = (s.bar||0) % 8; for (let i = 0; i < 8; i++) { const d = (i - bb + 8) % 8; v['k'+i] = 'p' + d + (s.mv ? ' an' : ''); }
     v.g0 = bb < 4 ? 'on' : ''; v.g1 = bb >= 4 ? 'on' : '';
