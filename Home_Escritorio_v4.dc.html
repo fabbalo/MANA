@@ -1197,6 +1197,22 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .m.tb #banque .bqg{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:32px;flex-direction:initial}
 .m.tb #banque .bqcta .bt{width:auto}
 .m.tb #banque .bqf{aspect-ratio:3/4;position:sticky;top:120px}
+
+/* réseau : banda de logos */
+.rlw{--rh:64px;position:relative;overflow:hidden;margin-top:40px;padding:34px 0;border-top:1px solid rgba(10,35,66,.1);border-bottom:1px solid rgba(10,35,66,.1);-webkit-mask:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.rlt{display:flex;width:max-content;animation:rlm 42s linear infinite}
+.rlw:hover .rlt{animation-play-state:paused}
+.rlg{display:flex;align-items:center;gap:clamp(56px,6vw,96px);margin:0;padding:0 clamp(28px,3vw,48px);list-style:none}
+.rlg li{display:flex;align-items:center;justify-content:center;height:calc(var(--rh) * 1.4)}
+.rlg img{display:block;width:auto;max-width:none;filter:grayscale(1) contrast(1.15);opacity:.55;transition:filter .5s ease,opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.rlg li:hover img{filter:none;opacity:1;transform:scale(1.04)}
+@keyframes rlm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rlt{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.rlg[aria-hidden]{display:none}.rlg{flex-wrap:wrap;justify-content:center;row-gap:28px}}
+.m .rlw{--rh:46px;margin-top:22px;padding:24px 0}
+.m .rlt{animation-duration:30s}
+.m .rlg{gap:44px;padding:0 22px}
+.m .rlg img{filter:grayscale(1) contrast(1.15);opacity:.6}
+.m.tb .rlw{--rh:54px}
 </style>
 </helmet>
 
@@ -1391,7 +1407,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 <!-- 12 · réseau + philanthropie -->
 <section class="sec" style="padding-top:60px;padding-bottom:60px" data-location="reseau">
  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><h2 class="d2" style="font-size:52px">Un réseau qui rend tout cela possible</h2><a href="/soutenir-mana/entreprises-et-allies/" data-path="/soutenir-mana/entreprises-et-allies/" class="trk-alliance lk">entreprises et alliés <svg class="in" width="18" height="16" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <div class="ls"><div>Logo autorisé · à confirmer</div><div>Logo autorisé · à confirmer</div><div>Logo autorisé · à confirmer</div><div>Logo autorisé · à confirmer</div><div>Logo autorisé · à confirmer</div><div>Logo autorisé · à confirmer</div></div>
+ <div class="rlw" role="region" aria-label="Nos partenaires et alliés"><div class="rlt"><ul class="rlg"><li><img src="assets/logo_cssmb.png" alt="Centre de services scolaire Marguerite-Bourgeoys" style="height:calc(var(--rh) * 0.950)" loading="lazy"></li><li><img src="assets/logo_zaga.png" alt="Députée Alejandra Zaga Mendez, Assemblée nationale du Québec" style="height:calc(var(--rh) * 0.974)" loading="lazy"></li><li><img src="assets/logo_desjardins.png" alt="Desjardins" style="height:calc(var(--rh) * 0.749)" loading="lazy"></li><li><img src="assets/logo_berlingot.png" alt="Le Berlingot" style="height:calc(var(--rh) * 1.320)" loading="lazy"></li><li><img src="assets/logo_sante.png" alt="Santé Québec" style="height:calc(var(--rh) * 0.779)" loading="lazy"></li><li><img src="assets/logo_verdun.png" alt="Arrondissement de Verdun, Ville de Montréal" style="height:calc(var(--rh) * 0.998)" loading="lazy"></li><li><img src="assets/logo_pcc.png" alt="Power Corporation du Canada" style="height:calc(var(--rh) * 1.014)" loading="lazy"></li></ul><ul class="rlg" aria-hidden="true"><li><img src="assets/logo_cssmb.png" alt="" style="height:calc(var(--rh) * 0.950)" loading="lazy"></li><li><img src="assets/logo_zaga.png" alt="" style="height:calc(var(--rh) * 0.974)" loading="lazy"></li><li><img src="assets/logo_desjardins.png" alt="" style="height:calc(var(--rh) * 0.749)" loading="lazy"></li><li><img src="assets/logo_berlingot.png" alt="" style="height:calc(var(--rh) * 1.320)" loading="lazy"></li><li><img src="assets/logo_sante.png" alt="" style="height:calc(var(--rh) * 0.779)" loading="lazy"></li><li><img src="assets/logo_verdun.png" alt="" style="height:calc(var(--rh) * 0.998)" loading="lazy"></li><li><img src="assets/logo_pcc.png" alt="" style="height:calc(var(--rh) * 1.014)" loading="lazy"></li></ul></div></div>
  <div class="fl mesh dk" style="margin-top:28px;min-height:340px;padding:56px 60px;flex-direction:row;align-items:flex-end;justify-content:space-between">
   <div class="mk m-ol ol" style="right:-60px;top:-300px;width:760px;height:950px"></div>
   <div style="position:relative;max-width:640px"><h3 class="d2" style="font-size:60px">MANA, partenaire institutionnel</h3><p class="body" style="color:#C8DCF2;margin-top:18px;max-width:520px">Mission, programmes, résultats et possibilités de collaboration pour les organisations et les philanthropes.</p></div>
