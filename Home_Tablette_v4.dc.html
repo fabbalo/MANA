@@ -1440,17 +1440,18 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .ft .fhl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;line-height:1.45;color:#fff}
 .ft .fhl+.fhl{margin-top:2px!important}
 .ft .fha{font-weight:500}
-.ft .fhb{color:#F2BB1A;text-align:right;font-variant-numeric:tabular-nums}
+.ft .fhb{color:#F2BB1A;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ft .fhl.hid,.ft .fhn.hid{display:none}
 .ft .fhn{margin-top:10px!important;padding-top:10px;border-top:1px dashed rgba(255,255,255,.22);font-size:13.5px;line-height:1.45;color:#DCEAF7}
-.ft .top>div:first-child{grid-row:1 / span 2}
-.ft .fnl{grid-column:2 / -1;grid-row:2;align-self:end;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 26px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ft .top{row-gap:24px!important}
+.ft .top>.fhr{grid-column:1;grid-row:2;margin-top:0;max-width:none;align-self:stretch}
+.ft .top{grid-template-columns:minmax(290px,1.2fr) 1fr 1fr 1fr!important}
+.ft .fnl{grid-column:2 / -1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;padding:18px 20px 20px 26px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .ft .fnl p{margin:0}
 .ft .fnt{font-size:19px;font-weight:500;letter-spacing:-.01em;background:linear-gradient(100deg,#fff 0%,#fff 40%,#A9D1F5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ft .fns{margin-top:3px!important;font-size:14.5px;color:#A8C4E4}
-.ft .fnl .nlb{flex:1 1 auto;max-width:470px;margin-top:0}
+.ft .fnl .nlb{flex:none;max-width:none;margin-top:0}
 .ft .fnl .nlb input{min-width:0}
-@media (max-width:1180px){.ft .fnl{flex-direction:column;align-items:stretch;gap:14px}.ft .fnl .nlb{max-width:none}}
 .m .ft .fnl{margin-top:32px;flex-direction:column;align-items:stretch;gap:14px;padding:20px 18px}
 .m .ft .fnl .nlb{max-width:none}
 .m .ft .fco{margin-top:20px;font-size:14.5px}
