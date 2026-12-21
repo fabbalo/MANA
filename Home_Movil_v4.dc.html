@@ -1549,6 +1549,9 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
+    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#nous-trouver"]'); if (!a) return; e.preventDefault(); e.stopPropagation();
+      const s = document.getElementById('nous-trouver'); if (!s) return; const y = s.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 110 : 150);
+      const y0 = window.scrollY, t0 = performance.now(), D = Math.min(1600, 600 + Math.abs(y - y0) / 12), ez = (k) => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; const st = (n) => { const k = Math.min(1, (n - t0) / D); const yt = Math.min(s.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 110 : 150), document.documentElement.scrollHeight - window.innerHeight); window.scrollTo(0, y0 + (yt - y0) * ez(k)); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); setTimeout(() => { const t = s.querySelector('.lct.on') || s.querySelector('.lct'); if (t) t.focus({ preventScroll:true }); }, 1700); }, true);
     { const sec = document.getElementById('nous-trouver'); if (sec) { const ul = sec.querySelector('.lcl');
       const upd = () => { const a = ul.scrollLeft > 4, b = ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4; sec.classList.toggle('lcL', a); sec.classList.toggle('lcR', b); sec.classList.toggle('lcN', ul.scrollWidth > ul.clientWidth + 4); };
       ul.addEventListener('scroll', upd, { passive:true }); window.addEventListener('resize', upd); setTimeout(upd, 300); upd();
