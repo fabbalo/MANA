@@ -1425,7 +1425,7 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .m .lct.on{min-height:94px;padding-top:18px}
 .m .lcc{font-size:16px}
 .m .lcfi{height:420px;border-radius:0 0 18px 18px}
-.m .lco{left:10px;right:10px;top:auto;bottom:10px;max-width:none;padding:14px 16px}
+.m .lco{left:10px;right:60px;top:10px;bottom:auto;max-width:none;padding:14px 16px}
 .m .lcx{top:10px;right:10px}
 .m.tb .lct{width:270px}
 .m.tb .lco{left:16px;right:auto;top:16px;bottom:auto;max-width:340px}
@@ -1819,7 +1819,7 @@ class Component extends DCLogic {
     if (r.left < u.left + 8 || r.right > u.right - 8) ul.scrollBy({ left: r.left - u.left - (u.width - r.width) / 2, behavior:'smooth' }); }
   lcSync(scroll){ this.lcTab(); const f = document.querySelector('#nous-trouver .lcf'); const o = document.querySelector('#nous-trouver .lco.on'); if (!f || !o || !this.state.lm) return;
     const fr = f.querySelector('iframe'); const src = 'https://www.google.com/maps?q=' + encodeURIComponent(o.dataset.q) + '&hl=fr&z=15&output=embed'; if (fr.getAttribute('src') !== src) fr.src = src;
-    if (scroll) setTimeout(() => { const r = f.getBoundingClientRect(); const over = r.bottom - window.innerHeight + 24; if (over > 0) window.scrollBy({ top: Math.min(over, r.top - 140), behavior:'smooth' }); }, 650); }
+    if (scroll) setTimeout(() => { const r = f.getBoundingClientRect(); const over = r.bottom - window.innerHeight + (window.innerWidth < 900 ? 112 : 24); if (over > 0) window.scrollBy({ top: Math.min(over, r.top - 140), behavior:'smooth' }); }, 650); }
   renderVals(){
     const s = this.state; const cur = s.accH === null ? s.acc : s.accH;
     const p = s.p, L = (a, b) => a + (b - a) * p;
