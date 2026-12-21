@@ -1826,6 +1826,9 @@ class Component extends DCLogic {
     v.addEventListener('playing', () => { if (!this.state.vp || !this.state.vr) this.setState({ vr:true, vp:true }); });
     v.addEventListener('pause', () => { if (this.state.vp) this.setState({ vp:false }); }); };
     go(); }
+  gzPick(g){ const o = (this._hp || []).find(o => o.c.id === 'gl'); let pinned = false;
+    if (o && o.L) { const t = o.s0.getBoundingClientRect().top; pinned = t <= o.T + 1; }
+    this.setState({ gg:g }, () => { if (this._hpM) this._hpM(); if (pinned && o) { const t = o.s0.getBoundingClientRect().top; const d = t - o.T; if (Math.abs(d) > 1) { window.scrollTo({ top: window.scrollY + d, behavior:'instant' }); } if (this._hpU) this._hpU(); } }); }
   gzOpen(g, k){ this._gzF = document.activeElement; this.setState({ zon:1, zg:g, zy:0 }, () => { this.gzShow(k, true, true); const x = document.querySelector('.gz .gzx'); if (x) setTimeout(() => x.focus({ preventScroll:true }), 60); });
     document.documentElement.style.overflow = 'hidden'; }
   gzClose(){ this.setState({ zon:0 }); document.documentElement.style.overflow = ''; if (this._gzF && this._gzF.focus) this._gzF.focus({ preventScroll:true }); }
@@ -1981,7 +1984,7 @@ class Component extends DCLogic {
       v.prev = () => this.svTo(Math.max(0, (this.state.idx || 0) - 1)); v.next = () => this.svTo(Math.min(mx(), (this.state.idx || 0) + 1));
       v.pup = (e) => { if (this.dx0 == null) return; const d = e.clientX - this.dx0; this.dx0 = null; this.setState({ dragging:false }); if (d < -50) this.svTo(Math.min(mx(), (this.state.idx || 0) + 1)); else if (d > 50) this.svTo(Math.max(0, (this.state.idx || 0) - 1)); }; }
     { const RIB = [[0,1,2,3,4,5,6,7],[19,30,33,45,11,21,37,42,7,22,31,13],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7]], NY = [3, 1, 3, 2, 2]; const g0 = s.gg || 0, zg = s.zg || 0, zy = s.zy || 0;
-      for (let g = 0; g < NY.length; g++) { v['gm' + g] = g === g0 ? 'on' : ''; v['gp' + g] = g === g0 ? 'true' : 'false'; v['gr' + g] = g === g0 ? 'on' : ''; v['gc' + g] = () => this.setState({ gg:g }, () => { if (this._hpM) this._hpM(); });
+      for (let g = 0; g < NY.length; g++) { v['gm' + g] = g === g0 ? 'on' : ''; v['gp' + g] = g === g0 ? 'true' : 'false'; v['gr' + g] = g === g0 ? 'on' : ''; v['gc' + g] = () => this.gzPick(g);
         for (let k = 0; k < RIB[g].length; k++) { const idx = RIB[g][k]; v['gi' + g + '_' + k] = () => this.gzOpen(g, idx); }
         v['zn' + g] = g === zg ? 'on' : ''; v['zy' + g] = g === zg ? 'on' : '';
         for (let j = 0; j < NY[g]; j++) { const on = g === zg && j === zy; v['zc' + g + '_' + j] = on ? 'on' : ''; v['zs' + g + '_' + j] = on ? 'on' : ''; v['zk' + g + '_' + j] = () => this.setState({ zy:j }, () => this.gzShow(0, true)); } }
