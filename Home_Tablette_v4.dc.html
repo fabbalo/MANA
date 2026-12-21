@@ -927,9 +927,9 @@ details.fq .fa{font-size:15px;padding:0 30px 18px 0}
 .gxm button.on{font-weight:500}
 .gxm button:focus-visible,.gzy button:focus-visible{outline:2px solid #1A6AB2;outline-offset:4px;border-radius:4px}
 .gxr{position:sticky;top:var(--hpT,112px);z-index:1;width:100vw;margin-left:calc(50% - 50vw)}
-.gxk{display:grid;will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.gxtr{grid-area:1/1;display:flex;gap:12px;margin-left:-5vw;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
-.gxtr.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.gxk{display:grid;grid-template-columns:minmax(0,1fr)}
+.gxtr{grid-area:1/1;display:flex;gap:12px;margin-left:-5vw;opacity:0;visibility:hidden;will-change:transform;transition:opacity .5s ease,visibility 0s .5s,transform .45s cubic-bezier(.22,1,.36,1)}
+.gxtr.on{opacity:1;visibility:visible;transition:opacity .5s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 .gxf{all:unset;box-sizing:border-box;flex:0 0 auto;width:clamp(300px,26.5vw,470px);aspect-ratio:3/2;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#E8F0F8;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .gxtr.on .gxf{opacity:1;transform:none;transition-delay:calc(var(--i) * 55ms)}
 .gxf img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
@@ -1665,12 +1665,12 @@ class Component extends DCLogic {
       const cr = c.getBoundingClientRect(), ar = b.getBoundingClientRect(); const vert = c.scrollHeight > c.clientHeight + 2;
       if (vert) { if (ar.top < cr.top + 8 || ar.bottom > cr.bottom - 8) c.scrollBy({ top: ar.top - cr.top - (cr.height - ar.height) / 2, behavior: reset ? 'auto' : 'smooth' }); }
       else if (ar.left < cr.left + 8 || ar.right > cr.right - 8) c.scrollBy({ left: ar.left - cr.left - (cr.width - ar.width) / 2, behavior: reset ? 'auto' : 'smooth' }); }); }
-  hpInit(){ const C = [{id:'sv',sec:'[data-location="services"]',stk:'.cw7',trk:'.sc7',mode:'sl',hd:'h2',hb:92},{id:'nw',sec:'[data-location="agenda"]',stk:'.nw9',trk:'.nw9',mode:'tx',hd:'h2',hb:92},{id:'gl',sec:'[data-location="galerie"]',stk:'.gxr',trk:'.gxk',mode:'tx',hd:'prev',hb:92}]; this._hp = [];
+  hpInit(){ const C = [{id:'sv',sec:'[data-location="services"]',stk:'.cw7',trk:'.sc7',mode:'sl',hd:'h2',hb:92},{id:'nw',sec:'[data-location="agenda"]',stk:'.nw9',trk:'.nw9',mode:'tx',hd:'h2',hb:92},{id:'gl',sec:'[data-location="galerie"]',stk:'.gxr',trk:'.gxtr.on',dyn:1,mode:'tx',hd:'prev',hb:92}]; this._hp = [];
     for (const c of C) { const sec = document.querySelector(c.sec); if (!sec) continue; const stk = sec.querySelector(c.stk), trk = sec.querySelector(c.trk), s0 = sec.querySelector('.hps0'), sp = sec.querySelector('.hpsp');
       const hd = c.hd === 'prev' ? (s0 && s0.previousElementSibling) : (c.hd ? sec.querySelector(c.hd) : null);
       if (stk && trk && s0 && sp) this._hp.push({ c, sec, stk, trk, s0, sp, hd, gap: hd ? Math.max(0, s0.getBoundingClientRect().top - hd.getBoundingClientRect().bottom) : 0, D:0, L:0, T:0 }); }
     if (!this._hp.length) return;
-    this._hpM = () => { const vh = window.innerHeight; for (const o of this._hp) { const D = Math.max(0, o.trk.scrollWidth - o.trk.clientWidth); const ch = o.stk.getBoundingClientRect().height;
+    this._hpM = () => { const vh = window.innerHeight; for (const o of this._hp) { if (o.c.dyn) { const t = o.sec.querySelector(o.c.trk); if (t && t !== o.trk) { o.trk.style.transform = ''; o.trk = t; } } const D = Math.max(0, o.trk.scrollWidth - o.trk.clientWidth); const ch = o.stk.getBoundingClientRect().height;
         let T = Math.max(o.c.hb, Math.round(o.c.hb + (vh - o.c.hb - ch) / 2));
         if (o.hd) { const hh = o.hd.getBoundingClientRect().height, all = hh + o.gap + ch; if (D > 0 && vh - o.c.hb - all >= 24) { const T0 = Math.round(o.c.hb + (vh - o.c.hb - all) / 2); o.hd.style.position = 'sticky'; o.hd.style.top = T0 + 'px'; o.hd.style.zIndex = '1'; T = Math.round(T0 + hh + o.gap); } else { o.hd.style.position = ''; o.hd.style.top = ''; } }
         o.D = D; o.L = Math.round(D * 1.15); o.T = T;
@@ -1785,7 +1785,7 @@ class Component extends DCLogic {
     v.setN = (e) => this.setState({ selN: e.target.selectedIndex });
     v.goSv = (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); this.goSv(); };
     { const RIB = [[0,1,2,3,4,5,6,7],[19,30,33,45,11,21,37,42,7,22,31,13],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7]], NY = [3, 1, 3, 2, 2]; const g0 = s.gg || 0, zg = s.zg || 0, zy = s.zy || 0;
-      for (let g = 0; g < NY.length; g++) { v['gm' + g] = g === g0 ? 'on' : ''; v['gp' + g] = g === g0 ? 'true' : 'false'; v['gr' + g] = g === g0 ? 'on' : ''; v['gc' + g] = () => this.setState({ gg:g });
+      for (let g = 0; g < NY.length; g++) { v['gm' + g] = g === g0 ? 'on' : ''; v['gp' + g] = g === g0 ? 'true' : 'false'; v['gr' + g] = g === g0 ? 'on' : ''; v['gc' + g] = () => this.setState({ gg:g }, () => { if (this._hpM) this._hpM(); });
         for (let k = 0; k < RIB[g].length; k++) { const idx = RIB[g][k]; v['gi' + g + '_' + k] = () => this.gzOpen(g, idx); }
         v['zn' + g] = g === zg ? 'on' : ''; v['zy' + g] = g === zg ? 'on' : '';
         for (let j = 0; j < NY[g]; j++) { const on = g === zg && j === zy; v['zc' + g + '_' + j] = on ? 'on' : ''; v['zs' + g + '_' + j] = on ? 'on' : ''; v['zk' + g + '_' + j] = () => this.setState({ zy:j }, () => this.gzShow(0, true)); } }
