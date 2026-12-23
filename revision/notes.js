@@ -1,7 +1,7 @@
 /* Notes de révision MANA — copie figée ; les notes partent par Web3Forms seulement quand on clique sur « envoyer » */
 (() => {
   const DEST = 'fabianbaezalopez@gmail.com';                     // courriel de réception (facultatif)
-  const CLE = '';                        // clé d'accès publique Web3Forms ; vide = envoi par la messagerie
+  const CLE = 'bebc5fdc-12f5-436e-a0ea-4bf0377a0def';                        // clé d'accès publique Web3Forms ; vide = envoi par la messagerie
   const REV = document.currentScript.dataset.rev;
   const PAGE = /Movil/.test(location.pathname) ? 'Mobile' : /Tablette/.test(location.pathname) ? 'Tablette' : 'Ordinateur';
   const KEY = 'mana-notes-' + REV;
