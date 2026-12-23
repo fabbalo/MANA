@@ -1,6 +1,6 @@
 /* Notes de révision MANA — copie figée, aucune donnée envoyée à un serveur */
 (() => {
-  const DEST = '';                       // courriel de réception (facultatif)
+  const DEST = 'fabianbaezalopez@gmail.com';                     // courriel de réception (facultatif)
   const REV = document.currentScript.dataset.rev;
   const PAGE = /Movil/.test(location.pathname) ? 'Mobile' : /Tablette/.test(location.pathname) ? 'Tablette' : 'Ordinateur';
   const KEY = 'mana-notes-' + REV;
