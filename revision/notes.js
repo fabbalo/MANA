@@ -1,4 +1,4 @@
-/* Notes de révision MANA — copie figée, aucune donnée envoyée à un serveur */
+/* Notes de révision MANA — copie figée ; les notes partent par FormSubmit seulement quand on clique sur « envoyer » */
 (() => {
   const DEST = 'fabianbaezalopez@gmail.com';                     // courriel de réception (facultatif)
   const REV = document.currentScript.dataset.rev;
@@ -31,6 +31,7 @@
   textarea{display:block;width:100%;height:112px;resize:none;margin:12px 0;border:1px solid #b9c4d2;border-radius:12px;padding:12px;font-size:16px;line-height:1.4;color:#0A2342;background:#fff}
   .row{display:flex;gap:8px;flex-wrap:wrap}
   .pri{background:#1A6AB2;color:#fff}.pri:hover{background:#0A2342}
+  .pri:disabled{background:#dfe6ee;color:#44566c;cursor:default}
   .sec{background:#EAF1F8;color:#0A2342}.sec:hover{background:#d6e4f2}
   .panel{position:fixed;right:20px;bottom:88px;width:min(400px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;color:#0A2342;border-radius:24px;padding:24px;pointer-events:auto;box-shadow:0 20px 60px rgba(10,35,66,.3)}
   .m .panel{right:12px;bottom:160px;max-height:calc(100vh - 180px)}
@@ -89,18 +90,18 @@
     if (!notes.length) open = false;
     panel.hidden = !open;
     if (open) {
-      panel.innerHTML = '<h2>Mes notes</h2><p>Elles restent sur cet appareil tant que vous ne les envoyez pas.</p><ol tabindex="0"></ol><div class="row"><button class="pri mail">envoyer par courriel</button><button class="sec copy">copier</button></div><p class="msg" role="status" hidden></p>';
+      panel.innerHTML = '<h2>Mes notes</h2><p>Elles restent sur cet appareil jusqu’à l’envoi. La livraison passe par le service FormSubmit.</p><ol tabindex="0"></ol><div class="row"><button class="pri go"></button><button class="sec copy">copier</button></div><p class="msg" role="status" hidden></p>';
       const ol = panel.querySelector('ol');
       notes.forEach((n, i) => { const li = document.createElement('li');
         li.innerHTML = '<b></b><div></div><button class="e">modifier</button><button class="d">supprimer</button>';
-        li.querySelector('b').textContent = (i + 1) + '. ' + n.sec + ' · ' + n.page; li.querySelector('div').textContent = n.text;
+        li.querySelector('b').textContent = (i + 1) + '. ' + n.sec + ' · ' + n.page + (n.sent ? ' · envoyée' : ''); li.querySelector('div').textContent = n.text;
         li.querySelector('.e').onclick = () => { open = false; edit(n, innerWidth / 2, innerHeight / 2); render(); };
         li.querySelector('.d').onclick = () => { notes = notes.filter(x => x !== n); render(); }; ol.append(li); });
-      panel.querySelector('.mail').onclick = send; panel.querySelector('.copy').onclick = () => copy();
+      const go = panel.querySelector('.go'), left = notes.filter(n => !n.sent).length; go.textContent = left ? 'envoyer' + (left < notes.length ? ' (' + left + ')' : '') : 'déjà envoyées'; go.disabled = !left; go.onclick = post; panel.querySelector('.copy').onclick = () => copy();
     }
   };
-  const text = () => 'Notes sur la page d’accueil MANA (révision ' + REV + ')\n\n' + notes.map((n, i) =>
-    (i + 1) + '. [' + n.page + '] ' + n.sec + (n.what && n.what !== n.sec ? '\n   Élément : ' + n.what : '') +
+  const text = only => 'Notes sur la page d’accueil MANA (révision ' + REV + ')\n\n' + notes.filter(n => !only || !n.sent).map(n =>
+    (notes.indexOf(n) + 1) + '. [' + n.page + '] ' + n.sec + (n.what && n.what !== n.sec ? '\n   Élément : ' + n.what : '') +
     '\n   Position : ' + n.y + ' px du haut, ' + n.x + ' % de la largeur (écran ' + n.w + ' px)\n   Note : ' + n.text).join('\n\n');
   const say = t => { const m = panel.querySelector('.msg'); m.hidden = false; m.textContent = t; };
   const copy = async quiet => {
@@ -109,6 +110,22 @@
     if (!ok) { let o = panel.querySelector('.out'); if (!o) { o = document.createElement('textarea'); o.className = 'out'; o.readOnly = true; o.setAttribute('aria-label', 'Texte des notes'); panel.append(o); } o.value = text(); o.focus(); o.select(); }
     if (!quiet) say(ok ? 'Notes copiées. Collez-les dans un message.' : 'Sélectionnez le texte ci-dessous et copiez-le.');
     return ok;
+  };
+  const post = async () => {
+    const go = panel.querySelector('.go'), batch = notes.filter(n => !n.sent), body = text(true);
+    go.disabled = true; go.textContent = 'envoi en cours…';
+    let ok = false;
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+      const q = await fetch('https://formsubmit.co/ajax/' + DEST, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'Notes sur la page d’accueil MANA (' + batch.length + ')', _template: 'box', _captcha: 'false', Notes: body }) });
+      clearTimeout(t); const j = await q.json(); ok = q.ok && String(j.success) === 'true';
+    } catch (e) {}
+    if (ok) batch.forEach(n => { n.sent = true; });
+    open = true; render();
+    if (ok) say('Notes envoyées. Merci !');
+    else { say('L’envoi n’a pas fonctionné. Vos notes sont conservées : réessayez, copiez-les ou passez par votre messagerie.');
+      const b = document.createElement('button'); b.className = 'sec mail'; b.textContent = 'ouvrir ma messagerie'; b.onclick = send; panel.querySelector('.row').append(b); }
   };
   const send = async () => {
     const ok = await copy(true), long = encodeURIComponent(text()).length > 1800;
@@ -137,7 +154,7 @@
     edit({ id: String(Date.now()), page: PAGE, path: path(el), fx: (e.clientX - r.left) / (r.width || 1), fy: (e.clientY - r.top) / (r.height || 1),
       x: Math.round(e.clientX / innerWidth * 100), y: Math.round(e.clientY + scrollY), w: innerWidth, sec: d.sec, what: d.what, text: '' }, e.clientX, e.clientY);
   };
-  card.onsubmit = e => { e.preventDefault(); const t = area.value.trim(); if (!t) { area.focus(); return; } draft.text = t; if (!notes.includes(draft)) notes.push(draft); close(); };
+  card.onsubmit = e => { e.preventDefault(); const t = area.value.trim(); if (!t) { area.focus(); return; } if (draft.text !== t) draft.sent = false; draft.text = t; if (!notes.includes(draft)) notes.push(draft); close(); };
   /* la page ne doit pas réagir à ce qui se passe dans l'outil */
   ['click', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'keydown', 'keyup', 'keypress'].forEach(t => R.addEventListener(t, e => {
     if (t === 'keydown' && e.key === 'Escape') { if (!card.hidden) close(); else if (mode) $('.cancel').click(); else if (open) { open = false; render(); $('.list').focus(); } }
