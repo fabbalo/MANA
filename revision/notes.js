@@ -1,6 +1,7 @@
-/* Notes de révision MANA — copie figée ; les notes partent par FormSubmit seulement quand on clique sur « envoyer » */
+/* Notes de révision MANA — copie figée ; les notes partent par Web3Forms seulement quand on clique sur « envoyer » */
 (() => {
   const DEST = 'fabianbaezalopez@gmail.com';                     // courriel de réception (facultatif)
+  const CLE = '';                        // clé d'accès publique Web3Forms ; vide = envoi par la messagerie
   const REV = document.currentScript.dataset.rev;
   const PAGE = /Movil/.test(location.pathname) ? 'Mobile' : /Tablette/.test(location.pathname) ? 'Tablette' : 'Ordinateur';
   const KEY = 'mana-notes-' + REV;
@@ -90,14 +91,14 @@
     if (!notes.length) open = false;
     panel.hidden = !open;
     if (open) {
-      panel.innerHTML = '<h2>Mes notes</h2><p>Elles restent sur cet appareil jusqu’à l’envoi. La livraison passe par le service FormSubmit.</p><ol tabindex="0"></ol><div class="row"><button class="pri go"></button><button class="sec copy">copier</button></div><p class="msg" role="status" hidden></p>';
+      panel.innerHTML = '<h2>Mes notes</h2><p>Elles restent sur cet appareil jusqu’à l’envoi. ' + (CLE ? 'La livraison passe par le service Web3Forms.' : '') + '</p><ol tabindex="0"></ol><div class="row"><button class="pri go"></button><button class="sec copy">copier</button></div><p class="msg" role="status" hidden></p>';
       const ol = panel.querySelector('ol');
       notes.forEach((n, i) => { const li = document.createElement('li');
         li.innerHTML = '<b></b><div></div><button class="e">modifier</button><button class="d">supprimer</button>';
         li.querySelector('b').textContent = (i + 1) + '. ' + n.sec + ' · ' + n.page + (n.sent ? ' · envoyée' : ''); li.querySelector('div').textContent = n.text;
         li.querySelector('.e').onclick = () => { open = false; edit(n, innerWidth / 2, innerHeight / 2); render(); };
         li.querySelector('.d').onclick = () => { notes = notes.filter(x => x !== n); render(); }; ol.append(li); });
-      const go = panel.querySelector('.go'), left = notes.filter(n => !n.sent).length; go.textContent = left ? 'envoyer' + (left < notes.length ? ' (' + left + ')' : '') : 'déjà envoyées'; go.disabled = !left; go.onclick = post; panel.querySelector('.copy').onclick = () => copy();
+      const go = panel.querySelector('.go'), left = notes.filter(n => !n.sent).length; go.textContent = left ? 'envoyer' + (CLE ? (left < notes.length ? ' (' + left + ')' : '') : ' par courriel') : 'déjà envoyées'; go.disabled = !left; go.onclick = CLE ? post : send; panel.querySelector('.copy').onclick = () => copy();
     }
   };
   const text = only => 'Notes sur la page d’accueil MANA (révision ' + REV + ')\n\n' + notes.filter(n => !only || !n.sent).map(n =>
@@ -117,8 +118,8 @@
     let ok = false;
     try {
       const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
-      const q = await fetch('https://formsubmit.co/ajax/' + DEST, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'Notes sur la page d’accueil MANA (' + batch.length + ')', _template: 'box', _captcha: 'false', Notes: body }) });
+      const q = await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: CLE, from_name: 'Révision MANA', subject: 'Notes sur la page d’accueil MANA (' + batch.length + ')', message: body }) });
       clearTimeout(t); const j = await q.json(); ok = q.ok && String(j.success) === 'true';
     } catch (e) {}
     if (ok) batch.forEach(n => { n.sent = true; });
