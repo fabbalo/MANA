@@ -1654,7 +1654,7 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .hvx:hover,.hvf:hover{background:rgba(10,35,66,.6)}
 .hvx:focus-visible,.hvf:focus-visible,.trk-video.dmpm:focus-visible{outline:3px solid #F2BB1A;outline-offset:3px}
 
-.h .hpx{gap:0;height:clamp(500px,calc(100vh - 226px),620px)}
+.h .hpx{gap:0;height:var(--hh)}
 .h .hpn.big,.h6.vo .hpn.big{flex:1 1 0}
 .h .hpn.r{flex:0 1 0;margin-left:0;visibility:hidden;transition:flex-grow .9s cubic-bezier(.22,1,.36,1),margin .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
 .h .h6.vo .hpn.r{flex-grow:2.05;margin-left:12px;visibility:visible;transition:flex-grow .9s cubic-bezier(.22,1,.36,1),margin .9s cubic-bezier(.22,1,.36,1),visibility 0s}
@@ -1664,8 +1664,9 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .h .h6.vo .tx6{top:0;bottom:52px}
 .h .ld6{margin-top:22px}
 .h .hpn.big .hr1{object-position:55% 64%!important}.h .hpn.big .hr0{object-position:62% 34%!important}
-.h .hpn.big .hr2{left:auto;right:0;width:66%;object-position:50% 0!important;transform-origin:50% 20%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 34%);mask:linear-gradient(90deg,transparent 0,#000 34%)}
-.h .h6.vo .hpn.big .hr2{width:100%}
+.h .h6{--hh:clamp(500px,calc(100vh - 226px),620px)}
+.h .hpn.big .hr2:not(.hrb){left:auto;right:0;top:0;bottom:auto;width:calc(var(--hh)*1.17);height:calc(var(--hh)*1.56);max-width:none;object-position:50% 0!important;transform-origin:100% 0;animation:none;-webkit-mask:linear-gradient(90deg,transparent 0,#000 42%);mask:linear-gradient(90deg,transparent 0,#000 42%)}
+.h .hpn.big .hrb{background:linear-gradient(180deg,#a09582 0%,#8b887e 17%,#97928c 33%,#aaa197 50%,#aaa397 67%,#868480 83%,#938d89 100%)}
 @media (max-width:1180px){.h .h6.vo .d6{font-size:clamp(28px,3.1vw,36px)}.h .h6.vo .ld6{font-size:15.5px}}
 .h .ac6{gap:14px;flex-wrap:nowrap}
 .h .dmpm{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:68px;padding:0 34px;box-sizing:border-box;border-radius:999px;font-size:20px;font-weight:500;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(10,35,66,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65);transition:background .3s ease,box-shadow .3s ease,opacity .35s ease .35s}
@@ -1694,7 +1695,7 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 <section class="h6 {{vo}}" data-location="hero">
  <div class="hpx">
   <div class="hpn big">
-   <img class="bgi kb hr6 hr0 {{hr0}}" src="assets/hero_camp_escalade.jpg" alt="Deux enfants du camp de jour sur un mur d’escalade" style="object-position:62% 50%"><img class="bgi kb hr6 hr1 {{hr1}}" src="assets/hero_camp_groupe.jpg" alt="Le groupe du camp de jour de MANA lors d’une sortie nature" style="object-position:55% 62%" loading="lazy"><img class="bgi kb hr6 hr2 {{hr2}}" src="assets/hero_camp_gecko.jpg" alt="Une enfant du camp de jour découvre un gecko" style="object-position:50% 30%" loading="lazy">
+   <img class="bgi kb hr6 hr0 {{hr0}}" src="assets/hero_camp_escalade.jpg" alt="Deux enfants du camp de jour sur un mur d’escalade" style="object-position:62% 50%"><img class="bgi kb hr6 hr1 {{hr1}}" src="assets/hero_camp_groupe.jpg" alt="Le groupe du camp de jour de MANA lors d’une sortie nature" style="object-position:55% 62%" loading="lazy"><span class="bgi hr6 hr2 hrb {{hr2}}" aria-hidden="true"></span><img class="bgi kb hr6 hr2 {{hr2}}" src="assets/hero_camp_gecko.jpg" alt="Une enfant du camp de jour découvre un gecko" style="object-position:50% 30%" loading="lazy">
    <div class="sh6"></div>
    <div class="tx6">
     <h1 class="d6">Votre premier allié <br><span class="gth">à Montréal</span></h1>
