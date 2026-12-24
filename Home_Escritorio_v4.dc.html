@@ -1646,6 +1646,36 @@ opacity:0;scale:.6;transition:opacity .25s ease,scale .3s cubic-bezier(.22,1,.36
 .m.tb h2.d2,.m.tb #banque h2.bqti,.m.tb h2.gxt{font-size:46px}
 h2.d2,h2.gxt{color:#0A2342}
 h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+
+/* ===== hero : un solo cajón ; el video entra con « Découvrir MANA » ===== */
+.hvx,.hvf{all:unset;box-sizing:border-box;position:absolute;z-index:6;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;color:#fff;background:rgba(10,35,66,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);border-radius:999px;transition:background .3s ease,opacity .4s ease .4s,transform .6s cubic-bezier(.22,1,.36,1) .4s}
+.hvx{left:20px;top:20px;width:52px;height:52px}
+.hvf{left:20px;bottom:76px;height:50px;padding:0 22px;font-size:16px;font-weight:500;white-space:nowrap}
+.hvx:hover,.hvf:hover{background:rgba(10,35,66,.6)}
+.hvx:focus-visible,.hvf:focus-visible,.trk-video.dmpm:focus-visible{outline:3px solid #F2BB1A;outline-offset:3px}
+
+.h .hpx{gap:0;height:clamp(500px,calc(100vh - 226px),620px)}
+.h .hpn.big,.h6.vo .hpn.big{flex:1 1 0}
+.h .hpn.r{flex:0 1 0;margin-left:0;visibility:hidden;transition:flex-grow .9s cubic-bezier(.22,1,.36,1),margin .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
+.h .h6.vo .hpn.r{flex-grow:2.05;margin-left:12px;visibility:visible;transition:flex-grow .9s cubic-bezier(.22,1,.36,1),margin .9s cubic-bezier(.22,1,.36,1),visibility 0s}
+.h .hpn.r .hv,.h .hpn.r .pst{left:auto;right:0;width:max(100%,65vw)}
+.h .h6:not(.vo) .hvx,.h .h6:not(.vo) .hvf{opacity:0;transform:translateX(16px)}
+.h .tx6{top:0;bottom:52px;display:flex;flex-direction:column;justify-content:center;max-width:none}
+.h .h6.vo .tx6{top:0;bottom:52px}
+.h .ld6{margin-top:22px}
+.h .hpn.big .hr1{object-position:55% 64%!important}.h .hpn.big .hr0{object-position:62% 34%!important}
+.h .hpn.big .hr2{left:auto;right:0;width:66%;object-position:50% 0!important;transform-origin:50% 20%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 34%);mask:linear-gradient(90deg,transparent 0,#000 34%)}
+.h .h6.vo .hpn.big .hr2{width:100%}
+@media (max-width:1180px){.h .h6.vo .d6{font-size:clamp(28px,3.1vw,36px)}.h .h6.vo .ld6{font-size:15.5px}}
+.h .ac6{gap:14px;flex-wrap:nowrap}
+.h .dmpm{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:68px;padding:0 34px;box-sizing:border-box;border-radius:999px;font-size:20px;font-weight:500;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(10,35,66,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65);transition:background .3s ease,box-shadow .3s ease,opacity .35s ease .35s}
+.h .dmpm:hover{background:rgba(10,35,66,.5);box-shadow:inset 0 0 0 1.5px #fff}
+.h .h6.vo .dmpm{position:absolute;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.h .hpn.big .sh6{background:linear-gradient(90deg,rgba(10,35,66,.96) 0%,rgba(10,35,66,.9) 28%,rgba(10,35,66,.6) 46%,rgba(10,35,66,.16) 66%,rgba(10,35,66,0) 80%),linear-gradient(to top,rgba(10,35,66,.4),rgba(10,35,66,0) 36%)}
+.h .hpn.big::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(10,35,66,.5);opacity:0;transition:opacity .7s ease}
+.h .h6.vo .hpn.big::after{opacity:1}
+.h .tx6{z-index:1}
+@media (prefers-reduced-motion:reduce){.h .hpn,.h .hpn.r{transition:none!important}}
 </style>
 </helmet>
 
@@ -1662,22 +1692,22 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 <!-- 2 · hero -->
 <main id="contenu">
 <section class="h6 {{vo}}" data-location="hero">
- <div class="hpx" onMouseLeave="{{vStop}}">
-  <div class="hpn big" onMouseEnter="{{lEnter}}" onMouseLeave="{{lLeave}}">
+ <div class="hpx">
+  <div class="hpn big">
    <img class="bgi kb hr6 hr0 {{hr0}}" src="assets/hero_camp_escalade.jpg" alt="Deux enfants du camp de jour sur un mur d’escalade" style="object-position:62% 50%"><img class="bgi kb hr6 hr1 {{hr1}}" src="assets/hero_camp_groupe.jpg" alt="Le groupe du camp de jour de MANA lors d’une sortie nature" style="object-position:55% 62%" loading="lazy"><img class="bgi kb hr6 hr2 {{hr2}}" src="assets/hero_camp_gecko.jpg" alt="Une enfant du camp de jour découvre un gecko" style="object-position:50% 30%" loading="lazy">
    <div class="sh6"></div>
    <div class="tx6">
     <h1 class="d6">Votre premier allié <br><span class="gth">à Montréal</span></h1>
     <p class="ld6">Services d’accueil, d’accompagnement et de soutien pour les personnes nouvellement arrivées et les familles de notre communauté.</p>
-    <div class="ac6"><a href="#services" data-path="/services/" class="trk-aide bt bw" onClick="{{goSv}}">Trouver un service <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="hcf" aria-label="Accréditations et repères"><ul class="hcfl"><li><img src="assets/trust_arc.png" alt="Organisme de bienfaisance enregistré auprès de l’Agence du revenu du Canada"></li><li><img src="assets/trust_es.png" alt="Économie sociale, entreprise d’économie sociale"></li><li><img class="wd" src="assets/trust_acq.png" alt="Camp de jour municipal conforme 2025, Association des camps du Québec (ACQ)"></li></ul><p class="hcff"><b>118 familles</b> servies chaque semaine à la banque alimentaire</p></div>
+    <div class="ac6"><a href="#services" data-path="/services/" class="trk-aide bt bw" onClick="{{goSv}}">Trouver un service <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-video dmpm" href="#video-mana" role="button" aria-controls="video-mana" aria-expanded="{{vx}}" onClick="{{vOpen}}">Découvrir MANA <svg class="in" width="22" height="19" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
    </div>
   </div>
-  <div class="hpn r {{vr}} {{vpc}}" id="video-mana" onMouseMove="{{rMove}}" onMouseLeave="{{rLeave}}">
-   <video class="hv" src="assets/vid_d.mp4" muted loop playsinline preload="auto" aria-label="Extrait de la vidéo institutionnelle de MANA"></video>
+  <div class="hpn r {{vr}} {{vpc}}" id="video-mana">
+   <video class="hv" src="assets/vid_d.mp4" muted loop playsinline preload="none" aria-label="Extrait de la vidéo institutionnelle de MANA"></video>
    <img class="bgi pst" src="assets/inst_directora.jpg" alt="Portrait tiré de la vidéo institutionnelle de MANA">
    <div class="vct"><button type="button" class="vb" onClick="{{togglePlay}}" aria-label="{{playLabel}}"><sc-if value="{{vpOff}}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4L19.5 12z" fill="currentColor"/></svg></sc-if><sc-if value="{{vpOn}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.8" width="4.2" height="14.4" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.8" width="4.2" height="14.4" rx="1.2" fill="currentColor"/></svg></sc-if></button><button type="button" class="vb" onClick="{{toggleSound}}" aria-label="{{sndLabel}}"><sc-if value="{{muted}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></sc-if><sc-if value="{{unmuted}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></sc-if></button></div>
    <div class="sh6" style="background:linear-gradient(to top,rgba(10,35,66,.35),rgba(10,35,66,0) 40%)"></div>
-   <button type="button" class="dmp {{dmS}}" onMouseEnter="{{dmIn}}" onMouseLeave="{{dmOut}}" onClick="{{dmClick}}"><span class="dma">Découvrir MANA <svg class="in" width="18" height="16" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dmb">Plein écran <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+   <button type="button" class="hvx" onClick="{{hvX}}" aria-label="Fermer la vidéo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="hvf" onClick="{{dmClick}}">Plein écran <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
  </div>
 
@@ -1871,6 +1901,7 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { menu:null, acc:0, accH:null, bar:0, sc:false, muted:true, idx:0, fl:{} }; }
   componentDidMount(){
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.vo && !this.state.fs && !this.state.zon && window.scrollY < 700) { this.vClose(); setTimeout(() => { const c = document.querySelector('.trk-video'); if (c) c.focus({ preventScroll:true }); }, 60); } });
     document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#nous-trouver"]'); if (!a) return; e.preventDefault(); e.stopPropagation();
       const s = document.getElementById('nous-trouver'); if (!s) return; const y = s.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 110 : 150);
       const y0 = window.scrollY, t0 = performance.now(), D = Math.min(1600, 600 + Math.abs(y - y0) / 12), ez = (k) => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; const st = (n) => { const k = Math.min(1, (n - t0) / D); const yt = Math.min(s.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 110 : 150), document.documentElement.scrollHeight - window.innerHeight); window.scrollTo(0, y0 + (yt - y0) * ez(k)); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); setTimeout(() => { const t = s.querySelector('.lct.on') || s.querySelector('.lct'); if (t) t.focus({ preventScroll:true }); }, 1700); }, true);
@@ -1950,7 +1981,7 @@ class Component extends DCLogic {
     this.t9 = setInterval(() => { this._hi = (this._hi + 1) % 3; this.setState({ hr: this._ho[this._hi] }); }, 36000);
     this.vInit('.hpn.r video.hv');
     this._at = setTimeout(() => { this._armed = true; }, 1200);
-    this._pb = () => { const b = document.querySelector('.hpn.big .ac6 .bt'), x = document.querySelector('.hpx'); if (!b || !x) return; const p = document.querySelector('.dmp'); if (p) { const a = p.querySelector('.dma'), c = p.querySelector('.dmb'); const pd = 2 * parseFloat(getComputedStyle(p).paddingLeft || 26); x.style.setProperty('--dmw', Math.ceil(a.scrollWidth + pd) + 'px'); x.style.setProperty('--dmw2', Math.ceil(c.scrollWidth + pd) + 'px'); } const rb = b.getBoundingClientRect(), rx = x.getBoundingClientRect(); if (this.state.vo) return; const rr = document.getElementById('video-mana').getBoundingClientRect(); const lft = window.innerWidth <= 1200 ? 14 : 24; x.style.setProperty('--pbr', Math.round(rr.width - lft - (parseFloat(x.style.getPropertyValue('--dmw')) || p.offsetWidth)) + 'px'); x.style.setProperty('--pby', Math.round(rb.top - rx.top) + 'px'); x.style.setProperty('--pbh', Math.round(rb.height) + 'px'); };
+    this._pb = () => { return; const b = document.querySelector('.hpn.big .ac6 .bt'), x = document.querySelector('.hpx'); if (!b || !x) return; const p = document.querySelector('.dmp'); if (p) { const a = p.querySelector('.dma'), c = p.querySelector('.dmb'); const pd = 2 * parseFloat(getComputedStyle(p).paddingLeft || 26); x.style.setProperty('--dmw', Math.ceil(a.scrollWidth + pd) + 'px'); x.style.setProperty('--dmw2', Math.ceil(c.scrollWidth + pd) + 'px'); } const rb = b.getBoundingClientRect(), rx = x.getBoundingClientRect(); if (this.state.vo) return; const rr = document.getElementById('video-mana').getBoundingClientRect(); const lft = window.innerWidth <= 1200 ? 14 : 24; x.style.setProperty('--pbr', Math.round(rr.width - lft - (parseFloat(x.style.getPropertyValue('--dmw')) || p.offsetWidth)) + 'px'); x.style.setProperty('--pby', Math.round(rb.top - rx.top) + 'px'); x.style.setProperty('--pbh', Math.round(rb.height) + 'px'); };
     setTimeout(this._pb, 60); setTimeout(this._pb, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._pb()); window.addEventListener('resize', this._pb);
     this.t1 = setInterval(() => { if (this.state.accH === null) this.setState({ acc:(this.state.acc+1)%4 }); }, 5000);
     this.t3 = setInterval(() => { if (this.state.bqH == null) this.setState({ bq:((this.state.bq||0)+1)%4 }); }, 6000);
@@ -1984,7 +2015,7 @@ class Component extends DCLogic {
     this.setState({ fs:true }); const p = f.play(); if (p && p.catch) p.catch(()=>{}); }
   fsClose(){ const f = this.fv(); if (f) f.pause(); document.documentElement.style.overflow = ''; this.setState({ fs:false, vo:false }); }
   vInit(sel){ const go = () => { const v = document.querySelector(sel); if (!v) { this._vt = (this._vt||0) + 1; if (this._vt < 40) setTimeout(go, 100); return; }
-    v.muted = true; v.preload = 'auto';
+    v.muted = true; const pre = () => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused && !v.currentTime) v.load(); } }; document.querySelectorAll('.trk-video').forEach(a => { a.addEventListener('pointerenter', pre); a.addEventListener('focus', pre); });
     v.addEventListener('playing', () => { if (!this.state.vp || !this.state.vr) this.setState({ vr:true, vp:true }); });
     v.addEventListener('pause', () => { if (this.state.vp) this.setState({ vp:false }); }); };
     go(); }
@@ -2163,7 +2194,8 @@ class Component extends DCLogic {
       vr: s.vr ? 'rdy' : '',
       vPlay: () => { const v = this.vid(); if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(()=>{}); } },
       vStop: () => { if (this.state.vo) { clearTimeout(this._pbt); this._pbt = setTimeout(this._pb, 950); } const v = this.vid(); if (v) { v.pause(); v.muted = true; } if (!this.state.muted || this.state.vo) this.setState({ muted:true, vo:false }); },
-      vOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); this.setState({ vo:true }); const v = this.vid(); if (v) { const p = v.play(); if (p && p.catch) p.catch(()=>{}); } },
+      vOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); this.vGo(); setTimeout(() => { const c = document.querySelector('.hvx'); if (c) c.focus({ preventScroll:true }); }, 60); },
+      hvX: () => { this.vClose(); setTimeout(() => { const c = document.querySelector('.trk-video'); if (c) c.focus({ preventScroll:true }); }, 60); },
       togglePlay: (e) => { if (e && e.stopPropagation) e.stopPropagation(); const v = this.vid(); if (!v) return; if (v.paused) { this.setState({ vo:true }); const p = v.play(); if (p && p.catch) p.catch(()=>{}); } else v.pause(); },
       rMove: (e) => { if (!this._armed || this.state.vo) return; const p = document.getElementById('video-mana'); if (!p) return; const r = p.getBoundingClientRect(); const x = (e && e.clientX) || 0;
         if (x - r.left < 90) { clearTimeout(this._it); this._it = null; return; }
@@ -2225,6 +2257,7 @@ class Component extends DCLogic {
           if (same && this._lcH) { this._lcH = false; return; } this._lcH = false; if (same) { this._lcN = k; this.setState({ lm:0 }); } else this.lcOpen(k); }; }
       v.lmO = open ? 'on' : ''; v.lmX = () => { clearTimeout(this._lcI); this._lcH = false; this.setState({ lm:0 }); }; }
     v.fhD = s.fhD || ''; v.fhA = s.fhA || ''; v.fhB = s.fhB || ''; v.fh2 = s.fh2 == null ? 'hid' : s.fh2; v.fhC = s.fhC || ''; v.fhE = s.fhE || ''; v.fhN = s.fhN == null ? 'hid' : s.fhN; v.fhT = s.fhT || '';
+    v.vx = s.vo ? 'true' : 'false';
     const pos = ['front','down','up'];
     const bb = (s.bar||0) % 8; for (let i = 0; i < 8; i++) { const d = (i - bb + 8) % 8; v['k'+i] = 'p' + d + (s.mv ? ' an' : ''); }
     v.g0 = bb < 4 ? 'on' : ''; v.g1 = bb >= 4 ? 'on' : '';
