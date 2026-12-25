@@ -1663,10 +1663,14 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .h .tx6{top:0;bottom:52px;display:flex;flex-direction:column;justify-content:center;max-width:none}
 .h .h6.vo .tx6{top:0;bottom:52px}
 .h .ld6{margin-top:22px}
-.h .hpn.big .hr1{object-position:50% 57%!important}.h .hpn.big .hr0{object-position:62% 34%!important}
+.h .hpn.big .hr1{object-position:50% 57%!important}
 .h .h6{--hh:clamp(500px,calc(100vh - 226px),620px)}
-.h .hpn.big .hr2{object-position:50% 40%!important}
-.h .h6.vo .hpn.big .hr2{object-position:78% 40%!important}
+.h .hpn.big{background:#0A2342}
+@keyframes hrz{from{transform:scale(1)}to{transform:scale(1.05)}}
+.h .hpn.big .hr2{left:auto;right:0;width:68%;object-position:50% 30%!important;transform-origin:100% 45%;animation:hrz 36s ease-out both;-webkit-mask:radial-gradient(ellipse 100% 175% at 100% 42%,#000 0,rgba(0,0,0,1.000) 52.00%,rgba(0,0,0,0.998) 54.88%,rgba(0,0,0,0.984) 57.75%,rgba(0,0,0,0.951) 60.62%,rgba(0,0,0,0.896) 63.50%,rgba(0,0,0,0.820) 66.38%,rgba(0,0,0,0.725) 69.25%,rgba(0,0,0,0.616) 72.12%,rgba(0,0,0,0.500) 75.00%,rgba(0,0,0,0.384) 77.88%,rgba(0,0,0,0.275) 80.75%,rgba(0,0,0,0.180) 83.62%,rgba(0,0,0,0.104) 86.50%,rgba(0,0,0,0.049) 89.38%,rgba(0,0,0,0.016) 92.25%,rgba(0,0,0,0.002) 95.12%,rgba(0,0,0,0.000) 98.00%,transparent 100%);mask:radial-gradient(ellipse 100% 175% at 100% 42%,#000 0,rgba(0,0,0,1.000) 52.00%,rgba(0,0,0,0.998) 54.88%,rgba(0,0,0,0.984) 57.75%,rgba(0,0,0,0.951) 60.62%,rgba(0,0,0,0.896) 63.50%,rgba(0,0,0,0.820) 66.38%,rgba(0,0,0,0.725) 69.25%,rgba(0,0,0,0.616) 72.12%,rgba(0,0,0,0.500) 75.00%,rgba(0,0,0,0.384) 77.88%,rgba(0,0,0,0.275) 80.75%,rgba(0,0,0,0.180) 83.62%,rgba(0,0,0,0.104) 86.50%,rgba(0,0,0,0.049) 89.38%,rgba(0,0,0,0.016) 92.25%,rgba(0,0,0,0.002) 95.12%,rgba(0,0,0,0.000) 98.00%,transparent 100%)}
+.h .h6.vo .hpn.big .hr2{width:100%;object-position:93% 30%!important;-webkit-mask:none;mask:none}
+.h .hpn.big .sh6{transition:opacity 2.6s ease}
+.h .h6:not(.vo) .hr2.on~.sh6{opacity:0}
 @media (max-width:1180px){.h .h6.vo .d6{font-size:clamp(28px,3.1vw,36px)}.h .h6.vo .ld6{font-size:15.5px}}
 .h .ac6{gap:14px;flex-wrap:nowrap}
 .h .dmpm{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:68px;padding:0 34px;box-sizing:border-box;border-radius:999px;font-size:20px;font-weight:500;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(10,35,66,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65);transition:background .3s ease,box-shadow .3s ease,opacity .35s ease .35s}
@@ -1695,7 +1699,7 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 <section class="h6 {{vo}}" data-location="hero">
  <div class="hpx">
   <div class="hpn big">
-   <img loading="lazy" class="bgi kb hr6 hr0 {{hr0}}" src="assets/hero_camp_escalade.jpg" alt="Deux enfants du camp de jour sur un mur d’escalade" style="object-position:62% 50%"><img class="bgi kb hr6 hr1 {{hr1}}" src="assets/hero_groupe_2026.webp" alt="Le groupe du camp de jour de MANA réuni pendant une sortie" style="object-position:62% 60%" loading="lazy"><img class="bgi kb hr6 hr2 {{hr2}}" src="assets/hero_filet_2025.webp" alt="Des enfants et une équipe d’animation du camp de jour sautent dans un filet suspendu" fetchpriority="high">
+   <img class="bgi kb hr6 hr1 {{hr1}}" src="assets/hero_groupe_2026.webp" alt="Le groupe du camp de jour de MANA réuni pendant une sortie" loading="lazy"><img class="bgi hr6 hr2 {{hr2}}" src="assets/hero_accueil.webp" alt="L’équipe de MANA accueille une personne à sa table d’information" fetchpriority="high">
    <div class="sh6"></div>
    <div class="tx6">
     <h1 class="d6">Votre premier allié <br><span class="gth">à Montréal</span></h1>
@@ -1978,7 +1982,7 @@ class Component extends DCLogic {
     this._bxc = (() => { const fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches; if (!fine) return null; const c = document.createElement('div'); c.className = 'bxcur'; c.setAttribute('aria-hidden','true'); c.innerHTML = '<span class=\'a\'>faire<br>défiler</span><span class=\'b\'>fin du<br>contenu</span><i>↓</i>'; document.body.appendChild(c); let px = -999, py = -999, inA = false, cx = null, cy = null; document.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; const t = e.target.closest && e.target.closest('.bxB .bxsc'); inA = !!t && !!e.target.closest('.v1'); }, { passive:true }); document.addEventListener('mouseleave', () => { inA = false; }); const tick = () => { const t = document.querySelector('.v1 .bxB .bxsc'); let show = false, tx = 0, ty = 0, k = .14; if (t) { const r = t.getBoundingClientRect(); const vis = r.bottom > 80 && r.top < window.innerHeight - 40; if (inA) { show = true; tx = px; ty = py; k = .38; } else if (vis) { show = true; tx = r.left + r.width * .5; ty = Math.min(Math.max(r.top + r.height * .42, 140), window.innerHeight - 120); } c.classList.toggle('end', t.scrollTop + t.clientHeight >= t.scrollHeight - 4); } if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; } c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); }; requestAnimationFrame(tick); return c; })();
     document.addEventListener('pointerdown', (e) => { if (this.state.selO && !(e.target.closest && e.target.closest('.fsel'))) this.setState({ selO:0 }); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.selO) { const b = document.querySelector('.fsel.op .fsb'); this.setState({ selO:0 }); if (b) b.focus(); } });
-    this._ho = [2, 1, 0]; this._hi = 0; this.setState({ hr: this._ho[0] });
+    this._ho = [2, 1]; this._hi = 0; this.setState({ hr: this._ho[0] });
     this.t9 = setInterval(() => { this._hi = (this._hi + 1) % this._ho.length; this.setState({ hr: this._ho[this._hi] }); }, 36000);
     this.vInit('.hpn.r video.hv');
     this._at = setTimeout(() => { this._armed = true; }, 1200);
