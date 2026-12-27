@@ -1503,6 +1503,15 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .m.tb .h6m:not(.b) .d6m{font-size:52px}
 @media (max-width:760px){.m.tb .h6m:not(.b) .d6m{font-size:46px}.m.tb .hp1,.m.tb .hp2,.m.tb .h6m.b .hp1,.m.tb .h6m.b .hp2{height:620px}.m.tb .h6m:not(.b) .hp1 .hr6{height:62%;bottom:auto;object-position:50% 0!important;-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) 32.0%,rgba(0,0,0,0.998) 34.6%,rgba(0,0,0,0.984) 37.1%,rgba(0,0,0,0.951) 39.7%,rgba(0,0,0,0.896) 42.2%,rgba(0,0,0,0.820) 44.8%,rgba(0,0,0,0.725) 47.4%,rgba(0,0,0,0.616) 49.9%,rgba(0,0,0,0.500) 52.5%,rgba(0,0,0,0.384) 55.1%,rgba(0,0,0,0.275) 57.6%,rgba(0,0,0,0.180) 60.2%,rgba(0,0,0,0.104) 62.8%,rgba(0,0,0,0.049) 65.3%,rgba(0,0,0,0.016) 67.9%,rgba(0,0,0,0.002) 70.4%,rgba(0,0,0,0.000) 73.0%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) 32.0%,rgba(0,0,0,0.998) 34.6%,rgba(0,0,0,0.984) 37.1%,rgba(0,0,0,0.951) 39.7%,rgba(0,0,0,0.896) 42.2%,rgba(0,0,0,0.820) 44.8%,rgba(0,0,0,0.725) 47.4%,rgba(0,0,0,0.616) 49.9%,rgba(0,0,0,0.500) 52.5%,rgba(0,0,0,0.384) 55.1%,rgba(0,0,0,0.275) 57.6%,rgba(0,0,0,0.180) 60.2%,rgba(0,0,0,0.104) 62.8%,rgba(0,0,0,0.049) 65.3%,rgba(0,0,0,0.016) 67.9%,rgba(0,0,0,0.002) 70.4%,rgba(0,0,0,0.000) 73.0%)}.m.tb .h6m:not(.b) .tx6m{justify-content:flex-end;bottom:76px}.m.tb .h6m:not(.b) .ld6m{max-width:480px}}
 
+/* Soutenir : les trois cartes en bleu nuancé MANA */
+[data-location="soutenir"] .dc2{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(70% 130% at 4% 0%,rgba(63,143,214,.5),transparent 64%),radial-gradient(55% 120% at 100% 100%,rgba(26,106,178,.5),transparent 62%),linear-gradient(160deg,#123A6B 0%,#0A2342 78%)!important}
+[data-location="soutenir"] .dc2::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 150% at 0% 0%,rgba(63,143,214,.45),transparent 70%),linear-gradient(160deg,#1A5796 0%,#113763 80%);opacity:0;transition:opacity .35s ease}
+[data-location="soutenir"] .dc2 .t,[data-location="soutenir"] .dc2:hover .t{color:#fff!important}
+[data-location="soutenir"] .dc2 .s{color:#C8DCF2}
+[data-location="soutenir"] .dc2 .go{color:#0A2342}
+[data-location="soutenir"] .dc2:focus-visible{outline:3px solid #1A6AB2;outline-offset:3px}
+@media (hover:hover){[data-location="soutenir"] .dc2:hover::before{opacity:1}[data-location="soutenir"] .dc2:hover .go{background:#F2BB1A!important;color:#0A2342!important}}
+@media (hover:none){[data-location="soutenir"] .dc2:hover .go{background:#fff!important;color:#0A2342!important}}
 /* franja de confianza : acreditaciones al final de las cifras */
 .trs{position:relative;max-width:1060px;margin:52px auto 0;padding-top:34px;border-top:1px solid rgba(10,35,66,.16)}
 .trs h3{margin:0 0 24px;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.2;color:#0A2342;text-align:center}
