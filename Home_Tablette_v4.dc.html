@@ -1613,6 +1613,9 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .tb .trs b{font-size:14px}
 @media (max-width:760px){.tb .trs li{flex-direction:column;justify-content:flex-start;text-align:center}.tb .trs i{height:56px!important}}
 @media (max-width:1100px){.h .trs i.w{width:108px}.h .trs li{padding:4px 12px;gap:12px}}
+
+/* accordéon : ouverture douce */
+@supports (interpolate-size:allow-keywords){details.fq{interpolate-size:allow-keywords}details.fq::details-content{block-size:0;overflow:clip;transition:block-size .34s cubic-bezier(.22,1,.36,1),content-visibility .34s allow-discrete}details.fq[open]::details-content{block-size:auto}@media (prefers-reduced-motion:reduce){details.fq::details-content{transition:none}}}
 </style>
 </helmet>
 
@@ -1817,6 +1820,9 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
+    document.addEventListener('click', (e) => { const m = e.target.closest && e.target.closest('details.fq > summary'); if (!m) return; const d = m.parentNode; if (d.open) return;
+      [...d.parentNode.children].forEach(o => { if (o !== d && o.matches('details.fq[open]')) o.open = false; });
+      const see = () => { const t = m.getBoundingClientRect().top; if (t < 130) window.scrollBy({ top:t - 150, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }; setTimeout(see, 380); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.heroB && !this.state.zon) { const w = this.vid(); if (w) { w.pause(); w.muted = true; } this.setState({ heroB:false, hbk:false, muted:true }); setTimeout(() => { const c = document.querySelector('.trk-video'); if (c) c.focus({ preventScroll:true }); }, 60); } });
     document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#nous-trouver"]'); if (!a) return; e.preventDefault(); e.stopPropagation();
       const s = document.getElementById('nous-trouver'); if (!s) return; const y = s.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 110 : 150);
