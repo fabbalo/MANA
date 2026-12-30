@@ -1654,36 +1654,44 @@ main.bp .bkf{display:flex;justify-content:space-between;align-items:center;gap:2
 /* infos pratiques */
 
 /* lecture : texte à gauche, informations à droite */
-main.bp .blc{display:grid;grid-template-columns:minmax(0,660px) minmax(0,540px);justify-content:space-between;gap:88px;align-items:start;padding:84px 72px 0;scroll-margin-top:50px}
+main.bp .blc{display:grid;grid-template-columns:minmax(0,1fr) clamp(470px,35.500vw,640px);gap:clamp(56px,4.600vw,84px);align-items:stretch;padding:84px 72px 0;scroll-margin-top:50px}
+main.bp .blt{display:flex;flex-direction:column}
 main.bp .blt h2{margin:0}
 main.bp .blt .lead{margin:28px 0 0;font-size:22px;line-height:1.5;color:#0A2342}
-main.bp .blt>p{margin:22px 0 0;font-size:18px;line-height:1.7;color:#33485F}
-main.bp .blsr{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#5A6B82}
-main.bp .blt figure{margin:44px 0 0;height:400px;border-radius:30px 170px 30px 30px;overflow:hidden}
-main.bp .blt figure img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
-main.bp .blt h3{margin:44px 0 0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
-main.bp .blt h3+p{margin-top:12px}
-main.bp .bli{background:#fff;border-radius:30px;padding:42px 42px 40px;box-shadow:0 30px 70px -44px rgba(10,35,66,.4)}
+main.bp .blp{margin-top:24px}
+main.bp .blp p+p{margin-top:18px}
+main.bp .blp p{font-size:18px;line-height:1.7;color:#33485F}
+main.bp .blsr{margin:18px 0 0;font-size:14.5px;line-height:1.5;color:#5A6B82}
+main.bp .blt figure{position:relative;flex:1 1 280px;min-height:280px;margin:40px 0 0;border-radius:30px;overflow:hidden}
+main.bp .blt figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+main.bp .blt h3{margin:36px 0 0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+main.bp .blt h3+.blp{margin-top:12px}
+@media (min-width:1480px){main.bp .blp{columns:2;column-gap:44px}main.bp .blp p{break-inside:avoid}main.bp .blt .lead{font-size:25px}}
+main.bp .blw{flex:1;padding:42px 42px 14px;display:flex;flex-direction:column}
+main.bp .bli{display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:30px;box-shadow:0 30px 70px -44px rgba(10,35,66,.4)}
 main.bp .bll{width:128px;height:auto}
+@media (min-width:1480px){main.bp .blt figure{flex-basis:390px;min-height:390px}main.bp .blt figure img{object-position:50% 13%}}
 main.bp .bli h3{margin:30px 0 0;font-size:25px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
-main.bp .bli dl{margin:16px 0 0}
+main.bp .bli dl{margin:16px 0 0;flex:1;display:flex;flex-direction:column}
+main.bp .bli dl>div{flex:1 0 auto;align-content:start}
 main.bp .bli dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #DCE4ED}
 main.bp .bli dt{font-size:16px;line-height:1.5;color:#55667D}
 main.bp .bli dd{margin:0;font-size:17px;line-height:1.45;font-weight:500;color:#0A2342}
 main.bp .bli dd small{display:block;margin-top:5px;font-size:15.5px;font-weight:400;line-height:1.45;color:#4F6078}
 main.bp .bli dd .lkb{margin-top:9px;display:flex;width:max-content;font-size:16px}
 main.bp .bli .pc{font-size:12.5px;padding:2px 9px;vertical-align:1px}
-main.bp .blr{margin-top:14px;padding-top:4px;border-top:1px solid #DCE4ED;scroll-margin-top:130px}
-main.bp .bli .ig8{display:flex;margin:20px 0 0;background:#E8F0F8!important;box-shadow:none}
+main.bp .blr{padding:36px 42px 42px;scroll-margin-top:110px}
+main.bp .bli .blr h3{margin:0;color:#fff}
+main.bp .bli .ig8{display:flex;margin:20px 0 0;background:rgba(255,255,255,.14)!important;box-shadow:none}
 main.bp .bli .ig8b{flex:1;border:0;cursor:pointer;font-family:inherit;background:transparent;padding:11px 12px;font-size:16px;white-space:nowrap;text-align:center}
-main.bp .bli .ig8b.on{background:#0A2342}
+main.bp .bli .ig8b{color:#fff}main.bp .bli .ig8b:not(.on):hover{background:rgba(255,255,255,.12)}main.bp .bli .ig8b.on{background:#fff;color:#0A2342}
 main.bp .bpn{display:grid;margin-top:8px}
 main.bp .bpn>ol{grid-area:1/1;list-style:none;margin:0;padding:0;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s}
 main.bp .bpn>ol.on{visibility:visible;opacity:1;transition:opacity .4s ease .1s,visibility 0s}
 main.bp .bpn li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:15px 0 0}
-main.bp .bpn i{font-style:italic;font-weight:300;font-size:21px;line-height:1.2;color:#1A6AB2}
-main.bp .bpn p{margin:0;font-size:16.5px;line-height:1.5;color:#3C4F68}
-main.bp .bpn b{font-weight:500;color:#0A2342}
+main.bp .bpn i{font-style:italic;font-weight:300;font-size:21px;line-height:1.2;color:#F2BB1A}
+main.bp .bpn p{margin:0;font-size:16.5px;line-height:1.5;color:#DCEAF7}
+main.bp .bpn b{font-weight:500;color:#fff}
 /* appel */
 main.bp .bct{padding:100px 72px 0}
 main.bp .bcti{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:68px 64px;display:flex;justify-content:space-between;align-items:center;gap:40px}
@@ -1706,8 +1714,9 @@ main.bp .bbl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)
 main.bp .bbl li:last-child{border-bottom:1px solid #BFD0E3}
 main.bp .bbl h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 main.bp .bbl p{margin:0;font-size:17px;line-height:1.45;color:#33485F}
+main.bp .bbx{margin:16px 0 0;max-width:560px;font-size:17.5px;line-height:1.6;color:#33485F}
 main.bp .bbn{margin:22px 0 0;font-size:16px;line-height:1.5;color:#4A5C74}
-main.bp .bbp{position:relative;height:540px;border-radius:30px 200px 30px 30px;overflow:hidden}
+main.bp .bbp{position:relative;height:540px;border-radius:30px;overflow:hidden}
 main.bp .bbp img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 main.bp .bfq{padding:150px 72px 0}
 /* soutenir */
@@ -1715,22 +1724,22 @@ main.bp .bso{margin:0 72px 92px;padding:40px 0 0;display:flex;align-items:center
 main.bp .bso h2{margin:0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 main.bp .bso p{margin:6px 0 0;font-size:17px;color:#3C4F68}
 main.bp .bso div:last-child{display:flex;gap:30px;flex-wrap:wrap;flex:none}
-@media (min-width:1000px) and (max-width:1240px){main.bp .blc{padding-left:40px;padding-right:40px;gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,460px)}main.bp .bli{padding:32px 30px}main.bp .bli dl>div{grid-template-columns:92px minmax(0,1fr)}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bbg{gap:48px}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .blc{padding-left:40px;padding-right:40px;gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,450px)}main.bp .blw{padding:32px 30px 18px}main.bp .blr{padding:30px 30px 34px}main.bp .bli dl>div{grid-template-columns:92px minmax(0,1fr)}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bbg{gap:48px}}
 /* tablette et mobile */
 @media (max-width:999px){
-main.bp .blc{grid-template-columns:1fr;gap:52px;padding:64px 28px 0}main.bp .blt figure{height:440px}main.bp .blt figure img{object-position:50% 12%}main.bp .blt .lead{font-size:20px}main.bp .blt>p{font-size:17.5px}main.bp .bct{padding:72px 28px 0}main.bp .bcti{padding:52px 40px}main.bp .bcta{min-width:260px}main.bp .blr{scroll-margin-top:120px}
+main.bp .blc{grid-template-columns:1fr;gap:52px;padding:64px 28px 0}main.bp .blt figure{flex:none;height:440px}main.bp .blt figure img{object-position:50% 12%}main.bp .blt .lead{font-size:20px}main.bp .blp p{font-size:17.5px}main.bp .bct{padding:72px 28px 0}main.bp .bcti{padding:52px 40px}main.bp .bcta{min-width:260px}main.bp .blr{scroll-margin-top:120px}
 main.bp .bkr{display:block;height:auto}main.bp .bkm{height:270px}main.bp .bkr>nav{display:block;margin-top:10px}main.bp .bkr ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0}main.bp .bkr li{height:118px;order:0!important}main.bp .bkr a{border-radius:20px}main.bp .bkr a .ui7{left:16px;top:16px;height:25px}main.bp .bkr a .nm{left:16px;bottom:14px;font-size:16.5px}main.bp h1{font-size:58px}main.bp .bkt{left:32px;bottom:30px}main.bp .bkf{padding:20px 14px 0}
 main.bp .g-h,main.bp .g-p,
-main.bp .bbm{margin-top:120px;padding:52px 28px 56px;--tr:40px}main.bp .bbg{gap:36px}main.bp .bbl li{grid-template-columns:1fr;gap:4px}main.bp .bbp{border-radius:26px 130px 26px 26px;height:560px}
+main.bp .bbm{margin-top:120px;padding:52px 28px 56px;--tr:40px}main.bp .bbg{gap:36px}main.bp .bbl li{grid-template-columns:1fr;gap:4px}main.bp .bbp{border-radius:26px;height:560px}
 main.bp .bfq{padding:110px 28px 0}main.bp .bfq .nl{display:grid;grid-template-columns:1fr;gap:28px}main.bp .bfq .pill2{padding:0 24px}
 main.bp .bso{margin:0 28px 76px}
 }
 @media (max-width:640px){
-main.bp .blc{padding:44px 20px 0;gap:40px}main.bp .blt .lead{font-size:18.5px;margin-top:20px}main.bp .blt>p{font-size:17px;line-height:1.65;margin-top:18px}main.bp .blt figure{height:280px;margin-top:32px;border-radius:26px 110px 26px 26px}main.bp .blt h3{font-size:23px;margin-top:34px}main.bp .bli{padding:28px 22px 30px;border-radius:26px}main.bp .bll{width:108px}main.bp .bli h3{font-size:22px;margin-top:24px}main.bp .bli dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0}main.bp .bli dt{font-size:15px}main.bp .bli dd{font-size:16.5px}main.bp .bli .ig8b{font-size:15px;padding:11px 6px}main.bp .bpn li{grid-template-columns:38px minmax(0,1fr)}main.bp .bct{padding:56px 20px 0}main.bp .bcti{flex-direction:column;align-items:stretch;padding:38px 26px;border-radius:26px;gap:28px}main.bp .bcta{min-width:0}main.bp .blr{scroll-margin-top:104px}
+main.bp .blc{padding:44px 20px 0;gap:40px}main.bp .blt .lead{font-size:18.5px;margin-top:20px}main.bp .blp{margin-top:18px}main.bp .blp p{font-size:17px;line-height:1.65}main.bp .blt figure{height:280px;min-height:0;margin-top:32px;border-radius:26px}main.bp .blt h3{font-size:23px;margin-top:34px}main.bp .bli{border-radius:26px}main.bp .blw{padding:28px 22px 14px}main.bp .blr{padding:28px 22px 32px}main.bp .bll{width:108px}main.bp .bli h3{font-size:22px;margin-top:24px}main.bp .bli dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0}main.bp .bli dt{font-size:15px}main.bp .bli dd{font-size:16.5px}main.bp .bli .ig8b{font-size:15px;padding:11px 6px}main.bp .bpn li{grid-template-columns:38px minmax(0,1fr)}main.bp .bct{padding:56px 20px 0}main.bp .bcti{flex-direction:column;align-items:stretch;padding:38px 26px;border-radius:26px;gap:28px}main.bp .bcta{min-width:0}main.bp .blr{scroll-margin-top:104px}
 main.bp .bk{padding:10px 10px 0}main.bp .bkm{height:232px;border-radius:26px}main.bp h1{font-size:43px}main.bp .bkt{left:22px;right:18px;bottom:22px}main.bp .bkt p{font-size:15.5px;margin-top:10px}main.bp .bkm::before{background:linear-gradient(0deg,rgba(10,35,66,.95) 0%,rgba(13,48,92,.72) 55%,rgba(18,58,107,.2) 100%)}main.bp .bkr>nav{margin-top:8px}main.bp .bkr ul{grid-template-columns:1fr 1fr;gap:8px}main.bp .bkr li{height:62px}main.bp .bkr a{border-radius:18px}main.bp .bkr a::before{background:rgba(10,35,66,.48)}main.bp .bkr a .ui7{left:14px;top:50%;height:22px;max-width:30px;transform:translateY(-50%)}main.bp .bkr a .nm{left:54px;right:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}main.bp .bkf{padding:16px 10px 0}main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}main.bp .bkf .lkb{display:none}
 main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}
 main.bp .bpa .pill2,
-main.bp .bbm{--tr:30px;margin-top:96px;padding:40px 20px 44px}main.bp .bbg{grid-template-columns:1fr;gap:28px}main.bp .bbl h3{font-size:21px}main.bp .bbl{margin-top:24px}main.bp .bbp{height:340px;border-radius:26px 110px 26px 26px}
+main.bp .bbm{--tr:30px;margin-top:96px;padding:40px 20px 44px}main.bp .bbg{grid-template-columns:1fr;gap:28px}main.bp .bbl h3{font-size:21px}main.bp .bbl{margin-top:24px}main.bp .bbp{height:340px;border-radius:26px}
 main.bp .bfq{padding:92px 20px 0}
 main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap:16px;padding:32px 0 0}main.bp .bso div:last-child{gap:14px 26px}
 }
@@ -1816,20 +1825,24 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
 
 <section class="blc" id="infos" data-location="presentation">
  <div class="blt"><h2 class="d2">Un soutien concret, <br><span class="gt">chaque semaine</span></h2>
-  <p class="lead">La Banque alimentaire MANA soutient les familles qui vivent de l’insécurité alimentaire, surtout à Verdun et à L’Île-des-Sœurs.</p>
-  <p>Nous recueillons des denrées, nous les trions, puis nous les redistribuons sous forme de paniers. Les familles ont ainsi un accès régulier à des aliments nutritifs, à un coût symbolique.</p>
-  <p>En 2025-2026, 900&nbsp;familles étaient inscrites et environ 100&nbsp;paniers ont été remis chaque semaine. <span class="blsr">Source&nbsp;: Rapport annuel 2025-2026 de la MANA.</span></p>
+  <p class="lead">La Banque alimentaire MANA a pour mission de soutenir les familles de Montréal, particulièrement celles de Verdun et de L’Île-des-Sœurs, qui vivent en situation d’insécurité alimentaire.</p>
+  <div class="blp"><p>Grâce à la collecte de denrées, à leur tri et à leur redistribution sous forme de paniers, elle offre un soutien concret et essentiel aux personnes et aux familles les plus vulnérables de la communauté.</p>
+  <p>Par son action, elle contribue à améliorer la sécurité alimentaire, à réduire les effets de la précarité et à favoriser le bien-être des ménages, en leur assurant un accès régulier à des aliments nutritifs.</p>
+  <p>Au cours de l’année 2025-2026, elle a desservi 900&nbsp;familles inscrites, composées en moyenne de deux adultes et d’un enfant. Environ 100&nbsp;paniers ont été distribués chaque semaine, pour un total annuel de 4&nbsp;708&nbsp;paniers et de 100&nbsp;083&nbsp;kilos de denrées.</p></div>
   <figure><img src="assets/cif_paniers.webp" alt="Une bénévole prépare des fruits et des légumes frais pour les paniers" loading="lazy"></figure>
   <h3>Une équipe de bénévoles</h3>
-  <p>Chaque lundi, des bénévoles donnent de leur temps pour faire vivre la banque alimentaire. La paroisse Sainte-Marguerite-Bourgeoys, Moisson Montréal et la Fondation Le Berlingot soutiennent aussi le programme.</p></div>
- <aside class="bli" aria-label="Informations pratiques"><img class="bll" src="assets/banque_logo_couleur.png" alt="Banque alimentaire MANA">
+  <div class="blp"><p>Chaque lundi, des bénévoles donnent généreusement de leur temps, de leur énergie et de leur savoir-faire pour faire vivre la banque alimentaire.</p>
+  <p>La paroisse Sainte-Marguerite-Bourgeoys, Moisson Montréal et la Fondation Le Berlingot apportent aussi un précieux soutien au programme.</p></div>
+  <p class="blsr">Source&nbsp;: Rapport annuel 2025-2026 de la MANA.</p></div>
+ <aside class="bli" aria-label="Informations pratiques"><div class="blw"><img class="bll" src="assets/banque_logo_couleur.png" alt="Banque alimentaire MANA">
   <h3>Horaire et informations</h3>
   <dl><div><dt>Quand</dt><dd>Lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h <span class="pc">À valider</span><small>Fermée le lundi de Pâques, à la fête du Travail, à l’Action de grâce et pendant les Fêtes</small></dd></div>
    <div><dt>Où</dt><dd>286, rue Elgar, Verdun<small>Sous-sol de l’église Ste-Marguerite-Bourgeoys</small><a class="trk-itineraire lkb" data-ext target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=286+rue+Elgar%2C+Verdun%2C+QC+H3E+1C9">Itinéraire <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
    <div><dt>Prix</dt><dd>7&nbsp;$ comptant ou 8&nbsp;$ par Interac <span class="pc">À valider</span></dd></div>
    <div><dt>À présenter</dt><dd>Carte Ami MANA valide <span class="pc">À valider</span><a class="trk-ami lkb" href="/soutenir-mana/amis-de-mana/" data-path="/soutenir-mana/amis-de-mana/">Obtenir la carte <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
    <div><dt>À apporter</dt><dd>Vos sacs et un sac isotherme</dd></div></dl>
-  <div class="blr" id="rendez-vous"><h3>Comment recevoir votre panier</h3>
+  </div>
+  <div class="blr mesh dk" id="rendez-vous"><h3>Comment recevoir votre panier</h3>
    <div class="ig8" role="group" aria-label="Votre situation"><button type="button" class="ig8b {{bp0}}" aria-pressed="{{bpe0}}" onClick="{{bpc0}}">Première visite</button><button type="button" class="ig8b {{bp1}}" aria-pressed="{{bpe1}}" onClick="{{bpc1}}">Déjà inscrit</button></div>
    <div class="bpn"><ol class="{{bp0}}"><li><i aria-hidden="true">01</i><p><b>Venez une première fois.</b> Un lundi, une seule fois, sans inscription ni rendez-vous.</p></li><li><i aria-hidden="true">02</i><p><b>Prenez votre rendez-vous d’accueil</b> par téléphone ou par courriel, pour continuer à utiliser le service.</p></li><li><i aria-hidden="true">03</i><p><b>Obtenez votre carte Ami MANA.</b> Elle est demandée pour recevoir votre panier.</p></li></ol>
     <ol class="{{bp1}}"><li><i aria-hidden="true">01</i><p><b>Réservez votre lundi</b> dans le Portail de services. Le rendez-vous est obligatoire.</p></li><li><i aria-hidden="true">02</i><p><b>Présentez votre carte Ami MANA.</b> Elle doit être valide le jour de votre visite.</p></li><li><i aria-hidden="true">03</i><p><b>Payez et repartez avec votre panier.</b> Pensez à vos sacs.</p></li></ol></div></div>
@@ -1839,7 +1852,7 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
 <section class="bct" data-location="cta"><div class="bcti mesh dk"><div class="mk m-ol bcto" aria-hidden="true"></div><div><h2 class="d2">Prêt à venir chercher <br>votre <span class="gtd">panier</span>&nbsp;?</h2><p class="lead">Réservez votre lundi dans le Portail de services. Pour une première visite, appelez-nous.</p></div><div class="bcta"><a class="trk-rdv bt c-y" data-ext target="_blank" rel="noopener" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F">Prendre rendez-vous <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-tel pill2" href="tel:+14388379223">438 837-9223</a></div></div></section>
 
 <section class="bbm" data-location="banque-mobile"><div class="bbg">
- <div><h2 class="d2">La banque alimentaire <span class="gt">mobile</span></h2><p class="lead">La BAM se rend dans trois cégeps, sur réservation, pour 50&nbsp;personnes par semaine au maximum.</p>
+ <div><h2 class="d2">La banque alimentaire <span class="gt">mobile</span></h2><p class="lead">Elle se rend dans trois établissements pour faciliter l’accès des personnes étudiantes à des denrées essentielles et favoriser leur bien-être et leur réussite scolaire.</p><p class="bbx">En 2025-2026, 789&nbsp;paniers y ont été distribués. Le service est offert sur réservation, à 50&nbsp;personnes par semaine au maximum.</p>
   <ul class="bbl"><li><h3>André-Laurendeau</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>CEA Champlain</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>Saint-Laurent</h3><p>Le dernier mercredi du mois<br>12&nbsp;h&nbsp;20 à 15&nbsp;h&nbsp;20 <span class="pc">À valider</span></p></li></ul>
   <p class="bbn">Les dates peuvent changer selon le calendrier scolaire. Sans réservation, les paniers non réclamés sont remis selon l’ordre d’arrivée.</p></div>
  <div class="bbp"><img src="assets/bq_bam.jpg" alt="Une bénévole range des denrées sur une étagère de la banque alimentaire mobile" loading="lazy"></div></div>
