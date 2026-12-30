@@ -1755,7 +1755,7 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .ongb svg{color:#F2BB1A;transition:transform .5s var(--e)}
 .ong.op .ongb{opacity:0;pointer-events:none;transform:translateX(-18px);transition:opacity .16s ease,transform .5s var(--e)}
 .ongb:focus-visible span{text-decoration:underline;text-decoration-color:#F2BB1A;text-decoration-thickness:2px;text-underline-offset:6px}
-@media (hover:hover){.ong:not(.op) .ongp:hover{--cp:inset(calc(50% - 102px) 0 calc(50% - 102px) calc(100% - 68px) round 16px 0 0 56px)}.ong:not(.op) .ongp:hover .ongb{transform:translateX(-4px)}.ong:not(.op) .ongp:hover .ongb svg{transform:translateX(-4px)}}
+@media (hover:hover) and (min-width:1000px){.ong:not(.op) .ongp:hover{--cp:inset(calc(50% - 102px) 0 calc(50% - 102px) calc(100% - 68px) round 16px 0 0 56px)}.ong:not(.op) .ongp:hover .ongb{transform:translateX(-4px)}.ong:not(.op) .ongp:hover .ongb svg{transform:translateX(-4px)}}
 .ongc{visibility:hidden;transition:visibility 0s .35s}
 .ong.op .ongc{visibility:visible;transition:visibility 0s}
 .ongc>*,.ongc li{opacity:0;transform:translateX(26px);transition:opacity .22s ease,transform .3s ease}
@@ -1775,17 +1775,19 @@ h2.d2 .gt,h2.gxt em{background:none;color:inherit;-webkit-text-fill-color:curren
 .ongl:hover{color:#fff}
 .ongv{display:none}
 @media (min-width:1000px) and (max-width:1240px){.ong:not(.op) .ongp{--cp:inset(calc(50% - 96px) 0 calc(50% - 96px) calc(100% - 46px) round 14px 0 0 42px)}.ongb{width:46px}.ongb span{font-size:19px}}
+@media (min-width:1600px){.ongp{--cp:inset(calc(50% - 115px) 0 calc(50% - 115px) calc(100% - 68px) round 18px 0 0 58px)}.ong:not(.op) .ongp:hover{--cp:inset(calc(50% - 115px) 0 calc(50% - 115px) calc(100% - 76px) round 18px 0 0 62px)}.ongb{width:68px;height:230px;top:calc(50% - 115px)}.ongb span{font-size:25px}}
 /* mobile et tablette : l'onglet sort de la barre du bas et s'ouvre vers le haut */
 @media (max-width:999px){
 .ong{z-index:89;left:10px;right:10px;top:auto;bottom:73px;width:auto;transform:translateY(120px)}
 .ong.in{transform:none}
 .ong.in.op{transform:translateY(-11px)}
-.ongp{padding:20px 22px 22px;--cp:inset(calc(100% - 36px) calc(50% - 68px) 0 calc(50% - 68px) round 16px 16px 0 0);background:radial-gradient(70% 60% at 100% 0%,rgba(63,143,214,.5),transparent 66%),radial-gradient(60% 50% at 50% 100%,rgba(26,106,178,.5),transparent 70%),linear-gradient(180deg,#123A6B 0%,#0A2342 88%)}
+.m footer::after{content:"";display:block;height:26px}
+.ongp{padding:20px 22px 22px;--cp:inset(calc(100% - 44px) calc(50% - 75px) 0 calc(50% - 75px) round 18px 18px 0 0);background:radial-gradient(70% 60% at 100% 0%,rgba(63,143,214,.5),transparent 66%),radial-gradient(60% 50% at 50% 100%,rgba(26,106,178,.5),transparent 70%),linear-gradient(180deg,#123A6B 0%,#0A2342 88%)}
 .ong.op .ongp{-webkit-clip-path:inset(0 0 0 0 round 28px);clip-path:inset(0 0 0 0 round 28px)}
 .ongt{right:auto;left:50%;top:auto;bottom:-190px;margin:0 0 0 -190px;width:380px;height:475px}
 .ong.op .ongt{transform:translate(90px,-60px) scale(1.06)}
-.ongb{right:auto;left:calc(50% - 68px);top:auto;bottom:0;width:136px;height:36px;flex-direction:row;gap:9px}
-.ongb span{writing-mode:horizontal-tb;transform:none;font-size:16px}
+.ongb{right:auto;left:calc(50% - 75px);top:auto;bottom:0;width:150px;height:44px;flex-direction:row;gap:9px}
+.ongb span{writing-mode:horizontal-tb;transform:none;font-size:17px}
 .ongb svg{transform:rotate(90deg)}
 .ong.op .ongb{transform:translateY(-14px)}
 .ongc>*,.ongc li{transform:translateY(22px)}
