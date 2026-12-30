@@ -1623,11 +1623,9 @@ main.bp .bcr a{color:#4F6078;text-decoration:underline;text-decoration-color:rgb
 main.bp .bcr a:hover{color:#1A6AB2;text-decoration-color:#1A6AB2}
 main.bp .bcr [aria-current]{color:#0A2342;font-weight:500}
 main.bp h1 .gtd{background:linear-gradient(98deg,#fff 0%,#CFE3F7 45%,#A9CFF2 100%);-webkit-background-clip:text;background-clip:text}
-main.bp .bhg{position:absolute;right:30px;top:28px;width:92px;height:auto}
 main.bp .lkb{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:#1A6AB2}
 main.bp .lkb .in{transition:transform .3s}
 main.bp .lkb:hover .in{transform:translateX(5px)}
-
 /* tête de section : le service ouvert au centre, les autres atténués */
 main.bp .bk{padding:14px 14px 0}
 main.bp .bkr{display:flex;align-items:center;gap:12px;height:clamp(270px,22.500vw,340px)}
@@ -1652,79 +1650,50 @@ main.bp .bkr a:focus-visible{outline-offset:2px}
 @media (hover:none){main.bp .bkr a{-webkit-tap-highlight-color:transparent}main.bp .bkr a:active img{filter:none;opacity:.85}}
 main.bp .bkf{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 58px 0}
 /* appel final */
-main.bp .bct{padding:110px 72px 0}
-main.bp .bcti{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;background:#E8F0F8;padding:64px 60px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-main.bp .bcto{position:absolute;right:-60px;top:-150px;width:560px;height:700px;background:#8DBDEB;opacity:.34;z-index:-1;-webkit-mask-position:right top;mask-position:right top}
-main.bp .bct .lead{margin:18px 0 0;max-width:470px}
+/* recevoir un panier */
+/* infos pratiques */
+
+/* lecture : texte à gauche, informations à droite */
+main.bp .blc{display:grid;grid-template-columns:minmax(0,660px) minmax(0,540px);justify-content:space-between;gap:88px;align-items:start;padding:84px 72px 0;scroll-margin-top:50px}
+main.bp .blt h2{margin:0}
+main.bp .blt .lead{margin:28px 0 0;font-size:22px;line-height:1.5;color:#0A2342}
+main.bp .blt>p{margin:22px 0 0;font-size:18px;line-height:1.7;color:#33485F}
+main.bp .blsr{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#5A6B82}
+main.bp .blt figure{margin:44px 0 0;height:400px;border-radius:30px 170px 30px 30px;overflow:hidden}
+main.bp .blt figure img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+main.bp .blt h3{margin:44px 0 0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+main.bp .blt h3+p{margin-top:12px}
+main.bp .bli{background:#fff;border-radius:30px;padding:42px 42px 40px;box-shadow:0 30px 70px -44px rgba(10,35,66,.4)}
+main.bp .bll{width:128px;height:auto}
+main.bp .bli h3{margin:30px 0 0;font-size:25px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+main.bp .bli dl{margin:16px 0 0}
+main.bp .bli dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #DCE4ED}
+main.bp .bli dt{font-size:16px;line-height:1.5;color:#55667D}
+main.bp .bli dd{margin:0;font-size:17px;line-height:1.45;font-weight:500;color:#0A2342}
+main.bp .bli dd small{display:block;margin-top:5px;font-size:15.5px;font-weight:400;line-height:1.45;color:#4F6078}
+main.bp .bli dd .lkb{margin-top:9px;display:flex;width:max-content;font-size:16px}
+main.bp .bli .pc{font-size:12.5px;padding:2px 9px;vertical-align:1px}
+main.bp .blr{margin-top:14px;padding-top:4px;border-top:1px solid #DCE4ED;scroll-margin-top:130px}
+main.bp .bli .ig8{display:flex;margin:20px 0 0;background:#E8F0F8!important;box-shadow:none}
+main.bp .bli .ig8b{flex:1;border:0;cursor:pointer;font-family:inherit;background:transparent;padding:11px 12px;font-size:16px;white-space:nowrap;text-align:center}
+main.bp .bli .ig8b.on{background:#0A2342}
+main.bp .bpn{display:grid;margin-top:8px}
+main.bp .bpn>ol{grid-area:1/1;list-style:none;margin:0;padding:0;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s}
+main.bp .bpn>ol.on{visibility:visible;opacity:1;transition:opacity .4s ease .1s,visibility 0s}
+main.bp .bpn li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:15px 0 0}
+main.bp .bpn i{font-style:italic;font-weight:300;font-size:21px;line-height:1.2;color:#1A6AB2}
+main.bp .bpn p{margin:0;font-size:16.5px;line-height:1.5;color:#3C4F68}
+main.bp .bpn b{font-weight:500;color:#0A2342}
+/* appel */
+main.bp .bct{padding:100px 72px 0}
+main.bp .bcti{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:68px 64px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+main.bp .bcti h2.d2{color:#fff}
+main.bp .bcto{position:absolute;right:-40px;top:-140px;width:600px;height:750px;background:#8DBDEB;opacity:.2;z-index:-1;-webkit-mask-position:right top;mask-position:right top}
+main.bp .bcti .lead{margin:18px 0 0;max-width:480px;color:#DCEAF7}
 main.bp .bcta{flex:none;display:flex;flex-direction:column;gap:12px;min-width:290px}
 main.bp .bcta .bt{height:64px;padding:0 32px;font-size:19px;justify-content:center}
-main.bp .bcta .pill2{height:60px;justify-content:center;background:#fff}
-main.bp .bcta .pill2:hover{background:#1A6AB2;color:#fff}
-/* recevoir un panier */
-main.bp .bsx{padding:104px 72px 0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:72px;align-items:stretch;scroll-margin-top:60px}
-main.bp .bsp{position:relative;border-radius:200px 30px 30px 30px;overflow:hidden;min-height:620px;isolation:isolate}
-main.bp .bsp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
-main.bp .bsp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,35,66,0) 52%,rgba(10,35,66,.88) 100%)}
-main.bp .bsp p{position:absolute;z-index:2;left:36px;right:36px;bottom:32px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin:0}
-main.bp .bsp b{font-weight:300;font-size:92px;line-height:.82;letter-spacing:-.03em}
-main.bp .bsp span{font-size:17px;line-height:1.4;max-width:230px}
-main.bp .bst{display:flex;flex-direction:column;align-items:flex-start;padding:14px 0}
-main.bp .bst .bt{height:60px;padding:0 30px;font-size:18px;justify-content:center}
-main.bp .bst .ig8{margin:30px 0 0;background:#E8F0F8!important;box-shadow:none}
-main.bp .bst .ig8b{border:0;cursor:pointer;font-family:inherit;background:transparent;padding:13px 24px;white-space:nowrap;text-align:center}
-main.bp .bst .ig8b.on{background:#0A2342}
-main.bp .bpn{display:grid;width:100%;margin-top:18px}
-main.bp .bpn>div{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .3s;display:flex;flex-direction:column}
-main.bp .bpn>div.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s ease .12s,transform .6s cubic-bezier(.22,1,.36,1) .12s,visibility 0s}
-main.bp .bpn ol{list-style:none;margin:0;padding:0}
-main.bp .bpn li{display:grid;grid-template-columns:58px 1fr;padding:24px 0;border-bottom:1px solid #D5DEE9}
-main.bp .bpn li>i{font-style:italic;font-weight:300;font-size:26px;line-height:1.15;color:#1A6AB2}
-main.bp .bpn h3{margin:0;font-size:25px;font-weight:500;letter-spacing:-.02em;line-height:1.18}
-main.bp .bpn li p{margin:8px 0 0;font-size:17px;line-height:1.55;color:#3C4F68}
-main.bp .bpa{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:28px}
-main.bp .bpa .pill2{height:60px;padding:0 26px;font-size:17px}
-main.bp .bpa .pill2:hover{background:#1A6AB2;color:#fff}
-/* infos pratiques */
-main.bp .bif{padding:64px 72px 0;scroll-margin-top:50px}
-main.bp .bgd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:40px}
-main.bp .bgd>div{position:relative;border-radius:30px;padding:32px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-height:270px}
-main.bp .bgd h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
-main.bp .bgd p{margin:0;font-size:16.5px;line-height:1.5}
-main.bp .bgd .pc{align-self:flex-start;font-size:13px;padding:3px 11px}
-main.bp .g-h{grid-column:span 5;min-height:400px!important;color:#fff}
-main.bp .g-h .ol8{position:absolute;background:#8DBDEB;-webkit-mask-position:right bottom;mask-position:right bottom;left:auto;right:-190px;bottom:-250px;width:520px;height:650px;z-index:-1;opacity:.2}
-main.bp .g-h .xl{margin-top:auto;font-weight:300;font-size:clamp(72px,7.4vw,108px);line-height:.9;letter-spacing:-.035em}
-main.bp .g-h .hr{margin:16px 0 0;font-size:27px;font-weight:500;letter-spacing:-.02em;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-main.bp .g-h .hr .pc{align-self:center;letter-spacing:0;background:rgba(255,255,255,.16);color:#fff}
-main.bp .g-h .cl{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);color:#DCEAF7}
-main.bp .g-l{grid-column:span 7;min-height:400px!important;color:#fff;justify-content:space-between}
-main.bp .g-l>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;z-index:-2}
-main.bp .g-l::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,35,66,.62) 0%,rgba(10,35,66,.12) 34%,rgba(10,35,66,.72) 66%,rgba(10,35,66,.94) 100%)}
-main.bp .g-l .bt2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-main.bp .g-l address{font-style:normal;font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
-main.bp .g-l address small{display:block;margin-top:8px;font-size:16.5px;font-weight:400;letter-spacing:0;color:#DCEAF7;line-height:1.45}
-main.bp .wb{flex:none;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px;border-radius:999px;background:#fff;color:#0A2342;font-size:17.5px;font-weight:500;white-space:nowrap;transition:background .3s}
-main.bp .wb .in{transition:transform .4s cubic-bezier(.22,1,.36,1)}
-main.bp .wb:hover{background:#F2BB1A}
-main.bp .wb:hover .in{transform:translateX(5px)}
-main.bp .g-p{grid-column:span 4;background:#E8F0F8}
-main.bp .g-p .pr{margin-top:auto;display:grid;grid-template-columns:1fr 1fr}
-main.bp .g-p .pr div+div{border-left:1px solid #BFD0E3;padding-left:24px}
-main.bp .g-p .pr b{display:block;font-weight:300;font-size:64px;line-height:1;letter-spacing:-.03em}
-main.bp .g-p .pr span{font-size:16.5px;color:#3C4F68}
-main.bp .hrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-main.bp .hrow .pc{flex:none}
-main.bp .g-c{grid-column:span 4;background:#F2BB1A;color:#0A2342}
-main.bp .g-c .bgl{margin-top:auto;font-size:29px;font-weight:500;letter-spacing:-.02em;line-height:1.12}
-main.bp .g-c p{margin-top:10px}
-main.bp .g-c .pc{background:rgba(10,35,66,.12);color:#0A2342}
-main.bp .g-c a{margin-top:18px;display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:17px;align-self:flex-start}
-main.bp .g-c a:hover .in{transform:translateX(5px)}main.bp .g-c .in{transition:transform .3s}
-main.bp .g-a{grid-column:span 4;background:#fff;box-shadow:inset 0 0 0 1.5px #D5DEE9}
-main.bp .g-a ul{list-style:none;margin:auto 0 0;padding:0}
-main.bp .g-a li{display:flex;gap:16px;align-items:center;padding:16px 0 0;margin-top:16px;border-top:1px solid #D5DEE9;font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
-main.bp .g-a li:first-child{border:0}
-main.bp .g-a svg{flex:none;color:#1A6AB2}
+main.bp .bcta .pill2{height:60px;justify-content:center;border-color:#fff;color:#fff}
+main.bp .bcta .pill2:hover{background:#fff;color:#0A2342}
 /* banque mobile */
 main.bp .bbm{position:relative;margin-top:150px;background:#E8F0F8;padding:72px 72px 76px}
 main.bp .bbm::before,main.bp .bbm::after{content:"";position:absolute;left:0;right:0;height:var(--tr,56px);pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
@@ -1746,45 +1715,29 @@ main.bp .bso{margin:0 72px 92px;padding:40px 0 0;display:flex;align-items:center
 main.bp .bso h2{margin:0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 main.bp .bso p{margin:6px 0 0;font-size:17px;color:#3C4F68}
 main.bp .bso div:last-child{display:flex;gap:30px;flex-wrap:wrap;flex:none}
-@media (min-width:1000px) and (max-width:1240px){main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bsx{gap:48px}main.bp .bbg{gap:48px}main.bp .bsp b{font-size:72px}main.bp .bgd>div{padding:26px}main.bp .g-l .bt2{flex-direction:column;align-items:flex-start}main.bp .g-p .pr b{font-size:54px}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .blc{padding-left:40px;padding-right:40px;gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,460px)}main.bp .bli{padding:32px 30px}main.bp .bli dl>div{grid-template-columns:92px minmax(0,1fr)}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bbg{gap:48px}}
 /* tablette et mobile */
 @media (max-width:999px){
-main.bp .bkr{display:block;height:auto}main.bp .bkm{height:270px}main.bp .bkr>nav{display:block;margin-top:10px}main.bp .bkr ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0}main.bp .bkr li{height:118px;order:0!important}main.bp .bkr a{border-radius:20px}main.bp .bkr a .ui7{left:16px;top:16px;height:25px}main.bp .bkr a .nm{left:16px;bottom:14px;font-size:16.5px}main.bp h1{font-size:58px}main.bp .bkt{left:32px;bottom:30px}main.bp .bkf{padding:20px 14px 0}main.bp .bct{padding:92px 28px 0}main.bp .bcti{padding:48px 36px}main.bp .bcta{min-width:260px}
-
-main.bp .bhg{width:62px;right:22px;top:22px}
-
-
-
-
-
-main.bp .bsx{padding:84px 28px 0;gap:36px;grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}main.bp .bsp{border-radius:130px 26px 26px 26px;min-height:560px}main.bp .bsp p{left:24px;right:20px;bottom:24px;grid-template-columns:1fr;gap:10px}main.bp .bsp b{font-size:76px}
-main.bp .bst .ig8{width:auto;display:inline-flex}main.bp .bst .ig8b{font-size:15.5px;padding:12px 18px}main.bp .bpn h3{font-size:22px}main.bp .bpn li{grid-template-columns:46px 1fr;padding:20px 0}main.bp .bpn li p{font-size:16px}
-main.bp .bif{padding:56px 28px 0}main.bp .g-h,main.bp .g-l{grid-column:span 6}main.bp .g-l .bt2{flex-direction:column;align-items:flex-start;gap:18px}main.bp .g-l address{font-size:24px}main.bp .g-p,main.bp .g-c{grid-column:span 6}main.bp .g-a{grid-column:span 12;min-height:0!important}main.bp .g-a ul{display:flex;gap:40px;margin-top:22px}main.bp .g-a li{border:0;margin:0;padding:0}
+main.bp .blc{grid-template-columns:1fr;gap:52px;padding:64px 28px 0}main.bp .blt figure{height:440px}main.bp .blt figure img{object-position:50% 12%}main.bp .blt .lead{font-size:20px}main.bp .blt>p{font-size:17.5px}main.bp .bct{padding:72px 28px 0}main.bp .bcti{padding:52px 40px}main.bp .bcta{min-width:260px}main.bp .blr{scroll-margin-top:120px}
+main.bp .bkr{display:block;height:auto}main.bp .bkm{height:270px}main.bp .bkr>nav{display:block;margin-top:10px}main.bp .bkr ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0}main.bp .bkr li{height:118px;order:0!important}main.bp .bkr a{border-radius:20px}main.bp .bkr a .ui7{left:16px;top:16px;height:25px}main.bp .bkr a .nm{left:16px;bottom:14px;font-size:16.5px}main.bp h1{font-size:58px}main.bp .bkt{left:32px;bottom:30px}main.bp .bkf{padding:20px 14px 0}
+main.bp .g-h,main.bp .g-p,
 main.bp .bbm{margin-top:120px;padding:52px 28px 56px;--tr:40px}main.bp .bbg{gap:36px}main.bp .bbl li{grid-template-columns:1fr;gap:4px}main.bp .bbp{border-radius:26px 130px 26px 26px;height:560px}
 main.bp .bfq{padding:110px 28px 0}main.bp .bfq .nl{display:grid;grid-template-columns:1fr;gap:28px}main.bp .bfq .pill2{padding:0 24px}
 main.bp .bso{margin:0 28px 76px}
-
 }
 @media (max-width:640px){
-main.bp .bk{padding:10px 10px 0}main.bp .bkm{height:232px;border-radius:26px}main.bp h1{font-size:43px}main.bp .bkt{left:22px;right:18px;bottom:22px}main.bp .bkt p{font-size:15.5px;margin-top:10px}main.bp .bkm::before{background:linear-gradient(0deg,rgba(10,35,66,.95) 0%,rgba(13,48,92,.72) 55%,rgba(18,58,107,.2) 100%)}main.bp .bkr>nav{margin-top:8px}main.bp .bkr ul{grid-template-columns:1fr 1fr;gap:8px}main.bp .bkr li{height:62px}main.bp .bkr a{border-radius:18px}main.bp .bkr a::before{background:rgba(10,35,66,.48)}main.bp .bkr a .ui7{left:14px;top:50%;height:22px;max-width:30px;transform:translateY(-50%)}main.bp .bkr a .nm{left:54px;right:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}main.bp .bkf{padding:16px 10px 0}main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}main.bp .bkf .lkb{display:none}main.bp .bct{padding:72px 20px 0}main.bp .bcti{flex-direction:column;align-items:stretch;padding:34px 24px;border-radius:26px;gap:26px}main.bp .bcta{min-width:0}
-
-
+main.bp .blc{padding:44px 20px 0;gap:40px}main.bp .blt .lead{font-size:18.5px;margin-top:20px}main.bp .blt>p{font-size:17px;line-height:1.65;margin-top:18px}main.bp .blt figure{height:280px;margin-top:32px;border-radius:26px 110px 26px 26px}main.bp .blt h3{font-size:23px;margin-top:34px}main.bp .bli{padding:28px 22px 30px;border-radius:26px}main.bp .bll{width:108px}main.bp .bli h3{font-size:22px;margin-top:24px}main.bp .bli dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0}main.bp .bli dt{font-size:15px}main.bp .bli dd{font-size:16.5px}main.bp .bli .ig8b{font-size:15px;padding:11px 6px}main.bp .bpn li{grid-template-columns:38px minmax(0,1fr)}main.bp .bct{padding:56px 20px 0}main.bp .bcti{flex-direction:column;align-items:stretch;padding:38px 26px;border-radius:26px;gap:28px}main.bp .bcta{min-width:0}main.bp .blr{scroll-margin-top:104px}
+main.bp .bk{padding:10px 10px 0}main.bp .bkm{height:232px;border-radius:26px}main.bp h1{font-size:43px}main.bp .bkt{left:22px;right:18px;bottom:22px}main.bp .bkt p{font-size:15.5px;margin-top:10px}main.bp .bkm::before{background:linear-gradient(0deg,rgba(10,35,66,.95) 0%,rgba(13,48,92,.72) 55%,rgba(18,58,107,.2) 100%)}main.bp .bkr>nav{margin-top:8px}main.bp .bkr ul{grid-template-columns:1fr 1fr;gap:8px}main.bp .bkr li{height:62px}main.bp .bkr a{border-radius:18px}main.bp .bkr a::before{background:rgba(10,35,66,.48)}main.bp .bkr a .ui7{left:14px;top:50%;height:22px;max-width:30px;transform:translateY(-50%)}main.bp .bkr a .nm{left:54px;right:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}main.bp .bkf{padding:16px 10px 0}main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}main.bp .bkf .lkb{display:none}
 main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}
-
-
-
-main.bp .bsx{grid-template-columns:1fr;padding:72px 20px 0;gap:30px;scroll-margin-top:58px}main.bp .bsp{order:2;min-height:0;height:380px;border-radius:110px 26px 26px 26px}main.bp .bsp img{object-position:44% 50%}main.bp .bsp p{grid-template-columns:auto 1fr;gap:16px}main.bp .bsp b{font-size:70px}main.bp .bsp span{font-size:15.5px}
-main.bp .bst{padding:0}main.bp .bst .ig8{display:flex;width:100%;margin-top:22px}main.bp .bst .ig8b{padding:12px 8px;font-size:15px}main.bp .bpn h3{font-size:21px}main.bp .bpa{gap:10px}main.bp .bpa .pill2,main.bp .bpa .bt{flex:1 1 100%;height:56px}
-main.bp .bif{padding:44px 20px 0;scroll-margin-top:58px}main.bp .bgd{gap:12px;margin-top:26px}main.bp .bgd>div{grid-column:1/-1;padding:24px;border-radius:26px;min-height:220px}main.bp .g-h{min-height:340px!important}main.bp .g-l{min-height:360px!important}main.bp .g-h .xl{font-size:84px}main.bp .g-h .hr{font-size:23px}main.bp .g-l .wb{width:100%;justify-content:center}main.bp .g-a{min-height:0!important}main.bp .g-a ul{display:block}main.bp .g-a li{font-size:19px}main.bp .g-a li+li{border-top:1px solid #D5DEE9;margin-top:14px;padding-top:14px}
+main.bp .bpa .pill2,
 main.bp .bbm{--tr:30px;margin-top:96px;padding:40px 20px 44px}main.bp .bbg{grid-template-columns:1fr;gap:28px}main.bp .bbl h3{font-size:21px}main.bp .bbl{margin-top:24px}main.bp .bbp{height:340px;border-radius:26px 110px 26px 26px}
 main.bp .bfq{padding:92px 20px 0}
 main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap:16px;padding:32px 0 0}main.bp .bso div:last-child{gap:14px 26px}
-
 }
-@media (max-width:359px){main.bp .bst .ig8b{font-size:14px}}
+@media (max-width:359px){}
 @media (prefers-reduced-motion:reduce){main.bp *,main.bp *::before{transition:none!important}}
 @media (max-width:379px){.m a.trk-aide{font-size:13.5px!important;padding-left:8px!important;padding-right:8px!important}}
-@media (max-width:379px){main.bp .bhg{width:52px;right:18px}main.bp .g-h h3{font-size:17px}}
+@media (max-width:379px){}
 </style>
 </helmet>
 
@@ -1861,28 +1814,29 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
  <div class="bkf"><nav class="bcr" aria-label="Fil d’Ariane"><ol><li><a href="/" data-path="/" class="trk-nav">Accueil</a></li><li><a href="/services/" data-path="/services/" class="trk-nav">Services</a></li><li aria-current="page">Banque alimentaire</li></ol></nav><a class="trk-nav lkb" href="/services/" data-path="/services/">Tous les services <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </section>
 
-<section class="bif" id="infos" data-location="infos">
- <h2 class="d2">Avant de <span class="gt">venir</span></h2>
- <div class="bgd">
-  <div class="g-h mesh"><div class="mk m-ol ol8" aria-hidden="true"></div><img class="bhg" src="assets/banque_logo.png" alt="" aria-hidden="true"><h3>Distribution des paniers</h3><span class="xl">Lundi</span><p class="hr">15&nbsp;h&nbsp;30 à 19&nbsp;h <span class="pc">À valider</span></p><p class="cl">Fermée le lundi de Pâques, à la fête du Travail, à l’Action de grâce et pendant les Fêtes.</p></div>
-  <div class="g-l"><img src="assets/bq_tables.jpg" alt="Salle de distribution au sous-sol de l’église Ste-Marguerite-Bourgeoys" loading="lazy"><h3>Lieu</h3><div class="bt2"><address>286, rue Elgar, Verdun<small>Au sous-sol de l’église Ste-Marguerite-Bourgeoys, à l’Île-des-Sœurs</small></address><a class="trk-itineraire wb" data-ext target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=286+rue+Elgar%2C+Verdun%2C+QC+H3E+1C9">Itinéraire <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-  <div class="g-p"><div class="hrow"><h3>Prix du panier</h3><span class="pc">À valider</span></div><div class="pr"><div><b>7&nbsp;$</b><span>Comptant</span></div><div><b>8&nbsp;$</b><span>Interac</span></div></div></div>
-  <div class="g-c"><div class="hrow"><h3>À présenter</h3><span class="pc">À valider</span></div><p class="bgl">Votre carte Ami MANA valide</p><a class="trk-ami" href="/soutenir-mana/amis-de-mana/" data-path="/soutenir-mana/amis-de-mana/">Obtenir la carte <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  <div class="g-a"><h3>À apporter</h3><ul><li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 10h20l-1.6 15.2a2 2 0 0 1-2 1.8H8.600a2 2 0 0 1-2-1.800z" fill="currentColor"/><path d="M10.500 13V8.500a4.500 4.500 0 0 1 9 0V13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>Vos propres sacs</li><li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v24M4.600 9l20.800 12M25.400 9L4.600 21M11.500 5l3.500 3 3.500-3M11.500 25l3.500-3 3.500 3" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>Un sac isotherme pour le froid</li></ul></div>
- </div>
+<section class="blc" id="infos" data-location="presentation">
+ <div class="blt"><h2 class="d2">Un soutien concret, <br><span class="gt">chaque semaine</span></h2>
+  <p class="lead">La Banque alimentaire MANA soutient les familles qui vivent de l’insécurité alimentaire, surtout à Verdun et à L’Île-des-Sœurs.</p>
+  <p>Nous recueillons des denrées, nous les trions, puis nous les redistribuons sous forme de paniers. Les familles ont ainsi un accès régulier à des aliments nutritifs, à un coût symbolique.</p>
+  <p>En 2025-2026, 900&nbsp;familles étaient inscrites et environ 100&nbsp;paniers ont été remis chaque semaine. <span class="blsr">Source&nbsp;: Rapport annuel 2025-2026 de la MANA.</span></p>
+  <figure><img src="assets/cif_paniers.webp" alt="Une bénévole prépare des fruits et des légumes frais pour les paniers" loading="lazy"></figure>
+  <h3>Une équipe de bénévoles</h3>
+  <p>Chaque lundi, des bénévoles donnent de leur temps pour faire vivre la banque alimentaire. La paroisse Sainte-Marguerite-Bourgeoys, Moisson Montréal et la Fondation Le Berlingot soutiennent aussi le programme.</p></div>
+ <aside class="bli" aria-label="Informations pratiques"><img class="bll" src="assets/banque_logo_couleur.png" alt="Banque alimentaire MANA">
+  <h3>Horaire et informations</h3>
+  <dl><div><dt>Quand</dt><dd>Lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h <span class="pc">À valider</span><small>Fermée le lundi de Pâques, à la fête du Travail, à l’Action de grâce et pendant les Fêtes</small></dd></div>
+   <div><dt>Où</dt><dd>286, rue Elgar, Verdun<small>Sous-sol de l’église Ste-Marguerite-Bourgeoys</small><a class="trk-itineraire lkb" data-ext target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=286+rue+Elgar%2C+Verdun%2C+QC+H3E+1C9">Itinéraire <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
+   <div><dt>Prix</dt><dd>7&nbsp;$ comptant ou 8&nbsp;$ par Interac <span class="pc">À valider</span></dd></div>
+   <div><dt>À présenter</dt><dd>Carte Ami MANA valide <span class="pc">À valider</span><a class="trk-ami lkb" href="/soutenir-mana/amis-de-mana/" data-path="/soutenir-mana/amis-de-mana/">Obtenir la carte <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
+   <div><dt>À apporter</dt><dd>Vos sacs et un sac isotherme</dd></div></dl>
+  <div class="blr" id="rendez-vous"><h3>Comment recevoir votre panier</h3>
+   <div class="ig8" role="group" aria-label="Votre situation"><button type="button" class="ig8b {{bp0}}" aria-pressed="{{bpe0}}" onClick="{{bpc0}}">Première visite</button><button type="button" class="ig8b {{bp1}}" aria-pressed="{{bpe1}}" onClick="{{bpc1}}">Déjà inscrit</button></div>
+   <div class="bpn"><ol class="{{bp0}}"><li><i aria-hidden="true">01</i><p><b>Venez une première fois.</b> Un lundi, une seule fois, sans inscription ni rendez-vous.</p></li><li><i aria-hidden="true">02</i><p><b>Prenez votre rendez-vous d’accueil</b> par téléphone ou par courriel, pour continuer à utiliser le service.</p></li><li><i aria-hidden="true">03</i><p><b>Obtenez votre carte Ami MANA.</b> Elle est demandée pour recevoir votre panier.</p></li></ol>
+    <ol class="{{bp1}}"><li><i aria-hidden="true">01</i><p><b>Réservez votre lundi</b> dans le Portail de services. Le rendez-vous est obligatoire.</p></li><li><i aria-hidden="true">02</i><p><b>Présentez votre carte Ami MANA.</b> Elle doit être valide le jour de votre visite.</p></li><li><i aria-hidden="true">03</i><p><b>Payez et repartez avec votre panier.</b> Pensez à vos sacs.</p></li></ol></div></div>
+ </aside>
 </section>
 
-<section class="bsx" id="rendez-vous" data-location="rendez-vous">
- <div class="bsp"><picture><source media="(max-width:640px)" srcset="assets/svc_banque.webp"><img src="assets/cif_paniers.webp" alt="Une bénévole prépare des fruits et des légumes frais pour les paniers" loading="lazy"></picture><p><b>118</b><span>Familles servies chaque semaine, en moyenne</span></p></div>
- <div class="bst"><h2 class="d2">Comment recevoir <br>votre <span class="gt">panier</span></h2>
-  <div class="ig8" role="group" aria-label="Votre situation"><button type="button" class="ig8b {{bp0}}" aria-pressed="{{bpe0}}" onClick="{{bpc0}}">Première visite</button><button type="button" class="ig8b {{bp1}}" aria-pressed="{{bpe1}}" onClick="{{bpc1}}">Déjà inscrit</button></div>
-  <div class="bpn">
-   <div class="{{bp0}}"><ol><li><i aria-hidden="true">01</i><div><h3>Venez une première fois</h3><p>Un lundi, une seule fois, sans inscription ni rendez-vous.</p></div></li><li><i aria-hidden="true">02</i><div><h3>Prenez votre rendez-vous d’accueil</h3><p>Par téléphone ou par courriel. Il est nécessaire pour continuer à utiliser le service.</p></div></li><li><i aria-hidden="true">03</i><div><h3>Obtenez votre carte Ami MANA</h3><p>Une carte valide est demandée pour recevoir votre panier.</p></div></li></ol>
-    <div class="bpa"><a class="trk-tel bt c-y" href="tel:+14388379223">Appeler le 438 837-9223</a><a class="trk-courriel pill2" href="mailto:info@manamtl.org">info@manamtl.org</a></div></div>
-   <div class="{{bp1}}"><ol><li><i aria-hidden="true">01</i><div><h3>Réservez votre lundi</h3><p>Le rendez-vous est obligatoire pour chaque distribution. Il se prend dans le Portail de services.</p></div></li><li><i aria-hidden="true">02</i><div><h3>Présentez votre carte Ami MANA</h3><p>Elle doit être valide le jour de votre visite.</p></div></li><li><i aria-hidden="true">03</i><div><h3>Payez et repartez avec votre panier</h3><p>7&nbsp;$ comptant ou 8&nbsp;$ par Interac. Apportez vos sacs.</p></div></li></ol>
-    <div class="bpa"><a class="trk-portail bt c-y" data-ext target="_blank" rel="noopener" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F">Réserver dans le portail <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-  </div></div>
-</section>
+<section class="bct" data-location="cta"><div class="bcti mesh dk"><div class="mk m-ol bcto" aria-hidden="true"></div><div><h2 class="d2">Prêt à venir chercher <br>votre <span class="gtd">panier</span>&nbsp;?</h2><p class="lead">Réservez votre lundi dans le Portail de services. Pour une première visite, appelez-nous.</p></div><div class="bcta"><a class="trk-rdv bt c-y" data-ext target="_blank" rel="noopener" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F">Prendre rendez-vous <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-tel pill2" href="tel:+14388379223">438 837-9223</a></div></div></section>
 
 <section class="bbm" data-location="banque-mobile"><div class="bbg">
  <div><h2 class="d2">La banque alimentaire <span class="gt">mobile</span></h2><p class="lead">La BAM se rend dans trois cégeps, sur réservation, pour 50&nbsp;personnes par semaine au maximum.</p>
@@ -1896,14 +1850,11 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
  <div>
   <details class="fq"><summary><h3 class="t">Puis-je venir sans rendez-vous&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui, une seule fois, si vous n’êtes pas encore inscrit. Pour les visites suivantes, il faut un rendez-vous d’accueil, puis une réservation pour chaque lundi.</p></details>
   <details class="fq"><summary><h3 class="t">Que se passe-t-il si je ne peux pas venir&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Prévenez-nous à l’avance. Aucun panier n’est gardé en cas d’absence&nbsp;: les paniers non réclamés sont redistribués selon l’ordre d’arrivée.</p></details>
-  <details class="fq"><summary><h3 class="t">Quels jours la banque alimentaire est-elle fermée&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Le lundi de Pâques, à la fête du Travail, à l’Action de grâce et pendant la période des Fêtes.</p></details>
   <details class="fq"><summary><h3 class="t">Puis-je venir avec mes enfants&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui, sous la surveillance d’un adulte pendant toute la visite.</p></details>
   <details class="fq"><summary><h3 class="t">Quels sont mes droits&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Être traité avec dignité, recevoir des aliments adéquats et sûrs, et nous transmettre un commentaire ou une plainte par téléphone ou par courriel.</p></details>
   <details class="fq"><summary><h3 class="t">Que me demande-t-on en retour&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Respecter les personnes et les lieux, garder vos coordonnées à jour et ne pas manipuler les aliments qui ne sont pas dans votre panier.</p></details>
  </div></div>
 </section>
-
-<section class="bct" data-location="cta"><div class="bcti"><div class="mk m-ol bcto" aria-hidden="true"></div><div><h2 class="d2">Prêt à venir chercher <br>votre <span class="gt">panier</span>&nbsp;?</h2><p class="lead">Réservez votre lundi dans le Portail de services. Pour une première visite, appelez-nous.</p></div><div class="bcta"><a class="trk-rdv bt c-y" data-ext target="_blank" rel="noopener" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F">Prendre rendez-vous <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-tel pill2" href="tel:+14388379223">438 837-9223</a></div></div></section>
 
 <section class="bso" data-location="soutenir"><div><h2>Soutenir la banque alimentaire</h2><p>Un don ou quelques heures de votre temps aident à préparer les paniers.</p></div><div><a class="trk-don lkb" href="/soutenir-mana/faire-un-don/" data-path="/soutenir-mana/faire-un-don/">Faire un don <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-benevole lkb" href="/a-propos/devenez-benevole/" data-path="/a-propos/devenez-benevole/">Devenir bénévole <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
 </main>
