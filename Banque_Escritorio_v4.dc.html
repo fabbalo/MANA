@@ -1805,6 +1805,9 @@ main.bp .bli dd{margin:0;font-size:17px;line-height:1.45;font-weight:500;color:#
 main.bp .bli dd small{display:block;margin-top:5px;font-size:15.5px;font-weight:400;line-height:1.45;color:#4F6078}
 main.bp .bli dd .lkb{margin-top:9px;display:flex;width:max-content;font-size:16px}
 main.bp .bli .pc{font-size:12.5px;padding:2px 9px;vertical-align:1px}
+main.bp .blg{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 0 22px;border-top:1px solid #DCE4ED}
+main.bp .blg img{height:auto;min-width:0}
+main.bp .blg img:first-child{width:54%;max-width:230px}main.bp .blg img:last-child{width:39%;max-width:160px}
 main.bp .blr{padding:36px 42px 42px;scroll-margin-top:110px}
 main.bp .bli .blr h3{margin:0;color:#fff}
 main.bp .bli .ig8{display:flex;margin:20px 0 0;background:rgba(255,255,255,.14)!important;box-shadow:none}
@@ -1817,6 +1820,13 @@ main.bp .bpn li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:15
 main.bp .bpn i{font-style:italic;font-weight:300;font-size:21px;line-height:1.2;color:#F2BB1A}
 main.bp .bpn p{margin:0;font-size:16.5px;line-height:1.5;color:#DCEAF7}
 main.bp .bpn b{font-weight:500;color:#fff}
+/* politiques */
+main.bp .bpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(470px,35.500vw,640px);gap:clamp(56px,4.600vw,84px);padding:88px 72px 0;align-items:start}
+main.bp .bpo h2{margin:0;font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1.12}
+main.bp .bpo>div>p{margin:16px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:#33485F}
+main.bp .bpo ul.fa{list-style:none;margin:0;padding:2px 20px 24px 0}
+main.bp .bpo ul.fa li{position:relative;padding:7px 0 7px 26px;font-size:17px;line-height:1.5;color:#3C4F68}
+main.bp .bpo ul.fa li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:1.5px;background:#1A6AB2}
 /* appel */
 main.bp .bct{padding:100px 72px 0}
 main.bp .bcti{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:68px 64px;display:flex;justify-content:space-between;align-items:center;gap:40px}
@@ -1849,9 +1859,10 @@ main.bp .bso{margin:0 72px 92px;padding:40px 0 0;display:flex;align-items:center
 main.bp .bso h2{margin:0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 main.bp .bso p{margin:6px 0 0;font-size:17px;color:#3C4F68}
 main.bp .bso div:last-child{display:flex;gap:30px;flex-wrap:wrap;flex:none}
-@media (min-width:1000px) and (max-width:1240px){main.bp .blc{padding-left:40px;padding-right:40px;gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,450px)}main.bp .blw{padding:32px 30px 18px}main.bp .blr{padding:30px 30px 34px}main.bp .bli dl>div{grid-template-columns:92px minmax(0,1fr)}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bbg{gap:48px}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .bpo{padding-left:40px;padding-right:40px;gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,450px)}main.bp .blc{padding-left:40px;padding-right:40px;gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,450px)}main.bp .blw{padding:32px 30px 18px}main.bp .blr{padding:30px 30px 34px}main.bp .bli dl>div{grid-template-columns:92px minmax(0,1fr)}main.bp .bct{padding-left:40px;padding-right:40px}main.bp .bkm{flex-grow:3.9}main.bp .bkr a .nm{left:13px;right:4px;font-size:clamp(14px,1.45vw,17px);letter-spacing:-.02em}main.bp .bkr a .ui7{left:13px;height:25px}main.bp .bkt{left:30px}main.bp .bkf{padding-left:26px;padding-right:26px}main.bp .bso{margin-left:40px;margin-right:40px}main.bp .bbg{gap:48px}}
 /* tablette et mobile */
 @media (max-width:999px){
+main.bp .bpo{grid-template-columns:1fr;gap:26px;padding:64px 28px 0}
 main.bp .blc{grid-template-columns:1fr;gap:52px;padding:64px 28px 0}main.bp .blt figure{flex:none;height:440px}main.bp .blt figure img{object-position:50% 12%}main.bp .blt .lead{font-size:20px}main.bp .blp p{font-size:17.5px}main.bp .bct{padding:72px 28px 0}main.bp .bcti{padding:52px 40px}main.bp .bcta{min-width:260px}main.bp .blr{scroll-margin-top:120px}
 main.bp .bkr{display:block;height:auto}main.bp .bkm{height:270px}main.bp .bkr>nav{display:block;margin-top:10px}main.bp .bkr ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0}main.bp .bkr li{height:118px;order:0!important}main.bp .bkr a{border-radius:20px}main.bp .bkr a .ui7{left:16px;top:16px;height:25px}main.bp .bkr a .nm{left:16px;bottom:14px;font-size:16.5px}main.bp h1{font-size:58px}main.bp .bkt{left:32px;bottom:30px}main.bp .bkf{padding:20px 14px 0}
 main.bp .g-h,main.bp .g-p,
@@ -1860,6 +1871,7 @@ main.bp .bfq{padding:110px 28px 0}main.bp .bfq .nl{display:grid;grid-template-co
 main.bp .bso{margin:0 28px 76px}
 }
 @media (max-width:640px){
+main.bp .bpo{padding:52px 20px 0;gap:22px}main.bp .bpo h2{font-size:29px}main.bp .bpo>div>p{font-size:16.5px}main.bp .bpo ul.fa{padding-right:8px}main.bp .bpo ul.fa li{font-size:16px}main.bp .bpo ul.fa li::before{top:18px}main.bp .blg{gap:20px;padding:20px 0 18px}
 main.bp .blc{padding:44px 20px 0;gap:40px}main.bp .blt .lead{font-size:18.5px;margin-top:20px}main.bp .blp{margin-top:18px}main.bp .blp p{font-size:17px;line-height:1.65}main.bp .blt figure{height:280px;min-height:0;margin-top:32px;border-radius:26px}main.bp .blt h3{font-size:23px;margin-top:34px}main.bp .bli{border-radius:26px}main.bp .blw{padding:28px 22px 14px}main.bp .blr{padding:28px 22px 32px}main.bp .bll{width:108px}main.bp .bli h3{font-size:22px;margin-top:24px}main.bp .bli dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0}main.bp .bli dt{font-size:15px}main.bp .bli dd{font-size:16.5px}main.bp .bli .ig8b{font-size:15px;padding:11px 6px}main.bp .bpn li{grid-template-columns:38px minmax(0,1fr)}main.bp .bct{padding:56px 20px 0}main.bp .bcti{flex-direction:column;align-items:stretch;padding:38px 26px;border-radius:26px;gap:28px}main.bp .bcta{min-width:0}main.bp .blr{scroll-margin-top:104px}
 main.bp .bk{padding:10px 10px 0}main.bp .bkm{height:232px;border-radius:26px}main.bp h1{font-size:43px}main.bp .bkt{left:22px;right:18px;bottom:22px}main.bp .bkt p{font-size:15.5px;margin-top:10px}main.bp .bkm::before{background:linear-gradient(0deg,rgba(10,35,66,.95) 0%,rgba(13,48,92,.72) 55%,rgba(18,58,107,.2) 100%)}main.bp .bkr>nav{margin-top:8px}main.bp .bkr ul{grid-template-columns:1fr 1fr;gap:8px}main.bp .bkr li{height:62px}main.bp .bkr a{border-radius:18px}main.bp .bkr a::before{background:rgba(10,35,66,.48)}main.bp .bkr a .ui7{left:14px;top:50%;height:22px;max-width:30px;transform:translateY(-50%)}main.bp .bkr a .nm{left:54px;right:8px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}main.bp .bkf{padding:16px 10px 0}main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}main.bp .bkf .lkb{display:none}
 main.bp .bcr ol{font-size:14.5px;gap:2px 7px}main.bp .bcr li+li::before{margin-right:7px}
@@ -1952,23 +1964,31 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
   <p>Par son action, elle contribue à améliorer la sécurité alimentaire, à réduire les effets de la précarité et à favoriser le bien-être des ménages, en leur assurant un accès régulier à des aliments nutritifs.</p>
   <p>Au cours de l’année 2025-2026, elle a desservi 900&nbsp;familles inscrites, composées en moyenne de deux adultes et d’un enfant. Environ 100&nbsp;paniers ont été distribués chaque semaine, pour un total annuel de 4&nbsp;708&nbsp;paniers et de 100&nbsp;083&nbsp;kilos de denrées.</p></div>
   <figure><img src="assets/cif_paniers.webp" alt="Une bénévole prépare des fruits et des légumes frais pour les paniers" loading="lazy"></figure>
-  <h3>Une équipe de bénévoles</h3>
-  <div class="blp"><p>Chaque lundi, des bénévoles donnent généreusement de leur temps, de leur énergie et de leur savoir-faire pour faire vivre la banque alimentaire.</p>
-  <p>La paroisse Sainte-Marguerite-Bourgeoys, Moisson Montréal et la Fondation Le Berlingot apportent aussi un précieux soutien au programme.</p></div>
+  <h3>Accréditée par Moisson Montréal</h3>
+  <div class="blp"><p>Moisson Montréal récupère et redistribue des dons alimentaires aux organismes communautaires de Montréal. La quantité de denrées que nous recevons dépend du nombre de familles inscrites.</p>
+  <p>Chaque lundi, des bénévoles donnent généreusement de leur temps, de leur énergie et de leur savoir-faire pour faire vivre la banque alimentaire. La paroisse Sainte-Marguerite-Bourgeoys et la Fondation Le Berlingot nous apportent aussi un précieux soutien.</p></div>
   <p class="blsr">Source&nbsp;: Rapport annuel 2025-2026 de la MANA.</p></div>
  <aside class="bli" aria-label="Informations pratiques"><div class="blw"><img class="bll" src="assets/banque_logo_couleur.png" alt="Banque alimentaire MANA">
   <h3>Horaire et informations</h3>
-  <dl><div><dt>Quand</dt><dd>Lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h <span class="pc">À valider</span><small>Fermée le lundi de Pâques, à la fête du Travail, à l’Action de grâce et pendant les Fêtes</small></dd></div>
+  <dl><div><dt>Quand</dt><dd>Lundi, de 15&nbsp;h&nbsp;30 à 19&nbsp;h <small>Fermé durant les jours fériés&nbsp;: lundi de Pâques, fête du Travail, Action de grâce et période des Fêtes</small></dd></div>
    <div><dt>Où</dt><dd>286, rue Elgar, Verdun<small>Sous-sol de l’église Ste-Marguerite-Bourgeoys</small><a class="trk-itineraire lkb" data-ext target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=286+rue+Elgar%2C+Verdun%2C+QC+H3E+1C9">Itinéraire <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
-   <div><dt>Prix</dt><dd>7&nbsp;$ comptant ou 8&nbsp;$ par Interac <span class="pc">À valider</span></dd></div>
-   <div><dt>À présenter</dt><dd>Carte Ami MANA valide <span class="pc">À valider</span><a class="trk-ami lkb" href="/soutenir-mana/amis-de-mana/" data-path="/soutenir-mana/amis-de-mana/">Obtenir la carte <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
-   <div><dt>À apporter</dt><dd>Vos sacs et un sac isotherme</dd></div></dl>
+   <div><dt>Prix</dt><dd>7&nbsp;$ comptant ou 8&nbsp;$ par Interac</dd></div>
+   <div><dt>À présenter</dt><dd>Carte Ami MANA valide<a class="trk-ami lkb" href="/soutenir-mana/amis-de-mana/" data-path="/soutenir-mana/amis-de-mana/">Obtenir la carte <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
+   <div><dt>À apporter</dt><dd>Vos sacs et un sac isotherme<small>Le sac isotherme maintient la chaîne de froid</small></dd></div></dl>
+  <div class="blg"><img src="assets/logo_moisson.png" alt="Moisson Montréal" width="900" height="239" loading="lazy"><img src="assets/logo_verdun_hd.png" alt="Ville de Montréal, arrondissement de Verdun" width="760" height="288" loading="lazy"></div>
   </div>
   <div class="blr mesh dk" id="rendez-vous"><h3>Comment recevoir votre panier</h3>
    <div class="ig8" role="group" aria-label="Votre situation"><button type="button" class="ig8b {{bp0}}" aria-pressed="{{bpe0}}" onClick="{{bpc0}}">Première visite</button><button type="button" class="ig8b {{bp1}}" aria-pressed="{{bpe1}}" onClick="{{bpc1}}">Déjà inscrit</button></div>
-   <div class="bpn"><ol class="{{bp0}}"><li><i aria-hidden="true">01</i><p><b>Venez une première fois.</b> Un lundi, une seule fois, sans inscription ni rendez-vous.</p></li><li><i aria-hidden="true">02</i><p><b>Prenez votre rendez-vous d’accueil</b> par téléphone ou par courriel, pour continuer à utiliser le service.</p></li><li><i aria-hidden="true">03</i><p><b>Obtenez votre carte Ami MANA.</b> Elle est demandée pour recevoir votre panier.</p></li></ol>
+   <div class="bpn"><ol class="{{bp0}}"><li><i aria-hidden="true">01</i><p><b>Venez une première fois.</b> Un lundi, une seule fois, sans inscription ni rendez-vous.</p></li><li><i aria-hidden="true">02</i><p><b>Assistez à votre séance d’accueil.</b> Un rendez-vous obligatoire vous sera donné pour vous inscrire à MANA.</p></li><li><i aria-hidden="true">03</i><p><b>Obtenez votre carte Ami MANA.</b> Elle est demandée pour recevoir votre panier.</p></li></ol>
     <ol class="{{bp1}}"><li><i aria-hidden="true">01</i><p><b>Réservez votre lundi</b> dans le Portail de services. Le rendez-vous est obligatoire.</p></li><li><i aria-hidden="true">02</i><p><b>Présentez votre carte Ami MANA.</b> Elle doit être valide le jour de votre visite.</p></li><li><i aria-hidden="true">03</i><p><b>Payez et repartez avec votre panier.</b> Pensez à vos sacs.</p></li></ol></div></div>
  </aside>
+</section>
+
+<section class="bpo" data-location="politiques" aria-labelledby="t-pol"><div><h2 id="t-pol">Politiques du service</h2><p>Elles nous aident à respecter les exigences de Moisson Montréal, à assurer la continuité du service et à mieux répondre aux besoins de la communauté.</p></div>
+ <div>
+  <details class="fq"><summary><h3 class="t">Responsabilités de l’usager</h3><i class="pl" aria-hidden="true"></i></summary><ul class="fa"><li>Faire preuve de respect envers les bénévoles, le personnel et les autres usagers.</li><li>Ne pas manipuler les aliments qui ne se trouvent pas dans votre panier.</li><li>Garder vos coordonnées à jour.</li><li>Respecter les lieux et les installations.</li><li>Apporter vos propres sacs ainsi qu’un sac isotherme pour maintenir la chaîne de froid.</li><li>Garder les enfants sous la supervision d’un adulte en tout temps.</li></ul></details>
+  <details class="fq"><summary><h3 class="t">Droits de l’usager</h3><i class="pl" aria-hidden="true"></i></summary><ul class="fa"><li>Être accueilli avec dignité et respect.</li><li>Recevoir des aliments adéquats et sécuritaires.</li><li>Pouvoir transmettre des commentaires ou des plaintes par téléphone ou par courriel afin d’améliorer le service.</li></ul></details>
+ </div>
 </section>
 
 <section class="bct" data-location="cta"><div class="bcti mesh dk"><div class="mk m-ol bcto" aria-hidden="true"></div><div><h2 class="d2">Prêt à venir chercher <br>votre <span class="gtd">panier</span>&nbsp;?</h2><p class="lead">Réservez votre lundi dans le Portail de services. Pour une première visite, appelez-nous.</p></div><div class="bcta"><a class="trk-rdv bt c-y" data-ext target="_blank" rel="noopener" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F">Prendre rendez-vous <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="trk-tel pill2" href="tel:+14388379223">438 837-9223</a></div></div></section>
@@ -1983,11 +2003,10 @@ main.bp .bso{margin:0 20px 60px;flex-direction:column;align-items:flex-start;gap
 <section class="bfq" data-location="faq"><div class="nl">
  <div><h2 class="d2">Une question&nbsp;? <br><span class="gt">Parlons-en.</span></h2><div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap"><a class="trk-courriel pill2" href="mailto:info@manamtl.org">info@manamtl.org</a><a class="trk-tel pill2" href="tel:+14388379223">+1 (438) 837-9223</a></div></div>
  <div>
-  <details class="fq"><summary><h3 class="t">Puis-je venir sans rendez-vous&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui, une seule fois, si vous n’êtes pas encore inscrit. Pour les visites suivantes, il faut un rendez-vous d’accueil, puis une réservation pour chaque lundi.</p></details>
-  <details class="fq"><summary><h3 class="t">Que se passe-t-il si je ne peux pas venir&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Prévenez-nous à l’avance. Aucun panier n’est gardé en cas d’absence&nbsp;: les paniers non réclamés sont redistribués selon l’ordre d’arrivée.</p></details>
-  <details class="fq"><summary><h3 class="t">Puis-je venir avec mes enfants&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui, sous la surveillance d’un adulte pendant toute la visite.</p></details>
-  <details class="fq"><summary><h3 class="t">Quels sont mes droits&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Être traité avec dignité, recevoir des aliments adéquats et sûrs, et nous transmettre un commentaire ou une plainte par téléphone ou par courriel.</p></details>
-  <details class="fq"><summary><h3 class="t">Que me demande-t-on en retour&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Respecter les personnes et les lieux, garder vos coordonnées à jour et ne pas manipuler les aliments qui ne sont pas dans votre panier.</p></details>
+  <details class="fq"><summary><h3 class="t">Puis-je venir sans rendez-vous&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui, une seule fois, si vous n’êtes pas encore inscrit. Un rendez-vous obligatoire vous sera ensuite donné pour la séance d’accueil et l’inscription à MANA.</p></details>
+  <details class="fq"><summary><h3 class="t">Comment réserver mon lundi&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Dans le Portail de services de MANA, à la section Banque alimentaire. La réservation est obligatoire pour chaque lundi.</p></details>
+  <details class="fq"><summary><h3 class="t">Que se passe-t-il si je ne peux pas venir&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Avisez-nous à l’avance. Aucun panier n’est mis de côté en cas d’absence&nbsp;: les paniers non réclamés peuvent être redistribués selon le principe premier arrivé, premier servi.</p></details>
+  <details class="fq"><summary><h3 class="t">Puis-je venir avec mes enfants&nbsp;?</h3><i class="pl" aria-hidden="true"></i></summary><p class="fa">Oui. Ils doivent demeurer sous la supervision d’un adulte en tout temps.</p></details>
  </div></div>
 </section>
 
