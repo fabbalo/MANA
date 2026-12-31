@@ -2130,6 +2130,11 @@ main.bp .vcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
 @media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg::backdrop{animation-duration:.01s!important;transition-duration:.01s!important}}
 .dlg::backdrop{background:rgba(7,22,44,.91)}
 @media (max-width:379px){.dgn{gap:6px}.dgl .dgc{min-width:58px;font-size:1rem}.dgy{font-size:1rem}}
+/* passerelle : texte, livret et sommaire à la même distance */
+@media (min-width:1000px){main.bp .bbm.pvg .lead,main.bp .bbm.pvg .bbx{max-width:none}}
+@media (min-width:1241px){main.bp .pvt{grid-template-columns:minmax(0,1.300fr) minmax(0,1fr) minmax(0,.86fr);gap:clamp(48px,4.200vw,84px)}main.bp .pvl{display:contents}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .pvt{grid-template-columns:minmax(0,1fr) 360px;gap:64px}main.bp .lvr{width:100%}}
+@media (min-width:1680px){main.bp .bbm.pvg .lead{font-size:1.5rem}main.bp .bbm.pvg .bbx{font-size:1.1875rem}}
 </style>
 </helmet>
 

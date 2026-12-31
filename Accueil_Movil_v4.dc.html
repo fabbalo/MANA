@@ -1931,6 +1931,11 @@ main.bp .vcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
 @media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg::backdrop{animation-duration:.01s!important;transition-duration:.01s!important}}
 .dlg::backdrop{background:rgba(7,22,44,.91)}
 @media (max-width:379px){.dgn{gap:6px}.dgl .dgc{min-width:58px;font-size:1rem}.dgy{font-size:1rem}}
+/* passerelle : texte, livret et sommaire à la même distance */
+@media (min-width:1000px){main.bp .bbm.pvg .lead,main.bp .bbm.pvg .bbx{max-width:none}}
+@media (min-width:1241px){main.bp .pvt{grid-template-columns:minmax(0,1.300fr) minmax(0,1fr) minmax(0,.86fr);gap:clamp(48px,4.200vw,84px)}main.bp .pvl{display:contents}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .pvt{grid-template-columns:minmax(0,1fr) 360px;gap:64px}main.bp .lvr{width:100%}}
+@media (min-width:1680px){main.bp .bbm.pvg .lead{font-size:1.5rem}main.bp .bbm.pvg .bbx{font-size:1.1875rem}}
 </style>
 </helmet>
 
@@ -2054,7 +2059,7 @@ main.bp .vcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
 <section class="bbm pvg" id="passerelle" data-location="passerelle-garderie">
  <div class="pvt"><div><h2 class="d2">Passerelle vers <br><span class="gt">la garderie</span></h2>
   <p class="lead">Vous avez un enfant de 0 à 5&nbsp;ans&nbsp;? Ce programme accompagne les familles nouvellement arrivées dans le système de garderies de Montréal.</p>
-  <p class="bbx">MANA vous informe et vous conseille pour comprendre, choisir et inscrire votre enfant dans un milieu sûr, éducatif et stimulant. En 2025-2026, 55&nbsp;enfants ont bénéficié du programme.</p>
+  <p class="bbx">MANA vous informe et vous conseille pour comprendre, choisir et inscrire votre enfant dans un milieu sûr, éducatif et stimulant. En <span style="white-space:nowrap">2025-2026</span>, 55&nbsp;enfants ont bénéficié du programme.</p>
   <div class="pva"><button type="button" class="bt c-y trk-livret" data-livret="1">Feuilleter le livret <svg class="in" width="21" height="18" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="trk-livret lkb" data-ext href="assets/livret_passerelle_garderie_fr.pdf" download="Livret-Passerelle-vers-la-garderie.pdf">Télécharger le PDF <small>4&nbsp;Mo</small></a></div></div>
   <div class="pvl"><button type="button" class="lvr trk-livret" data-livret="1" aria-label="Ouvrir le livret Passerelle vers la garderie"><span class="lvp" aria-hidden="true"></span><span class="lvc"><img src="assets/pvg_01.webp" alt="Couverture du livret Passerelle vers la garderie" width="960" height="960" loading="lazy"></span></button>
    <div class="pvs"><h3>Dans le livret</h3><ul><li><button type="button" class="trk-livret" data-livret="6">Les types de services de garde <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button type="button" class="trk-livret" data-livret="12">L’inscription, étape par étape <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button type="button" class="trk-livret" data-livret="14">Les aides et les droits <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button type="button" class="trk-livret" data-livret="19">Le 211 et le 811 <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div></div></div>
