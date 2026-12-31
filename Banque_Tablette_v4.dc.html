@@ -2020,6 +2020,17 @@ main.bp .pvb .vth{box-shadow:0 14px 26px -14px rgba(10,35,66,.45)}
 @media (min-width:1000px) and (max-width:1240px){main.bp .pvb{--px:40px}}
 @media (max-width:999px){main.bp .pvb{--px:28px;--tb:34px}}
 @media (max-width:640px){main.bp .pvb{--px:20px;--tb:26px;margin-top:80px;padding-top:26px;padding-bottom:30px}main.bp .pvb+h3{margin-top:70px}}
+/* services administratifs */
+@media (min-width:1000px){main.bp .bbg-i .bbp{height:580px}}
+main.bp .blp a.trk-nav{color:#1A6AB2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+main.bp .blp a.trk-nav:hover{color:#0A2342}
+/* soutien scolaire */
+main.bp .fa a{color:#1A6AB2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}main.bp .fa a:hover{color:#0A2342}
+@media (min-width:1000px){main.bp .bbg-s{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
+main.bp .bbg-s .bbp{height:auto!important;aspect-ratio:1.43!important}main.bp .bbg-s .bbp img{object-position:50% 50%!important}
+@media (min-width:1000px){main.bp .blt figure.fgh{min-height:380px}}
+@media (min-width:641px){main.bp .bkm-s::before{background:linear-gradient(88deg,rgba(10,35,66,.96) 0%,rgba(10,35,66,.88) 24%,rgba(12,44,82,.4) 42%,rgba(26,106,178,0) 62%),linear-gradient(0deg,rgba(10,35,66,.3),transparent 40%)}main.bp .bkm-s .bkt p{max-width:285px}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .bkm-s::before{background:linear-gradient(88deg,rgba(10,35,66,.97) 0%,rgba(10,35,66,.92) 34%,rgba(12,44,82,.74) 54%,rgba(26,106,178,0) 76%),linear-gradient(0deg,rgba(10,35,66,.4),transparent 45%)}main.bp .bkm-s .bkt p{max-width:250px}}
 </style>
 </helmet>
 
@@ -2223,7 +2234,7 @@ main.bp .pvb .vth{box-shadow:0 14px 26px -14px rgba(10,35,66,.45)}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { acc:0, accH:null, bar:0, drawer:false, sub:'s', p:0, notice:true, fl:{}, bq:0, bqH:null, muted:true, heroB:false, hbk:false }; }
   componentDidMount(){
-    { const h = (location.hash || '').slice(1); if (h === 'rendez-vous' || h === 'infos') { const go = () => { const e = document.getElementById(h); if (e) e.scrollIntoView({ behavior:'instant', block:'start' }); }; setTimeout(go, 80); setTimeout(go, 900); } }
+    { const h = (location.hash || '').slice(1); if (['rendez-vous', 'infos', 'passerelle', 'clinique-impot', 'fournitures'].includes(h)) { const go = () => { const e = document.getElementById(h); if (e) e.scrollIntoView({ behavior:'instant', block:'start' }); }; setTimeout(go, 80); setTimeout(go, 900); } }
     setTimeout(() => { const o = document.querySelector('.ong'), hd = document.querySelector('.bkr'); if (!o || !hd) return;
       const b = o.querySelector('.ongb'), c = o.querySelector('.ongc'), x = o.querySelector('.ongx'), v = document.querySelector('.ongv'), bar = document.querySelector('.mbar'), sm = matchMedia('(max-width:999px)');
       c.inert = true; let op = false;
@@ -2305,7 +2316,7 @@ class Component extends DCLogic {
         if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; }
         c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); };
       requestAnimationFrame(tick); })();
-    this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-ext')) return; const h = a.getAttribute('href') || ''; const pg = {'/':'Home', '/services/banque-alimentaire/':'Banque', '/services/accueil-et-accompagnement-des-familles/':'Accueil'}[h.split('#')[0]]; const fm = (location.pathname.match(/_(Escritorio|Movil|Tablette)_v4/) || [])[1]; if (pg && fm && /vercel\.app$|^localhost$|^127\./.test(location.hostname)) { e.preventDefault(); location.href = pg + '_' + fm + '_v4.dc.html' + (h.includes('#') ? '#' + h.split('#')[1] : ''); return; } if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
+    this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-ext')) return; const h = a.getAttribute('href') || ''; const pg = {'/':'Home', '/services/banque-alimentaire/':'Banque', '/services/accueil-et-accompagnement-des-familles/':'Accueil', '/services/services-administratifs/':'Admin', '/services/soutien-scolaire/':'Scolaire'}[h.split('#')[0]]; const fm = (location.pathname.match(/_(Escritorio|Movil|Tablette)_v4/) || [])[1]; if (pg && fm && /vercel\.app$|^localhost$|^127\./.test(location.hostname)) { e.preventDefault(); location.href = pg + '_' + fm + '_v4.dc.html' + (h.includes('#') ? '#' + h.split('#')[1] : ''); return; } if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
     document.addEventListener('click', this._nav, true);
     document.addEventListener('submit', (e) => e.preventDefault(), true);
     this._txh = () => { const els = [...document.querySelectorAll('.tx8')]; if (!els.length) return; let m = 0; els.forEach(e => { m = Math.max(m, e.scrollHeight); }); let st = document.getElementById('txh8'); if (!st) { st = document.createElement('style'); st.id = 'txh8'; document.head.appendChild(st); } st.textContent = '.tx8{height:' + Math.ceil(m) + 'px}.bt8.on .tx8{max-height:' + Math.ceil(m) + 'px!important}'; };
