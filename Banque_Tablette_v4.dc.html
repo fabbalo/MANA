@@ -1906,6 +1906,18 @@ main.bp .bli dt{font-size:1.0625rem}main.bp .bli dd{font-size:1.125rem}
 @media (min-width:1480px){main.bp .blt .lead{font-size:1.6875rem}}
 @media (max-width:999px){main.bp .blt .lead{font-size:1.4375rem}}
 @media (max-width:640px){main.bp .blt .lead{font-size:1.3125rem}main.bp .blt h3{font-size:1.625rem}main.bp .bli h3{font-size:1.5625rem}main.bp .bpo h2{font-size:2rem}main.bp .bbl h3{font-size:1.4375rem}main.bp .bcti .lead,main.bp .bbm .lead{font-size:1.25rem}}
+/* accueil et familles */
+main.bp h1.h1l{font-size:clamp(2.375rem,3.500vw,3.375rem);line-height:1.04;max-width:8.6em}
+main.bp .blhi{display:flex;align-items:center;gap:20px;padding-top:36px;padding-bottom:14px;--cut:#E8F0F8}
+main.bp .blhi .ui7{height:62px;width:auto;max-width:78px;flex:none;color:#1A6AB2}
+main.bp .blhi p{margin:0;font-size:1.625rem;font-weight:500;letter-spacing:-.02em;line-height:1.12;color:#0A2342}
+main.bp .bpn a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5);white-space:nowrap}
+main.bp .bpn a:hover{text-decoration-color:#F2BB1A}
+@media (max-width:640px){main.bp h1.h1l{font-size:2.125rem}main.bp .blhi .ui7{height:52px}main.bp .blhi p{font-size:1.4375rem}}
+@media (min-width:641px){main.bp .bkm-a::before{background:linear-gradient(88deg,rgba(10,35,66,.97) 0%,rgba(11,40,76,.93) 36%,rgba(14,50,92,.62) 56%,rgba(26,106,178,0) 82%),linear-gradient(0deg,rgba(10,35,66,.4),transparent 45%)}main.bp .bkm-a>img{object-position:100% 30%}}
+@media (min-width:641px) and (max-width:999px){main.bp .bbg-a{grid-template-columns:1fr}main.bp .bbg-a .bbp{height:470px}main.bp .bbg-a .bbp img{object-position:50% 16%!important}}
+@media (max-width:640px){main.bp .blt figure.fga{height:auto;aspect-ratio:1.42}main.bp .bbg-a .bbp{height:auto;aspect-ratio:.96}}
+@media (max-width:640px){main.bp .bkm-a>img{object-position:96% 10%}}
 </style>
 </helmet>
 
@@ -2191,7 +2203,7 @@ class Component extends DCLogic {
         if (show) { if (cx === null) { cx = tx; cy = ty; } cx += (tx - cx) * k; cy += (ty - cy) * k; c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; } else { cx = cy = null; }
         c.classList.toggle('on', show); c.classList.toggle('park', show && !inA); requestAnimationFrame(tick); };
       requestAnimationFrame(tick); })();
-    this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-ext')) return; const h = a.getAttribute('href') || ''; const pg = {'/':'Home', '/services/banque-alimentaire/':'Banque'}[h.split('#')[0]]; const fm = (location.pathname.match(/_(Escritorio|Movil|Tablette)_v4/) || [])[1]; if (pg && fm && /vercel\.app$|^localhost$|^127\./.test(location.hostname)) { e.preventDefault(); location.href = pg + '_' + fm + '_v4.dc.html' + (h.includes('#') ? '#' + h.split('#')[1] : ''); return; } if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
+    this._nav = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-ext')) return; const h = a.getAttribute('href') || ''; const pg = {'/':'Home', '/services/banque-alimentaire/':'Banque', '/services/accueil-et-accompagnement-des-familles/':'Accueil'}[h.split('#')[0]]; const fm = (location.pathname.match(/_(Escritorio|Movil|Tablette)_v4/) || [])[1]; if (pg && fm && /vercel\.app$|^localhost$|^127\./.test(location.hostname)) { e.preventDefault(); location.href = pg + '_' + fm + '_v4.dc.html' + (h.includes('#') ? '#' + h.split('#')[1] : ''); return; } if (h.startsWith('/') || h.startsWith('http') || h === '#') e.preventDefault(); };
     document.addEventListener('click', this._nav, true);
     document.addEventListener('submit', (e) => e.preventDefault(), true);
     this._txh = () => { const els = [...document.querySelectorAll('.tx8')]; if (!els.length) return; let m = 0; els.forEach(e => { m = Math.max(m, e.scrollHeight); }); let st = document.getElementById('txh8'); if (!st) { st = document.createElement('style'); st.id = 'txh8'; document.head.appendChild(st); } st.textContent = '.tx8{height:' + Math.ceil(m) + 'px}.bt8.on .tx8{max-height:' + Math.ceil(m) + 'px!important}'; };
