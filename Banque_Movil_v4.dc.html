@@ -2280,6 +2280,10 @@ class Component extends DCLogic {
     if (o !== this.state.ubO || t !== this.state.ubT) this.setState({ ubO:o, ubT:t }); this.fhTick(); }
   ubInit(){ this.ubTick(); const sync = () => { this.ubTick(); clearTimeout(this._ubS); this._ubS = setTimeout(sync, 60000 - (Date.now() % 60000) + 300); }; sync();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.ubTick(); }); window.addEventListener('focus', () => this.ubTick());
+    { const c = document.querySelector('.ubc'); let g = false;
+      const turn = (ms) => { this._ubR = setTimeout(() => { if (this._ubH || this._ubF || document.hidden || this.state.drawer) { turn(2500); return; } g = !g; this.setState({ ui:(this.state.ui || 0) + 1 }); turn(g ? 6500 : 14000); }, ms); };
+      if (c) { c.addEventListener('focusin', () => { this._ubF = true; }); c.addEventListener('focusout', () => { this._ubF = false; }); }
+      turn(12000); }
  }
   imLeaf(){ const sec = document.querySelector('[data-location="impact"]'); if (!sec) return; const t = sec.querySelector('.imtr'), k = sec.querySelector('.stk8'); if (!t || !k) return;
     const a = t.getBoundingClientRect(), b = k.getBoundingClientRect(); if (!b.height) return; const h = b.height * .9, w = h * 334 / 739, cy = b.top - a.top + b.height * .5;
@@ -2391,7 +2395,7 @@ class Component extends DCLogic {
         for (let j = 0; j < NY[g]; j++) { const on = g === zg && j === zy; v['zc' + g + '_' + j] = on ? 'on' : ''; v['zs' + g + '_' + j] = on ? 'on' : ''; v['zk' + g + '_' + j] = () => this.setState({ zy:j }, () => this.gzShow(0, true)); } }
       v.zo = s.zon ? 'on' : ''; v.zah = s.zon ? 'false' : 'true'; v.zX = () => this.gzClose(); }
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z'), true];
-      const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
+      const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 3; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
       v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
