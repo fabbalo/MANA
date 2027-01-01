@@ -2488,7 +2488,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
   <h3>Horaire et informations</h3>
   <dl><div><dt>Quand</dt><dd>Du mardi au vendredi<small>De 9&nbsp;h à 13&nbsp;h et de 14&nbsp;h à 16&nbsp;h</small></dd></div>
    <div><dt>Où</dt><dd>1, Place du Commerce, bureau&nbsp;320<small>L’Île-des-Sœurs, Verdun (Québec) H3E&nbsp;1A2</small><a class="trk-itineraire lkb" data-ext target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=1+Place+du+Commerce%2C+Verdun%2C+QC+H3E+1A2">Itinéraire <svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></div>
-   <div><dt>Langues</dt><dd>Français, anglais, espagnol et arabe <span class="pc">À valider</span></dd></div>
+   <div><dt>Langues</dt><dd>Français, anglais, espagnol et arabe</dd></div>
    <div><dt>Pour qui</dt><dd>Les personnes nouvellement arrivées, demandeuses d’asile ou réfugiées</dd></div></dl>
   </div>
   <div class="blr mesh dk" id="rendez-vous"><h3>Comment obtenir de l’aide</h3>
@@ -2509,7 +2509,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
 
 <section class="bbm" id="clinique-impot" data-location="clinique-impot"><div class="bbg bbg-a bbg-i">
  <div><h2 class="d2">La clinique <span class="gt">d’impôt</span></h2><p class="lead">Depuis 2019, des bénévoles aident chaque année les personnes à faible revenu à produire leur déclaration, en collaboration avec l’Agence du revenu du Canada et Revenu Québec.</p><p class="bbx">En 2025, la clinique a accueilli plus de 150&nbsp;familles et traité plus de 220&nbsp;déclarations. Après l’envoi, MANA vous aide aussi à comprendre les réponses du gouvernement.</p>
-  <ul class="bbl"><li><h3>Période</h3><p>Chaque année, au printemps<br>Dates de 2027 <span class="pc">À valider</span></p></li><li><h3>Revenu annuel maximal</h3><p>Personne seule&nbsp;: 35&nbsp;000&nbsp;$<br>Couple, ou adulte avec un enfant&nbsp;: 45&nbsp;000&nbsp;$<br>Par personne à charge de plus&nbsp;: 2&nbsp;500&nbsp;$</p></li><li><h3>À apporter</h3><p>Votre dernier avis de cotisation (Québec et Canada), votre NAS, une pièce d’identité et tous vos feuillets, comme le T4 et le relevé&nbsp;1</p></li></ul>
+  <ul class="bbl"><li><h3>Période</h3><p>Chaque année, au printemps<br>Dates annoncées avant l’ouverture</p></li><li><h3>Revenu annuel maximal</h3><p>Personne seule&nbsp;: 35&nbsp;000&nbsp;$<br>Couple, ou adulte avec un enfant&nbsp;: 45&nbsp;000&nbsp;$<br>Par personne à charge de plus&nbsp;: 2&nbsp;500&nbsp;$</p></li><li><h3>À apporter</h3><p>Votre dernier avis de cotisation (Québec et Canada), votre NAS, une pièce d’identité et tous vos feuillets, comme le T4 et le relevé&nbsp;1</p></li></ul>
   <p class="bbn">Critères de la clinique de 2026. Le service n’accepte généralement pas les revenus de travail autonome ou d’entreprise, les gains en capital importants, la vente de propriétés, les faillites ni les déclarations de personnes décédées.</p></div>
  <div class="bbp"><img src="assets/adm_impot.webp" alt="Une bénévole aide deux personnes à remplir leur déclaration dans les bureaux de MANA" loading="lazy"></div></div>
 </section>
@@ -2947,7 +2947,7 @@ class Component extends DCLogic {
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z')];
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 2; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
-      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : mar.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     v.phS = (s.phv ? 'v1' : 'v0') + (s.phm ? ' an' : ''); v.phE = s.phv ? 'true' : 'false'; v.phHA = s.phv ? 'true' : 'false'; v.phHB = s.phv ? 'false' : 'true';
     v.phGo = () => this.phSwap(1); v.phBack = () => this.phSwap(0);

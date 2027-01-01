@@ -2448,7 +2448,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
 <path d="M5.400 8.400c2.500.2 4.700.7 6.700 1.500M5.400 14.200c2.500.2 4.700.7 6.700 1.500M28.600 8.400c-2.500.2-4.700.7-6.700 1.500M28.600 14.200c-2.500.2-4.700.7-6.700 1.500" stroke-width="1.700" stroke-linecap="round" style="stroke:var(--cut)"/>
 </svg><p>Cours de <br>français</p></div><div class="blw">
   <h3>Session 2026-2027</h3>
-  <dl><div><dt>Dates</dt><dd>Du 14 septembre 2026 au 26 février 2027<small>Prochaine session <span class="pc">À valider</span></small></dd></div>
+  <dl><div><dt>Dates</dt><dd>Du 14 septembre 2026 au 26 février 2027</dd></div>
    <div><dt>Niveaux</dt><dd>1, 2, 3 et 4<small>80&nbsp;heures par niveau</small></dd></div>
    <div><dt>Format</dt><dd>En ligne ou en présentiel</dd></div>
    <div><dt>Tarif</dt><dd>450&nbsp;$ par niveau<small>400&nbsp;$ pour les Amis de MANA</small></dd></div>
@@ -2466,7 +2466,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
   <details class="fq"><summary><h3 class="t">Manipulation des aliments (MAPAQ)</h3><i class="pl" aria-hidden="true"></i></summary><div class="fa"><p>Six heures sur l’hygiène et la salubrité alimentaires, avec un certificat reconnu par le ministère. Utile pour travailler en restauration ou en alimentation.</p></div></details>
   <details class="fq"><summary><h3 class="t">Médiation interculturelle</h3><i class="pl" aria-hidden="true"></i></summary><div class="fa"><p>Vingt heures pour mieux comprendre les réalités interculturelles, faciliter le dialogue et prévenir les conflits. Une attestation est remise à la fin.</p><a class="trk-formation-ext lkb" data-ext target="_blank" rel="noopener" href="https://formation.manamtl.org/mediation-interculturelle/">Voir le cours <span style="display:inline-grid;transform:rotate(-45deg)"><svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></details>
   <details class="fq"><summary><h3 class="t">Pilotage de drones</h3><i class="pl" aria-hidden="true"></i></summary><div class="fa"><p>Une formation théorique et pratique&nbsp;: fonctionnement, techniques de pilotage, sécurité et réglementation.</p></div></details>
-  <details class="fq"><summary><h3 class="t">Préparation au TEF et au TEFAQ</h3><i class="pl" aria-hidden="true"></i></summary><div class="fa"><p>Un cours intensif en petits groupes, en ligne, pour les personnes de niveau A2 à B2. Dernière session à l’automne 2025. Prochaine session <span class="pc">À valider</span></p></div></details>
+  <details class="fq"><summary><h3 class="t">Préparation au TEF et au TEFAQ</h3><i class="pl" aria-hidden="true"></i></summary><div class="fa"><p>Un cours intensif en petits groupes, en ligne, pour les personnes de niveau A2 à B2. Dernière session à l’automne 2025. Écrivez-nous pour connaître la prochaine.</p></div></details>
  </div>
 </section>
 
@@ -2935,7 +2935,7 @@ class Component extends DCLogic {
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z'), true];
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 3; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
-      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : mar.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     v.phS = (s.phv ? 'v1' : 'v0') + (s.phm ? ' an' : ''); v.phE = s.phv ? 'true' : 'false'; v.phHA = s.phv ? 'true' : 'false'; v.phHB = s.phv ? 'false' : 'true';
     v.phGo = () => this.phSwap(1); v.phBack = () => this.phSwap(0);

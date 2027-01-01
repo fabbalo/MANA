@@ -2642,7 +2642,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
 
 <section class="bbm" data-location="banque-mobile"><div class="bbg">
  <div><h2 class="d2">La banque alimentaire <span class="gt">mobile</span></h2><p class="lead">Elle se rend dans trois établissements pour faciliter l’accès des personnes étudiantes à des denrées essentielles et favoriser leur bien-être et leur réussite scolaire.</p><p class="bbx">En 2025-2026, 789&nbsp;paniers y ont été distribués. Le service est offert sur réservation, à 50&nbsp;personnes par semaine au maximum.</p>
-  <ul class="bbl"><li><h3>André-Laurendeau</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>CEA Champlain</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>Saint-Laurent</h3><p>Le dernier mercredi du mois<br>12&nbsp;h&nbsp;20 à 15&nbsp;h&nbsp;20 <span class="pc">À valider</span></p></li></ul>
+  <ul class="bbl"><li><h3>André-Laurendeau</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>CEA Champlain</h3><p>Le mardi, une semaine sur deux<br>12&nbsp;h&nbsp;20 à 13&nbsp;h&nbsp;20</p></li><li><h3>Saint-Laurent</h3><p>Le dernier mercredi du mois<br>12&nbsp;h&nbsp;20 à 15&nbsp;h&nbsp;20</p></li></ul>
   <p class="bbn">Les dates peuvent changer selon le calendrier scolaire. Sans réservation, les paniers non réclamés sont remis selon l’ordre d’arrivée.</p></div>
  <div class="bbp"><img src="assets/bq_bam.jpg" alt="Une bénévole range des denrées sur une étagère de la banque alimentaire mobile" loading="lazy"></div></div>
 </section>
@@ -3105,7 +3105,7 @@ class Component extends DCLogic {
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z')];
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 2; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
-      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : mar.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     v.phS = (s.phv ? 'v1' : 'v0') + (s.phm ? ' an' : ''); v.phE = s.phv ? 'true' : 'false'; v.phHA = s.phv ? 'true' : 'false'; v.phHB = s.phv ? 'false' : 'true';
     v.phGo = () => this.phSwap(1); v.phBack = () => this.phSwap(0);

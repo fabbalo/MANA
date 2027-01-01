@@ -2809,7 +2809,7 @@ class Component extends DCLogic {
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z'), true];
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 3; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
-      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : mar.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     v.phS = (s.phv ? 'v1' : 'v0') + (s.phm ? ' an' : ''); v.phE = s.phv ? 'true' : 'false'; v.phHA = s.phv ? 'true' : 'false'; v.phHB = s.phv ? 'false' : 'true';
     v.phGo = () => this.phSwap(1); v.phBack = () => this.phSwap(0);

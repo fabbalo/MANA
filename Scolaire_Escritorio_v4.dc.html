@@ -2626,7 +2626,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
   <p>Elle oriente aussi les familles vers les services scolaires et encourage la participation des parents, pour soutenir la réussite des élèves issus de l’immigration.</p></div>
   <figure class="fga fgh"><img src="assets/sco_devoirs.webp" alt="Une adolescente aide une élève à lire son cahier d’exercices" loading="lazy" style="object-position:50% 22%"></figure>
   <h3>Aide aux devoirs et lecture</h3>
-  <div class="blp"><p>L’aide aux devoirs accompagne les élèves du primaire, en classe d’accueil comme en classe ordinaire. Au printemps 2025, elle avait lieu le mercredi après l’école, à l’école primaire Île-des-Sœurs. Prochaine session <span class="pc">À valider</span></p>
+  <div class="blp"><p>L’aide aux devoirs accompagne les élèves du primaire, en classe d’accueil comme en classe ordinaire. Au printemps 2025, elle avait lieu le mercredi après l’école, à l’école primaire Île-des-Sœurs. Écrivez-nous pour connaître la prochaine session.</p>
   <p>Les enfants pouvaient aussi participer au Club de lecture intergénérationnel. Des personnes aînées y racontent des histoires&nbsp;: une belle façon d’améliorer son français et de créer des liens.</p></div></div>
  <aside class="bli" aria-label="Informations pratiques"><div class="blh blhi"><svg class="ui7" aria-hidden="true" viewBox="0 0 40 27" fill="none">
 <path d="M37.5615 8.77051C38.2517 8.77051 38.8113 9.33036 38.8115 10.0205V16.46C39.5245 16.8933 40.0018 17.6752 40.002 18.5703C40.002 19.415 39.5766 20.1589 38.9297 20.6045L39.7764 24.0459C40.1398 25.8175 39.4076 26.5583 38.9531 26.6152C37.9304 26.956 36.6232 26.7574 36.3252 26.7432C34.9617 26.5614 34.9304 25.025 35.1172 24.2725L35.9648 20.4824C35.4118 20.0293 35.0586 19.3408 35.0586 18.5703C35.0587 17.6494 35.5641 16.8477 36.3115 16.4229V10.0205C36.3118 9.3305 36.8715 8.77073 37.5615 8.77051Z" fill="currentColor"/>
@@ -2656,7 +2656,7 @@ main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scrol
 
 <section class="bbm" id="fournitures" data-location="fournitures-scolaires"><div class="bbg bbg-a bbg-s">
  <div><h2 class="d2">Prêts pour <span class="gt">la rentrée</span></h2><p class="lead">Chaque été, MANA aide des familles nouvellement arrivées à préparer la rentrée en leur remettant des fournitures scolaires.</p><p class="bbx">Plus de 130&nbsp;trousses scolaires complètes ont déjà été remises aux familles.</p>
-  <ul class="bbl"><li><h3>Inscription</h3><p>En juin et au début de juillet<br>Dates de 2027 <span class="pc">À valider</span></p></li><li><h3>Pour qui</h3><p>Les familles nouvellement arrivées dont les enfants vont à l’école à Verdun ou à L’Île-des-Sœurs <span class="pc">À valider</span></p></li></ul>
+  <ul class="bbl"><li><h3>Inscription</h3><p>En juin et au début de juillet</p></li><li><h3>Pour qui</h3><p>Les familles nouvellement arrivées dont les enfants vont à l’école à Verdun ou à L’Île-des-Sœurs</p></li></ul>
   <p class="bbn">Les places sont limitées.</p></div>
  <div class="bbp"><img src="assets/sco_sacs.webp" alt="Des membres de l’équipe et des partenaires présentent des sacs à dos remplis pour la rentrée" loading="lazy"></div></div>
 </section>
@@ -3126,7 +3126,7 @@ class Component extends DCLogic {
     { const now = Date.now(); const act = [now < Date.parse('2027-01-04T05:00:00Z'), now < Date.parse('2027-01-11T05:00:00Z')];
       const ids = act.map((a, i) => a ? i : -1).filter(i => i >= 0).slice(0, 2); const cur = ids.length ? ids[(s.ui || 0) % ids.length] : -1; const prv = ids.length > 1 ? ids[((s.ui || 0) - 1 + ids.length) % ids.length] : -1;
       for (let i = 0; i < 2; i++) v['u' + i] = !act[i] ? 'off' : i === cur ? 'in' : (i === prv && s.ui ? 'out' : '');
-      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : lun.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
+      v.ubO = s.ubO || 'c'; v.ubT = s.ubT || 'Bureau : mar.–ven., 9 h – 16 h'; v.ubIn = () => { this._ubH = true; }; v.ubOut = () => { this._ubH = false; }; }
     { const a = s.bqa == null ? 0 : s.bqa, p = s.bqp == null ? 0 : s.bqp; for (let i = 0; i < 3; i++) { v['qa' + i] = a === i ? 'on' : ''; v['qe' + i] = a === i ? 'true' : 'false'; v['qp' + i] = p === i ? 'on' : ''; v['qc' + i] = () => { this._bqU = Date.now(); const cur = this.state.bqa == null ? 0 : this.state.bqa; this.setState(cur === i ? { bqa:-1 } : { bqa:i, bqp:i }); }; } }
     v.phS = (s.phv ? 'v1' : 'v0') + (s.phm ? ' an' : ''); v.phE = s.phv ? 'true' : 'false'; v.phHA = s.phv ? 'true' : 'false'; v.phHB = s.phv ? 'false' : 'true';
     v.phGo = () => this.phSwap(1); v.phBack = () => this.phSwap(0);
