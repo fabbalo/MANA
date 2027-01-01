@@ -2222,6 +2222,15 @@ main.bp .msv li a .ui7{height:25px;width:auto;max-width:34px;justify-self:center
 main.bp .msv li a:active{color:#1A6AB2}
 }
 @supports (interpolate-size:allow-keywords){.msv{interpolate-size:allow-keywords}.msv::details-content{block-size:0;overflow:clip;transition:block-size .38s cubic-bezier(.22,1,.36,1),content-visibility .38s allow-discrete}.msv[open]::details-content{block-size:auto}@media (prefers-reduced-motion:reduce){.msv::details-content,main.bp .msv summary svg{transition:none}}}
+/* Barra «Autres services»: azul MANA matizado, como los demás bloques azules */
+@media (max-width:640px){
+main.bp .msv.msv{background:radial-gradient(120% 190% at 4% 0%,#2E7CC6 0%,rgba(46,124,198,0) 58%),radial-gradient(90% 160% at 100% 100%,#17599A 0%,rgba(23,89,154,0) 70%),#14508F;color:#fff;box-shadow:0 18px 34px -22px rgba(10,35,66,.7)}
+main.bp .msv.msv summary,main.bp .msv.msv li a{color:#fff}
+main.bp .msv.msv summary i{background:#F2BB1A;color:#0A2342}
+main.bp .msv.msv summary:focus-visible{outline-color:#fff}
+main.bp .msv.msv li{border-top-color:rgba(255,255,255,.24)}
+main.bp .msv.msv li a .ui7,main.bp .msv.msv li a .in{color:#fff}main.bp .msv.msv li a:active{color:#FFE08A}
+}
 </style>
 </helmet>
 
@@ -2291,7 +2300,7 @@ main.bp .msv li a:active{color:#1A6AB2}
 <path d="M20.8121 14.0292L33.7717 8.82244L33.8569 15.6582C33.9515 17.8533 33.3303 19.3453 32.1418 20.3492C31.5931 20.8126 30.9844 21.1173 30.4373 21.3488C29.9765 21.5437 29.2626 21.7976 28.9085 21.9391L28.8437 21.9649L28.7771 21.9844C20.7912 24.2653 12.6716 22.6286 9.53311 21.5024L9.45144 21.4731L9.37509 21.434C7.73975 20.6006 6.76596 19.638 6.23596 18.5647C5.72544 17.5309 5.71222 16.5281 5.67844 15.9876L5.67578 15.9379V15.8881L5.74858 8.67773L20.8121 14.0292ZM8.40299 15.8651C8.44284 16.5084 8.46296 16.9161 8.68086 17.3574C8.8803 17.7612 9.331 18.3338 10.5318 18.9607C13.3566 19.9528 20.7778 21.4174 27.9844 19.3735C28.567 19.1434 28.878 19.0473 29.3746 18.8373C29.8093 18.6534 30.1341 18.4751 30.3822 18.2656C30.7787 17.9307 31.2075 17.3351 31.1315 15.7399L31.1297 15.7159V15.6919L31.0933 12.8369L20.8716 16.9446L20.386 16.7715L8.43672 12.5262L8.40299 15.8651Z" fill="currentColor"/>
 </svg><span class="ar"><svg class="in" width="17" height="15" viewBox="0 0 23 20" aria-hidden="true"><path d="M2 10h19M12 2.2L20.6 10 12 17.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">Soutien scolaire</span></a></li>
   </ul></nav>
-  <details class="msv" data-location="autres-services"><summary>Autres services<i aria-hidden="true"><svg width="17" height="11" viewBox="0 0 14 9"><path d="M1.500 2L7 7l5.500-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></i></summary><nav aria-label="Autres services"><ul role="list"><li><a class="trk-service" href="/services/accueil-et-accompagnement-des-familles/" data-path="/services/accueil-et-accompagnement-des-familles/"><svg class="ui7" aria-hidden="true" viewBox="0 0 25 33" fill="none">
+  <details class="msv mesh dk" data-location="autres-services"><summary>Autres services<i aria-hidden="true"><svg width="17" height="11" viewBox="0 0 14 9"><path d="M1.500 2L7 7l5.500-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></i></summary><nav aria-label="Autres services"><ul role="list"><li><a class="trk-service" href="/services/accueil-et-accompagnement-des-familles/" data-path="/services/accueil-et-accompagnement-des-familles/"><svg class="ui7" aria-hidden="true" viewBox="0 0 25 33" fill="none">
 <path d="M21.1761 20.2292C19.2504 20.3449 17.7969 22.0335 17.7969 23.9588V27.4143C17.7969 27.8814 17.4173 28.2595 16.9486 28.2595C16.4807 28.2595 16.102 27.8814 16.102 27.4143V12.9597C16.102 11.0344 14.6467 9.34491 12.7228 9.22926C10.6331 9.1047 8.89802 10.7595 8.89802 12.8191V27.4143C8.89802 27.8814 8.51839 28.2595 8.05054 28.2595C7.58269 28.2595 7.20307 27.8814 7.20307 27.4143V17.1901C7.20307 15.2657 5.74873 13.5762 3.82388 13.4597C1.73416 13.3351 0 14.9899 0 17.0495V27.4472C3.23929 30.5673 7.64329 32.4899 12.5 32.4899C17.3567 32.4899 21.7607 30.5673 25 27.4472V23.8182C25 21.7577 23.2658 20.1029 21.1761 20.2292Z" fill="currentColor"/>
 <path d="M7.06708 8.44674C7.06708 10.2075 5.61996 11.6348 3.83387 11.6348C2.04868 11.6348 0.601562 10.2075 0.601562 8.44674C0.601562 6.68601 2.04868 5.25781 3.83387 5.25781C5.61996 5.25781 7.06708 6.68601 7.06708 8.44674Z" fill="currentColor"/>
 <path d="M15.864 3.18847C15.864 4.94986 14.4159 6.37695 12.6307 6.37695C10.8456 6.37695 9.39844 4.94986 9.39844 3.18847C9.39844 1.42797 10.8456 0 12.6307 0C14.4159 0 15.864 1.42797 15.864 3.18847Z" fill="currentColor"/>
