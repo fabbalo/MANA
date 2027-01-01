@@ -1698,6 +1698,11 @@ html.nb .hx .ub6{opacity:0;pointer-events:none}
 .drw .drh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:22px 0 0 40px;font-size:1rem;color:#C8DCF2}
 .drw .drh a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:1.125rem}
 @media (prefers-reduced-motion:reduce){.hx,.hx .ub6,.m .mb .dn5{transition-duration:.01s!important}}
+/* Buscador: pregunta en azul MANA, fondo limpio y sin texto cortado */
+.m.tb .sel{background:rgba(255,255,255,.95);grid-template-columns:minmax(0,1.38fr) minmax(0,1fr) auto}
+.m.tb .sel small{font-size:1.125rem;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#1A6AB2;margin-bottom:0}
+.m.tb .sel .f strong{gap:6px}
+@media (max-width:810px){.m.tb .sel{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:32px;padding:10px 24px 20px}.m.tb .sel .f{padding-right:16px}.m.tb .sel .f+.f{padding-right:0}.m.tb .sel .bt{grid-column:1/-1;margin-top:8px!important}.m.tb .sel .f strong{font-size:1.0625rem}}
 
 /* === onglet « Services » : accès aux autres services pendant la lecture === */
 .ong{--e:cubic-bezier(.22,1,.36,1);position:fixed;z-index:48;right:0;top:calc(50% + 14px);width:376px;transform:translate(90px,-50%);visibility:hidden;filter:drop-shadow(0 0 .8px rgba(141,189,235,.95)) drop-shadow(0 16px 26px rgba(10,35,66,.3));transition:transform .8s var(--e),visibility 0s .8s;pointer-events:none}
