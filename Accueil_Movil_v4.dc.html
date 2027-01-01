@@ -1626,6 +1626,18 @@ html.nb .hx .ub6{opacity:0;pointer-events:none}
 /* petits écrans : en-tête de la banque empilé, avis complet */
 .m:not(.tb) #banque .bqhd{display:block}.m:not(.tb) #banque .bqlg{display:block;width:92px;margin:0 0 20px}.m:not(.tb) #banque .bqsu{font-size:1.125rem}
 @media (max-width:379px){.ub6 .lg3 a{min-width:30px;padding:0 5px}.m .ub6 .ubk0 .xsx{letter-spacing:-.018em}}
+/* Móvil: el buscador «Je suis / J’ai besoin de» se ve completo en la primera pantalla */
+.m:not(.tb){--hh:clamp(338px,calc(100vh - 302px),600px)}
+@supports (height:100svh){.m:not(.tb){--hh:clamp(338px,calc(100svh - 302px),600px)}}
+.m:not(.tb) .h6m .hp1,.m:not(.tb) .h6m.b .hp1,.m:not(.tb) .h6m.b.bk .hp1,.m:not(.tb) .h6m .hp2,.m:not(.tb) .h6m.b .hp2{height:var(--hh)}
+.m:not(.tb) .hp1 .hr6{height:max(74%,252px)}
+.m:not(.tb) .hp1 .d6m{max-width:7.5em}
+.m:not(.tb) .hp1 .tx6m,.m:not(.tb) .h6m.b.bk .hp1 .tx6m{left:20px;width:calc(100vw - 56px);max-width:380px;bottom:56px}
+.m:not(.tb) .h6m .ac6m,.m:not(.tb) .h6m.b.bk .ac6m{flex-direction:row!important;align-items:center!important;gap:8px!important;margin-top:18px!important}
+.m:not(.tb) .ac6m .bt.bw{height:54px;padding:0 16px;gap:8px}.m:not(.tb) .ac6m .dmpm{height:54px;padding:0 14px;gap:8px}
+.m:not(.tb) .vpi{flex:none}
+.m:not(.tb) .sel{padding:4px 20px 16px}.m:not(.tb) .sel .f{padding:10px 0}.m:not(.tb) .sel .c-b{padding-top:0;padding-bottom:0;height:54px}
+@media (max-width:379px){.m:not(.tb) .ac6m .bt.bw .in{display:none}.m:not(.tb) .sel{padding-left:12px;padding-right:12px}.m:not(.tb) .fsel strong{gap:4px}}
 
 /* === onglet « Services » : accès aux autres services pendant la lecture === */
 .ong{--e:cubic-bezier(.22,1,.36,1);position:fixed;z-index:48;right:0;top:calc(50% + 14px);width:376px;transform:translate(90px,-50%);visibility:hidden;filter:drop-shadow(0 0 .8px rgba(141,189,235,.95)) drop-shadow(0 16px 26px rgba(10,35,66,.3));transition:transform .8s var(--e),visibility 0s .8s;pointer-events:none}
@@ -2575,7 +2587,8 @@ class Component extends DCLogic {
     v.pLab = SELP[sp_]; v.nLab = SELN[sp_][sn_][0]; v.selDest = SELN[sp_][sn_][1];
     for (let i = 0; i < SELP.length; i++) v['q'+i] = i === sp_ ? 'on' : '';
     const so_ = s.selO || 0; v.oP = so_ === 1 ? 'op' : ''; v.oN = so_ === 2 ? 'op' : ''; v.eP = so_ === 1 ? 'true' : 'false'; v.eN = so_ === 2 ? 'true' : 'false';
-    v.tgP = () => this.setState({ selO: (this.state.selO || 0) === 1 ? 0 : 1 }); v.tgN = () => this.setState({ selO: (this.state.selO || 0) === 2 ? 0 : 2 });
+    const verLista = () => setTimeout(() => { const o = document.querySelector('.fsel.op'); const l = o && o.querySelector('.fsp'); if (!l) return; const y = l.offsetHeight + o.getBoundingClientRect().bottom + 30 - window.innerHeight; const tope = o.getBoundingClientRect().top - 116; const d = Math.min(y, tope); if (d > 4) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 60);
+    v.tgP = () => this.setState({ selO: (this.state.selO || 0) === 1 ? 0 : 1 }, verLista); v.tgN = () => this.setState({ selO: (this.state.selO || 0) === 2 ? 0 : 2 }, verLista);
     for (let i = 0; i < SELP.length; i++) { v['sp'+i] = i === sp_ ? 'on' : ''; v['ap'+i] = i === sp_ ? 'true' : 'false'; v['pk'+i] = () => this.setState({ selP:i, selN:0, selO:0 });
       for (let j = 0; j < SELN[i].length; j++) { const o = i === sp_ && j === sn_; v['sn'+i+'_'+j] = o ? 'on' : ''; v['an'+i+'_'+j] = o ? 'true' : 'false'; v['nk'+i+'_'+j] = () => this.setState({ selN:j, selO:0 }); } }
     v.goSv = (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); this.goSv(); };
