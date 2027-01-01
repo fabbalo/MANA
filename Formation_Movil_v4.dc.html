@@ -1627,17 +1627,21 @@ html.nb .hx .ub6{opacity:0;pointer-events:none}
 .m:not(.tb) #banque .bqhd{display:block}.m:not(.tb) #banque .bqlg{display:block;width:92px;margin:0 0 20px}.m:not(.tb) #banque .bqsu{font-size:1.125rem}
 @media (max-width:379px){.ub6 .lg3 a{min-width:30px;padding:0 5px}.m .ub6 .ubk0 .xsx{letter-spacing:-.018em}}
 /* Móvil: el buscador «Je suis / J’ai besoin de» se ve completo en la primera pantalla */
-.m:not(.tb){--hh:clamp(338px,calc(100vh - 302px),600px)}
-@supports (height:100svh){.m:not(.tb){--hh:clamp(338px,calc(100svh - 302px),600px)}}
+.m:not(.tb){--hh:clamp(324px,calc(100vh - 322px),470px)}
+@supports (height:100svh){.m:not(.tb){--hh:clamp(324px,calc(100svh - 322px),470px)}}
 .m:not(.tb) .h6m .hp1,.m:not(.tb) .h6m.b .hp1,.m:not(.tb) .h6m.b.bk .hp1,.m:not(.tb) .h6m .hp2,.m:not(.tb) .h6m.b .hp2{height:var(--hh)}
 .m:not(.tb) .hp1 .hr6{height:max(74%,252px)}
 .m:not(.tb) .hp1 .d6m{max-width:7.5em}
-.m:not(.tb) .hp1 .tx6m,.m:not(.tb) .h6m.b.bk .hp1 .tx6m{left:20px;width:calc(100vw - 56px);max-width:380px;bottom:56px}
+.m:not(.tb) .hp1 .tx6m,.m:not(.tb) .h6m.b.bk .hp1 .tx6m{left:20px;width:calc(100vw - 48px);max-width:382px;bottom:56px}
 .m:not(.tb) .h6m .ac6m,.m:not(.tb) .h6m.b.bk .ac6m{flex-direction:row!important;align-items:center!important;gap:8px!important;margin-top:18px!important}
 .m:not(.tb) .ac6m .bt.bw{height:54px;padding:0 16px;gap:8px}.m:not(.tb) .ac6m .dmpm{height:54px;padding:0 14px;gap:8px}
 .m:not(.tb) .vpi{flex:none}
 .m:not(.tb) .sel{padding:4px 20px 16px}.m:not(.tb) .sel .f{padding:10px 0}.m:not(.tb) .sel .c-b{padding-top:0;padding-bottom:0;height:54px}
-@media (max-width:379px){.m:not(.tb) .ac6m .bt.bw .in{display:none}.m:not(.tb) .sel{padding-left:12px;padding-right:12px}.m:not(.tb) .fsel strong{gap:4px}}
+.m:not(.tb) .ac6m .bt.bw{justify-content:center;padding:0 16px}.m:not(.tb) .ac6m .dmpm{white-space:nowrap;flex:none}
+.m:not(.tb) .sel{background:rgba(255,255,255,.95)}
+.m:not(.tb) .sel small{font-size:1.1875rem;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#1A6AB2}
+@media (max-width:403px){.m:not(.tb) .ac6m .bt.bw{padding:0 13px}.m:not(.tb) .ac6m .dmpm{padding:0 12px;gap:7px}}
+@media (max-width:379px){.m:not(.tb) .ac6m .bt.bw{padding:0 12px}.m:not(.tb) .ac6m .dmpm{padding:0 12px}.m:not(.tb) .vpi{display:none}.m:not(.tb) .sel{padding-left:12px;padding-right:12px}.m:not(.tb) .fsel strong{gap:4px}}
 
 /* === onglet « Services » : accès aux autres services pendant la lecture === */
 .ong{--e:cubic-bezier(.22,1,.36,1);position:fixed;z-index:48;right:0;top:calc(50% + 14px);width:376px;transform:translate(90px,-50%);visibility:hidden;filter:drop-shadow(0 0 .8px rgba(141,189,235,.95)) drop-shadow(0 16px 26px rgba(10,35,66,.3));transition:transform .8s var(--e),visibility 0s .8s;pointer-events:none}
