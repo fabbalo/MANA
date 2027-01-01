@@ -1646,25 +1646,7 @@ html.nb .hx .ub6{opacity:0;pointer-events:none}
 @media (max-width:384px){.m:not(.tb) .ac6m .in{display:none}.m:not(.tb) .ac6m .bt.bw,.m:not(.tb) .ac6m .dmpm{padding:0 9px}}
 @media (max-width:379px){.m:not(.tb) .sel{padding-left:12px;padding-right:12px}.m:not(.tb) .fsel strong{gap:4px}}
 
-/* ===== Activités : bloc de l'accueil ===== */
-.ac9h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:44px}
-.ac9h .lead{margin:0}.ac9l{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:1.1875rem;font-weight:500;color:#1A6AB2}.ac9l .in{transition:transform .3s}.ac9l:hover .in{transform:translateX(5px)}
-.ac9g{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:280px 280px;gap:16px}
-.sec .ac9c{color:#fff}.sec .ac9c h3,.sec .ac9c p{color:#fff}.sec a.ac9l{color:#1A6AB2}
-.ac9c{position:relative;display:block;border-radius:30px;overflow:hidden;isolation:isolate;color:#fff;background:#0A2342}
-.ac9c:first-child{grid-row:1/3}
-.ac9c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.22,1,.36,1)}
-.ac9c::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(8deg,rgba(10,35,66,.94) 0%,rgba(13,43,80,.8) 26%,rgba(18,58,107,.38) 52%,rgba(22,70,128,0) 76%)}
-.ac9t{position:absolute;left:32px;right:96px;bottom:28px}.ac9t h3{margin:0;font-weight:400;font-size:1.875rem;line-height:1.1;letter-spacing:-.02em}.ac9c:first-child .ac9t h3{font-size:2.5rem}
-.ac9t p{margin:10px 0 0;font-size:1.125rem;line-height:1.45;max-width:30em}
-.ac9a{position:absolute;right:26px;bottom:28px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0A2342;transition:background .3s}
-@media (hover:hover){.ac9c:hover img{transform:scale(1.04)}.ac9c:hover .ac9a{background:#F2BB1A}}
-.ac9c:focus-visible{outline:3px solid #1A6AB2;outline-offset:3px}
-@media (max-width:999px){.ac9h{grid-template-columns:1fr;gap:18px;margin-bottom:32px}.ac9g{grid-template-columns:1fr 1fr;grid-template-rows:400px 300px;gap:14px}.ac9c:first-child{grid-row:1;grid-column:1/3}.ac9t{left:26px;right:84px;bottom:24px}}
-@media (max-width:640px){.ac9g{grid-template-columns:1fr;grid-template-rows:400px 290px 290px}.ac9c{border-radius:26px}.ac9c:first-child{grid-column:1}.ac9t{left:22px;right:80px;bottom:22px}.ac9c:first-child .ac9t h3{font-size:2.125rem}.ac9a{right:18px;bottom:22px}.ac9c::before{background:linear-gradient(4deg,rgba(10,35,66,.95) 0%,rgba(13,43,80,.84) 34%,rgba(18,58,107,.4) 60%,rgba(22,70,128,0) 82%)}}
-@media (prefers-reduced-motion:reduce){.ac9c img{transition:none}}
 
-#activites{scroll-margin-top:20px}
 
 /* === onglet « Services » : accès aux autres services pendant la lecture === */
 .ong{--e:cubic-bezier(.22,1,.36,1);position:fixed;z-index:48;right:0;top:calc(50% + 14px);width:376px;transform:translate(90px,-50%);visibility:hidden;filter:drop-shadow(0 0 .8px rgba(141,189,235,.95)) drop-shadow(0 16px 26px rgba(10,35,66,.3));transition:transform .8s var(--e),visibility 0s .8s;pointer-events:none}
@@ -2367,7 +2349,7 @@ main.bp .evn a:is(:hover,:focus-visible)::after{transform:none}main.bp .evn a:is
  <address class="fco"><span>1, Place du Commerce, bureau 320, Verdun (Québec) H3E 1A2</span><a class="trk-tel" href="tel:+14388379223">Téléphone : +1 (438) 837-9223</a><a class="trk-courriel" href="mailto:info@manamtl.org">info@manamtl.org</a></address><div class="fhr" aria-live="polite"><p class="fhd">{{fhD}}</p><p class="fhl"><span class="fha">{{fhA}}</span><span class="fhb">{{fhB}}</span></p><p class="fhl {{fh2}}"><span class="fha">{{fhC}}</span><span class="fhb">{{fhE}}</span></p><p class="fhn {{fhN}}">{{fhT}}</p></div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:32px">
   <div><p class="fh">Services</p><ul><li><a class="trk-nav" href="/services/accueil-et-accompagnement-des-familles/" data-path="/services/accueil-et-accompagnement-des-familles/">Accueil et familles</a></li><li><a class="trk-nav" href="/services/banque-alimentaire/" data-path="/services/banque-alimentaire/">Banque alimentaire</a></li><li>Démarches</li><li><a class="trk-nav" href="/services/soutien-scolaire/" data-path="/services/soutien-scolaire/">Soutien scolaire</a></li></ul></div>
-  <div><p class="fh">Participer et soutenir</p><ul><li><a class="trk-nav" href="/#activites" data-path="/#activites">Activités</a></li><li><a class="trk-formation" href="/formation/" data-path="/formation/">Formation</a></li><li><a class="trk-nav" href="/soutenir-mana/faire-un-don/" data-path="/soutenir-mana/faire-un-don/">Faire un don · bénévolat</a></li><li>Entreprises</li><li><a class="trk-nav" href="https://philanthropie.manamtl.org/" data-path="https://philanthropie.manamtl.org/">Philanthropie</a></li></ul></div>
+  <div><p class="fh">Participer et soutenir</p><ul><li><a class="trk-activite" href="/campdejour/" data-path="/campdejour/">Camp de jour</a></li><li><a class="trk-activite" href="/projet-avenir-jeunesse/" data-path="/projet-avenir-jeunesse/">Avenir Jeunesse</a></li><li><a class="trk-activite" href="/evenements/" data-path="/evenements/">Événements</a></li><li><a class="trk-formation" href="/formation/" data-path="/formation/">Formation</a></li><li><a class="trk-nav" href="/soutenir-mana/faire-un-don/" data-path="/soutenir-mana/faire-un-don/">Faire un don · bénévolat</a></li><li>Entreprises</li><li><a class="trk-nav" href="https://philanthropie.manamtl.org/" data-path="https://philanthropie.manamtl.org/">Philanthropie</a></li></ul></div>
   <div><p class="fh">MANA</p><ul><li><a class="trk-nav" href="/a-propos/" data-path="/a-propos/">À propos</a></li><li><a class="trk-nav" href="https://servicesmana.powerappsportals.com/SignIn?ReturnUrl=%2F" target="_blank" rel="noopener" data-ext>Portail</a></li><li><a class="trk-nav" href="/boutique/" data-path="/boutique/">Boutique</a></li><li><a class="trk-nav" href="/nous-contacter/" data-path="/nous-contacter/">Contact</a></li></ul></div>
   
  </div>
@@ -2446,7 +2428,7 @@ class Component extends DCLogic {
       document.addEventListener('pointerdown', (e) => { if (op && !o.contains(e.target) && !v.contains(e.target)) set(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && op) set(false, true); });
       let y0 = null; o.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive:true }); o.addEventListener('touchend', (e) => { if (y0 === null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (sm.matches && Math.abs(d) > 36) set(d < 0); }, { passive:true }); }, 200);
-    { const h = (location.hash || '').slice(1); if (h === 'services' || h === 'activites') setTimeout(() => { if (h === 'services') { this.goSv(); return; } const e = document.getElementById(h); if (e) e.scrollIntoView({ behavior:'instant', block:'start' }); }, 900); }
+    { const h = (location.hash || '').slice(1); if (h === 'services') setTimeout(() => this.goSv(), 900); }
     { const hx = document.querySelector('.hx'), ub = document.querySelector('.ub6'), de = document.documentElement; let y0 = Math.max(0, window.scrollY || 0), acc = 0;
       const sz = () => { if (hx && ub) hx.style.setProperty('--ubh', ub.offsetHeight + 'px'); }; sz(); window.addEventListener('resize', sz); setTimeout(sz, 800);
       window.addEventListener('scroll', () => { const y = Math.max(0, window.scrollY || 0), d = y - y0; y0 = y; if (this.state.drawer) return; acc = (d > 0) === (acc > 0) ? acc + d : d;
