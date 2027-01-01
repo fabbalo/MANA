@@ -2311,6 +2311,14 @@ main.bp #amis{margin-top:110px;scroll-margin-top:120px}
 main.bp .so1n .efa .pc{background:#FDF1CC;color:#5C4300}main.bp .so1:not(.so1n) .efa .pc{background:#FDF1CC;color:#5C4300}
 @media (min-width:1000px){main.bp .so1m>img{transition:opacity .3s ease .3s,visibility 0s}main.bp .ouv .so1m>img{opacity:0!important;visibility:hidden;transition:opacity .3s ease .3s,visibility 0s .6s}}main.bp .nbr{white-space:nowrap}
 main.bp #don{scroll-margin-top:-20px}@media (max-width:999px){main.bp #don{scroll-margin-top:10px}}@media (max-width:640px){main.bp .sobr{display:none}}
+/* photos horizontales : le bloc s'agrandit quand le formulaire s'ouvre */
+@media (min-width:1000px){main.bp .so1:not(.so1d):not(.so1n),main.bp .so1w{align-items:start}main.bp .so1m{align-items:start}
+main.bp .so1m>img{position:relative;inset:auto;height:auto;aspect-ratio:1.42}
+main.bp .so1f{display:grid;grid-template-rows:0fr;clip-path:none;transition:grid-template-rows .6s cubic-bezier(.45,0,.1,1),visibility 0s .6s}
+main.bp .ouv .so1f{grid-template-rows:1fr;clip-path:none;transition:grid-template-rows .6s cubic-bezier(.45,0,.1,1),visibility 0s}
+main.bp .so1f>div{min-height:0;overflow:hidden;border-radius:20px}main.bp .so1n .so1f .dn8{margin:1px}}
+@media (min-width:1000px) and (prefers-reduced-motion:reduce){main.bp .so1f,main.bp .ouv .so1f{transition:none}}
+@media (min-width:1000px) and (max-width:1240px){main.bp .so1m>img{aspect-ratio:1.12}}@media (min-width:1000px){main.bp .ouv .so1m>img{clip-path:inset(8px)}}
 </style>
 </helmet>
 
