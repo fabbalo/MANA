@@ -2476,6 +2476,20 @@ main.bp .pa4g{grid-template-columns:1fr}main.bp .pa4g article{height:280px}main.
 @media (prefers-reduced-motion:reduce){main.bp .arb .af{animation:none!important;transition:none}main.bp .arb-h .af:nth-child(3n){fill-opacity:.9}main.bp .pa2l>li{opacity:1;transition:none}main.bp .pa4g article,main.bp .pa4g p{transition:none}}
 @media (max-width:999px){main.bp .pa2{background:#0E2C52}main.bp .pa2s{background:linear-gradient(180deg,#0E2C52 84%,rgba(14,44,82,0))}main.bp .pa2s .pa0l{width:300px;top:46%}main.bp .pa6c .pill2{padding-left:22px;padding-right:22px}}
 @media (min-width:1000px) and (max-width:1240px){main.bp .pa0t>p{max-width:22em}main.bp .pa0a{right:0;width:47%}}
+/* partenaires : deux rubans sur le fond */
+main.bp .pa3c{margin:76px -72px 0}main.bp .pa3c+.pa3c{margin-top:52px}
+main.bp .pa3c h3{margin:0;padding:0 72px;font-weight:500;font-size:1.5rem;letter-spacing:-.01em}
+main.bp .pa3c .rlw{--rh:78px;margin-top:20px;padding:30px 0;border:0}
+main.bp .pa3c .rlt{animation:rlm 88s linear infinite}main.bp .pa3c .inv .rlt{animation-direction:reverse}
+main.bp .pa3c .rlw:hover .rlt{animation-play-state:paused}
+main.bp .pa3c .rlg{gap:clamp(64px,6.4vw,112px);padding:0 clamp(32px,3.2vw,56px)}
+main.bp .pa3c .rlg li{height:calc(var(--rh)*1.35)}
+main.bp .pa3c .rlg img{transition:filter .7s ease,opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+main.bp .pa6+.bfq{margin-top:0}
+@media (min-width:1000px) and (max-width:1240px){main.bp .pa3c{margin-left:-40px;margin-right:-40px}main.bp .pa3c h3{padding:0 40px}}
+@media (max-width:999px){main.bp .pa3c{margin:56px -28px 0}main.bp .pa3c h3{padding:0 28px}main.bp .pa3c .rlw{--rh:64px}}
+@media (max-width:640px){main.bp .pa3c{margin:48px -20px 0}main.bp .pa3c+.pa3c{margin-top:34px}main.bp .pa3c h3{padding:0 20px;font-size:1.375rem}main.bp .pa3c .rlw{--rh:56px;margin-top:10px;padding:20px 0}main.bp .pa3c .rlg{gap:52px;padding:0 26px}main.bp .pa3c .rlt{animation-duration:64s}}
+@media (prefers-reduced-motion:reduce){main.bp .pa3c .rlt{animation:none}}
 </style>
 </helmet>
 
