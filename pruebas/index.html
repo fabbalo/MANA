@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MANA · Test du nouveau site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#0A2342;background:#FBF8F3;font-size:1.125rem;line-height:1.5}
+[hidden]{display:none!important}button,input,select{font:inherit}h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0}
+.mesh{background:radial-gradient(55% 70% at 8% 0%,rgba(63,143,214,.55),transparent 62%),radial-gradient(45% 60% at 100% 100%,rgba(26,106,178,.5),transparent 60%),linear-gradient(160deg,#123A6B,#0A2342 72%)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:14px 32px;border:0;border-radius:999px;background:#1A6AB2;color:#fff;font-weight:500;cursor:pointer;text-decoration:none;transition:background .25s}.bt:hover{background:#0A2342}.bt.y{background:#F2BB1A;color:#0A2342}.bt.y:hover{background:#fff}.bt.l{background:none;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid #F2BB1A;outline-offset:3px}
+.ini{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ini>div{padding:clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.izq{color:#fff}.izq img{height:58px;align-self:flex-start;margin-bottom:auto}.izq h1{font-size:clamp(2.5rem,5vw,4.25rem);margin-top:48px}.izq p{max-width:30em;color:#DCE9F6;font-size:1.25rem}.izq p:last-child{margin-bottom:auto}
+fieldset{border:0;margin:0 0 28px;padding:0}legend{padding:0;font-weight:500;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:9px}.op label{position:relative;cursor:pointer}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.op span{display:block;padding:10px 18px;border:1.5px solid #7C90A8;border-radius:999px;transition:background .2s,color .2s}.op input:checked+span{background:#1A6AB2;border-color:#1A6AB2;color:#fff}.op input:focus-visible+span{outline:3px solid #F2BB1A;outline-offset:3px}
+.nota{margin:26px 0 0;font-size:1rem;color:#4F6078;max-width:34em}.lang{display:flex;gap:6px;margin-bottom:32px}.lang button{border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;color:#1A6AB2;font-weight:500}.lang button[aria-pressed=true]{background:#E0EBF6;color:#0A2342}
+.pru{height:100dvh;display:flex;flex-direction:column;background:#0A2342}
+.bar{color:#fff;display:flex;align-items:center;gap:14px 26px;padding:12px 20px;flex:none}.bar p{margin:0;flex:1;font-size:1.1875rem;line-height:1.35;font-weight:500}.bar small{display:block;font-size:1rem;font-weight:400;color:#BCD4EB}.bar button{flex:none;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;border-radius:999px;min-height:44px;padding:8px 20px;cursor:pointer;font-size:1rem}.bar button:hover{background:#fff;color:#0A2342}
+.esc{flex:1;position:relative;overflow:hidden;background:#06182e}.esc iframe{position:absolute;top:0;border:0;background:#FBF8F3;transform-origin:0 0}
+.velo{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:rgba(10,35,66,.82);overflow:auto}.caja{background:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);max-width:640px;width:100%;text-align:center}.caja h2{font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.18}.caja p{color:#33485F;margin:14px 0 0}.caja .bt{margin-top:28px}
+.seq{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:26px}.seq button{min-height:54px;border:1.5px solid #7C90A8;background:#fff;border-radius:12px;cursor:pointer;color:#0A2342;font-weight:500}.seq button:hover{background:#1A6AB2;color:#fff;border-color:#1A6AB2}.ext{display:flex;justify-content:space-between;margin-top:8px;font-size:1rem;color:#4F6078}
+.fin{min-height:100%;display:grid;place-items:center;color:#fff;padding:24px;text-align:center}.fin h1{font-size:clamp(2.5rem,5vw,4rem)}.fin p{max-width:32em;margin:20px auto 0;color:#DCE9F6;font-size:1.25rem}.fin .b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+@media (max-width:820px){.ini{grid-template-columns:1fr}.izq img{margin:0}.izq h1{margin-top:30px}.izq p:last-child{margin-bottom:0}.op label{flex:1 0 auto}.op span{text-align:center}.bar{padding:9px 12px;gap:10px;align-items:flex-start}.bar p{font-size:1.0625rem}.bar small{display:none}.bar button{padding:6px 14px;min-height:44px}.bt{width:100%}}
+</style>
+</head>
+<body>
+<main id="ini" class="ini">
+ <div class="izq mesh"><img src="../assets/logo_blanco.png" alt="MANA"><h1 data-t="tit"></h1><p data-t="intro"></p></div>
+ <div><div class="lang" role="group" aria-label="Langue / Idioma"><button type="button" data-l="fr">Français</button><button type="button" data-l="es">Español</button></div>
+  <form id="f"><fieldset><legend data-t="quien"></legend><div class="op" id="perfil"></div></fieldset><fieldset><legend data-t="aparato"></legend><div class="op" id="formato"></div></fieldset><fieldset><legend data-t="modo"></legend><div class="op" id="modo"></div></fieldset><button class="bt" data-t="empezar"></button></form>
+  <p class="nota" data-t="nota"></p></div>
+</main>
+<div id="pru" class="pru" hidden><div class="bar"><p id="cons" role="status"></p><button type="button" id="dejar"></button></div>
+ <div class="esc" id="esc"><iframe id="m" title="Prototype du site de MANA"></iframe><div class="velo" id="velo"><div class="caja" id="caja" tabindex="-1"></div></div></div></div>
+<main id="fin" class="fin mesh" hidden><div><h1 data-t="gracias"></h1><p data-t="gracias2"></p><div class="b"><button type="button" class="bt y" id="bajar" data-t="bajar"></button><button type="button" class="bt l" id="otra" data-t="otra"></button></div></div></main>
+<script src="comun.js"></script>
+<script>
+{
+const T = {
+ fr:{ tit:'Aidez-nous à tester le nouveau site', intro:'Ce n’est pas vous qui êtes évalué, c’est le site. Vous recevrez de courtes situations et vous utiliserez le prototype comme d’habitude.', quien:'Vous êtes', aparato:'Version à tester', modo:'Durée', empezar:'Commencer', nota:'Nous enregistrons les clics, le défilement et le temps, sans nom ni courriel. N’écrivez aucun renseignement personnel dans les formulaires du prototype.', perfiles:['Équipe de MANA','Bénévole ou partenaire','Personne arrivée récemment','Autre'], modos:['Complet, 9 situations','Court, 4 situations','Exploration libre, 2 minutes'], dejar:'Je ne trouve pas', acabar:'Terminer', sit:'Situation {n} de {t}', ir:'C’est parti', ok:'C’est trouvé', no:'Merci, on continue', seq:'Trouver, c’était…', d:'Très difficile', f:'Très facile', libre:'Explorez le site comme vous voulez', libre2:'Cliquez là où votre curiosité vous mène. L’exploration s’arrête après deux minutes.', gracias:'Merci beaucoup', gracias2:'Vos résultats sont enregistrés sur cet appareil. Téléchargez le fichier et envoyez-le à la personne qui vous a invité.', bajar:'Télécharger mes résultats', otra:'Faire passer une autre personne' },
+ es:{ tit:'Ayúdanos a probar el nuevo sitio', intro:'No te evaluamos a ti, evaluamos el sitio. Recibirás situaciones cortas y usarás el prototipo como lo harías normalmente.', quien:'Eres', aparato:'Versión que vas a probar', modo:'Duración', empezar:'Empezar', nota:'Guardamos los clics, el desplazamiento y el tiempo, sin nombre ni correo. No escribas datos personales en los formularios del prototipo.', perfiles:['Equipo de MANA','Voluntario o aliado','Persona recién llegada','Otra'], modos:['Completa, 9 situaciones','Corta, 4 situaciones','Exploración libre, 2 minutos'], dejar:'No lo encuentro', acabar:'Terminar', sit:'Situación {n} de {t}', ir:'Empezar', ok:'Lo encontraste', no:'Gracias, seguimos', seq:'Encontrarlo fue…', d:'Muy difícil', f:'Muy fácil', libre:'Explora el sitio como quieras', libre2:'Haz clic donde te lleve la curiosidad. La exploración termina a los dos minutos.', gracias:'Muchas gracias', gracias2:'Tus resultados quedaron guardados en este aparato. Descarga el archivo y envíaselo a la persona que te invitó.', bajar:'Descargar mis resultados', otra:'Dar paso a otra persona' } };
+const $ = (i) => document.getElementById(i), PK = ['equipo','aliado','recien','otra'];
+let L = 'fr', F = null, S = null, cola = [], i = -1, R = null, reloj = 0, activo = false, tick = 0;
+const auto = innerWidth < 700 ? 'Movil' : innerWidth < 1000 ? 'Tablette' : 'Escritorio';
+const radios = (id, op, sel) => { $(id).innerHTML = op.map(([v, t]) => `<label><input type="radio" name="${id}" value="${v}"${v === sel ? ' checked' : ''}><span>${t}</span></label>`).join(''); };
+const val = (n) => { const e = document.querySelector(`input[name=${n}]:checked`); return e ? e.value : ''; };
+const idioma = (l) => { const a = [val('perfil') || 'equipo', val('formato') || auto, val('modo') || 'todo']; L = l; document.documentElement.lang = l; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[l][e.dataset.t]; }); document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  radios('perfil', PK.map((k, n) => [k, T[l].perfiles[n]]), a[0]); radios('formato', Object.keys(FORMATOS).map(k => [k, FORMATOS[k][l]]), a[1]); radios('modo', ['todo','corto','libre'].map((k, n) => [k, T[l].modos[n]]), a[2]); };
+document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => idioma(b.dataset.l))); idioma(/^es/.test(navigator.language) ? 'es' : 'fr');
+const marco = $('m');
+const ajustar = () => { if (!F) return; const e = $('esc'), W = FORMATOS[F].w, k = F === 'Escritorio' ? e.clientWidth / W : Math.min(e.clientWidth / W, 1), h = e.clientHeight / k; marco.style.width = W + 'px'; marco.style.height = h + 'px'; marco.style.transform = `scale(${k})`; marco.style.left = Math.max(0, (e.clientWidth - W * k) / 2) + 'px'; };
+new ResizeObserver(ajustar).observe($('esc'));
+const pag = (w) => { const m = /(\w+)_(Escritorio|Movil|Tablette)_v4/.exec(w.location.pathname); return m ? m[1] : ''; };
+const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && (!e.checkVisibility || e.checkVisibility({ opacityProperty:true, visibilityProperty:true })); };
+const pistas = (d) => R && R.t ? [...d.querySelectorAll('a[href],[data-sm]')].filter(a => R.t.clic.test(a.getAttribute('data-sm') || a.getAttribute('href') || '') && visible(a)).length : 0;
+/* registra todo lo que pasa dentro del prototipo */
+marco.addEventListener('load', () => { const w = marco.contentWindow; let d; try { d = w.document; } catch (e) { return; } const P = pag(w); if (!P) return; if (activo && R) llegar(P);
+  const lugar = (e) => { const y = e.clientY + w.scrollY, drw = e.target.closest && e.target.closest('.drw'); if (drw) return ['Menu', Math.round(e.clientX), Math.round(e.clientY + drw.scrollTop), -1, 0]; if (e.target.closest && e.target.closest('.hx,.ub6,.mbar,.ong,.ongv')) return [P, Math.round(e.clientX), Math.round(e.clientY), -1, 0];
+    const B = [...d.querySelectorAll('main>*,footer')]; let s = -1, off = 0; B.forEach((b, n) => { const r = b.getBoundingClientRect(), t = r.top + w.scrollY; if (y >= t && y < t + r.height) { s = n; off = Math.round(y - t); } }); return [P, Math.round(e.clientX), Math.round(y), s, off]; };
+  d.addEventListener('click', (e) => { if (!activo || !R || !e.isTrusted && !window.__robot) return; const b = e.target.closest('a,button,summary,label,input,select'), o = lugar(e), n = R.c.length; const txt = b ? (b.getAttribute('aria-label') || b.textContent || b.name || '').trim().replace(/\s+/g, ' ').replace(/^\d\d(?=\D)/, '').slice(0, 48) : '', ref = b ? (b.getAttribute('data-sm') || b.getAttribute('href') || b.id || '') : '';
+    const antes = pistas(d), c = { ms:Date.now() - R.ini, p:o[0], x:o[1], y:o[2], s:o[3], o:o[4], e:txt, z:b ? 1 : 0, ok:0 }; R.c.push(c);
+    if (R.t && b && (b.classList.contains('bg5') || (R.t.via && R.t.via.test(ref)))) c.ok = 1;
+    if (R.t && b && R.t.clic.test(ref)) { c.ok = 1; if (!R.t.meta.length || b.target === '_blank') { const q = R; setTimeout(() => { if (q === R) terminar(true); }, 900); } }
+    else if (R.t && b) setTimeout(() => { try { if (pistas(d) > antes) c.ok = 1; } catch (x) {} }, 700); }, true);
+  let u = 0; d.addEventListener('mousemove', (e) => { if (!activo || !R || Date.now() - u < 120 || R.m.length > 500) return; u = Date.now(); const o = lugar(e); R.m.push([o[0], o[1], o[2], o[3], o[4]]); }, { passive:true });
+  clearInterval(tick); tick = setInterval(() => { if (!activo || !R) return; const H = d.documentElement.scrollHeight, a = Math.floor(w.scrollY / H * 20), b = Math.min(19, Math.floor((w.scrollY + w.innerHeight) / H * 20)); const v = R.v[P] = R.v[P] || Array(20).fill(0); for (let k = a; k <= b; k++) v[k] = +(v[k] + .5).toFixed(1); }, 500); });
+const llegar = (P) => { if (R.r[R.r.length - 1] !== P) R.r.push(P); if (R.t && R.t.meta.includes(P)) { const q = R; setTimeout(() => { if (q === R) terminar(true); }, 1400); } };
+const caja = (h) => { $('caja').innerHTML = h; $('velo').hidden = false; $('caja').focus({ preventScroll:true }); };
+const siguiente = () => { i++; if (i >= cola.length) return cerrar(); const t = cola[i], n = T[L].sit.replace('{n}', i + 1).replace('{t}', cola.length); activo = false; R = null; marco.src = `../Home_${F}_v4.dc.html`;
+  const txt = t.libre ? T[L].libre : t[L]; $('cons').innerHTML = `<small></small><span></span>`; $('cons').firstChild.textContent = t.libre ? '' : n; $('cons').lastChild.textContent = txt; $('dejar').textContent = t.libre ? T[L].acabar : T[L].dejar;
+  caja(`<p>${t.libre ? '' : n}</p><h2>${txt}</h2>${t.libre ? `<p>${T[L].libre2}</p>` : ''}<button type="button" class="bt" id="ir">${T[L].ir}</button>`);
+  $('ir').addEventListener('click', () => { $('velo').hidden = true; R = { t:t.libre ? null : t, id:t.id, ini:Date.now(), c:[], m:[], r:['Home'], v:{} }; activo = true; if (t.libre) reloj = setTimeout(() => terminar(true), 120000); }); };
+const terminar = (ok) => { if (!activo) return; activo = false; clearTimeout(reloj); const q = R; q.ms = Date.now() - q.ini; q.ok = ok ? 1 : 0; const libre = !q.t; delete q.t; delete q.ini; S.tareas.push(q); R = null; if (libre) return siguiente();
+  caja(`<h2>${ok ? T[L].ok : T[L].no}</h2><p>${T[L].seq}</p><div class="seq">${[1,2,3,4,5,6,7].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div><div class="ext"><span>${T[L].d}</span><span>${T[L].f}</span></div>`);
+  $('caja').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { q.f = +b.dataset.n; siguiente(); })); };
+$('dejar').addEventListener('click', () => terminar(cola[i] && cola[i].libre));
+const cerrar = () => { clearInterval(tick); marco.src = 'about:blank'; const A = leer(); A.push(S); guardar(A); $('pru').hidden = true; $('fin').hidden = false; };
+const baraja = (a) => { for (let n = a.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [a[n], a[k]] = [a[k], a[n]]; } return a; };
+$('f').addEventListener('submit', (e) => { e.preventDefault(); F = val('formato'); const m = val('modo'); S = { v:1, id:Math.random().toString(36).slice(2, 10), fecha:new Date().toISOString().slice(0, 10), perfil:val('perfil'), formato:F, real:auto, lengua:L, origen:window.__robot ? 'robot' : 'persona', tareas:[] };
+  cola = m === 'libre' ? [{ libre:true, id:'libre' }] : baraja(TAREAS.slice()).slice(0, m === 'corto' ? 4 : 9); i = -1; $('ini').hidden = true; $('pru').hidden = false; ajustar(); siguiente(); });
+$('bajar').addEventListener('click', () => bajar(`mana-prueba-${S.fecha}-${S.id}.json`, JSON.stringify(S)));
+$('otra').addEventListener('click', () => { $('fin').hidden = true; $('ini').hidden = false; scrollTo(0, 0); });
+}
+</script>
+</body>
+</html>

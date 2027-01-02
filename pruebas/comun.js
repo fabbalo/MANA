@@ -1,0 +1,19 @@
+/* Datos compartidos por la prueba y por el panel de resultados */
+const CLAVE = 'mana-pruebas-v1';
+const PAGINAS = { Home:'Accueil', Apropos:'À propos', Contact:'Contact', Accueil:'Accueil et familles', Banque:'Banque alimentaire', Admin:'Services administratifs', Scolaire:'Soutien scolaire', Formation:'Formation', Camp:'Camp de jour', Avenir:'Avenir Jeunesse', Evenements:'Événements', Soutenir:'Soutenir MANA', Philanthropie:'Philanthropie', Menu:'Menu (mobile)' };
+const FORMATOS = { Escritorio:{ w:1440, es:'Computadora', fr:'Ordinateur' }, Tablette:{ w:834, es:'Tableta', fr:'Tablette' }, Movil:{ w:390, es:'Teléfono', fr:'Téléphone' } };
+/* Cada tarea evita usar las palabras del menú. meta: página que la resuelve. clic: enlace o botón que también la resuelve. via: primer paso que va por buen camino. */
+const TAREAS = [
+  { id:'panier', via:/#services|^#services/, meta:['Banque'], clic:/banque-alimentaire/, es:'Este mes el mercado cuesta demasiado. Averigua cómo recibir comida para tu familia.', fr:'L’épicerie coûte trop cher ce mois-ci. Trouvez comment recevoir de la nourriture pour votre famille.', corto:'Recibir alimentos' },
+  { id:'ete', meta:['Camp'], clic:/campdejour/, es:'Tu hija de 7 años no tiene planes para el verano. Encuentra algo para sus semanas de vacaciones.', fr:'Votre fille de 7 ans n’a rien de prévu cet été. Trouvez une idée pour ses semaines de vacances.', corto:'Verano para una niña de 7 años' },
+  { id:'permis', via:/#services|^#services/, meta:['Admin'], clic:/services-administratifs/, es:'Tu permiso de trabajo vence pronto. Encuentra quién puede ayudarte con los papeles.', fr:'Votre permis de travail expire bientôt. Trouvez qui peut vous aider avec les papiers.', corto:'Ayuda con el permiso de trabajo' },
+  { id:'parler', meta:['Formation'], clic:/^\/formation\/|formation\.manamtl/, es:'Quieres hablar mejor el idioma de Quebec. Encuentra cuándo puedes empezar a aprenderlo.', fr:'Vous voulez mieux parler la langue du Québec. Trouvez quand vous pouvez commencer à l’apprendre.', corto:'Aprender francés' },
+  { id:'samedis', via:/^(\/soutenir-mana\/|#soutenir)/, meta:[], clic:/benevole/, es:'Tienes los sábados libres y quieres ayudar a otras familias con tu tiempo.', fr:'Vos samedis sont libres et vous voulez aider d’autres familles en donnant de votre temps.', corto:'Ofrecer tiempo' },
+  { id:'argent', via:/^(\/soutenir-mana\/|#soutenir)/, meta:[], clic:/#don\b|^don$|^sb-don$/, es:'Quieres aportar 50 $ para el trabajo de MANA.', fr:'Vous voulez offrir 50 $ pour le travail de MANA.', corto:'Aportar 50 $' },
+  { id:'fondation', meta:['Philanthropie'], clic:/philanthropie/, es:'Diriges una fundación y buscas un organismo para apoyarlo durante varios años. Averigua si MANA es serio.', fr:'Vous dirigez une fondation et cherchez un organisme à appuyer pendant plusieurs années. Vérifiez si MANA est solide.', corto:'Fundación que evalúa a MANA' },
+  { id:'bilan', meta:['Apropos'], clic:/a-propos/, es:'Quieres leer el balance completo del último año de MANA.', fr:'Vous voulez lire le bilan complet de la dernière année de MANA.', corto:'Leer el informe del año' },
+  { id:'ecrire', meta:['Contact'], clic:/nous-contacter/, es:'Tienes una duda y quieres escribirle al equipo.', fr:'Vous avez une question et vous voulez écrire à l’équipe.', corto:'Escribir al equipo' }
+];
+const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch (e) { return []; } };
+const guardar = (L) => { try { localStorage.setItem(CLAVE, JSON.stringify(L)); return true; } catch (e) { return false; } };
+const bajar = (nombre, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type:tipo || 'application/json' })); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
